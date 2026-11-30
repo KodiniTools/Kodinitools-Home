@@ -47,6 +47,12 @@ describe.each(['de', 'en'] as const)('Tool-Katalog (%s)', (lang) => {
     }
   });
 
+  it('MP3-Konverter wandelt nur auf dem Server um (kein Browser-Hinweis)', () => {
+    const entry = TOOL_CATALOG['tools.mp3Converter'];
+    expect(entry.processing).toBe('server');
+    expect(entry.hybridNote).toBeUndefined();
+  });
+
   it('hat Suchbegriffe in dieser Sprache', () => {
     for (const [key, entry] of Object.entries(TOOL_CATALOG)) {
       expect(entry.keywords[lang].length, key).toBeGreaterThan(0);

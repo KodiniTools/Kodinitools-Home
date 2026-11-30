@@ -79,12 +79,9 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     },
   },
   'tools.mp3Converter': {
-    processing: 'hybrid',
-    hybridNote: {
-      de: 'Läuft im Browser; bei Bedarf wandelt unser Server in Deutschland um.',
-      en: 'Runs in the browser; our server in Germany converts when needed.',
-    },
-    formats: ['mp3', 'wav', 'flac', 'ogg', 'm4a'],
+    // Umwandlung nur auf dem Server (MP3-Konverter backend/server.js); Ausgabe MP3 oder AAC (.m4a)
+    processing: 'server',
+    formats: ['mp3', 'wav', 'flac', 'ogg', 'm4a', 'aac'],
     keywords: {
       de: ['mp3 erstellen', 'in mp3 umwandeln', 'podcast', 'hörbuch', 'komprimieren'],
       en: ['make mp3', 'convert to mp3', 'podcast', 'audiobook', 'compress'],
