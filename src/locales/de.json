@@ -560,7 +560,7 @@
       },
       "q16": {
         "question": "Wie normalisiere ich die Lautstärke meiner Audiodateien?",
-        "answer": "Mit dem Audio-Normalizer von KodiniTools: Audiodatei auswählen – das Tool gleicht die Lautstärke automatisch auf einen einheitlichen Pegel an. Besonders nützlich für Podcasts, Hörbücher oder Musiksammlungen, bei denen unterschiedliche Tracks unterschiedlich laut sind. Die Verarbeitung erfolgt lokal in Ihrem Browser, ohne Upload."
+        "answer": "Mit dem Audio-Normalizer von KodiniTools: Laden Sie Ihre Audiodateien und wählen Sie einen Zielwert, etwa ein Plattform-Preset wie Spotify (-14 LUFS) oder Podcast (-16 LUFS). Das Tool bringt alle markierten Dateien auf diese Lautheit. Besonders nützlich für Podcasts, Hörbücher oder Musiksammlungen, bei denen unterschiedliche Tracks unterschiedlich laut sind. Die Verarbeitung erfolgt lokal in Ihrem Browser, ohne Upload."
       },
       "q17": {
         "question": "Wie erstelle ich eine Fotocollage kostenlos online?",

@@ -560,7 +560,7 @@
       },
       "q16": {
         "question": "How do I normalize the volume of my audio files?",
-        "answer": "With the KodiniTools Audio Normalizer: select your audio file and the tool automatically adjusts the volume to a consistent level. Especially useful for podcasts, audiobooks or music collections where different tracks have different volumes. Processing happens locally in your browser, with no upload."
+        "answer": "With the KodiniTools Audio Normalizer: load your audio files and choose a target, for example a platform preset such as Spotify (-14 LUFS) or Podcast (-16 LUFS). The tool brings all selected files to this loudness. Especially useful for podcasts, audiobooks or music collections where different tracks have different volumes. Processing happens locally in your browser, with no upload."
       },
       "q17": {
         "question": "How do I create a photo collage for free online?",
