@@ -1,0 +1,152 @@
+---
+title: "Beat-Drop Markers in the Audio Visualizer | KodiniTools"
+description: "How beat-drop markers work in the KodiniTools Audio Visualizer: set a point in time and switch the visualizer, background, text, image, video or a second track exactly there, to the hundredth of a second."
+published: "2026-11-30"
+alternate: visualizer-beat-drop-marker
+card:
+  title: "Audio Visualizer: How Beat-Drop Markers Work"
+  description: Place a marker on the drop and switch the visualizer, background, text, images, videos or a second track right there – with the M key and accurate to 0.01 s.
+  tag: Video
+  minutes: 5
+  image: /image/visualizer-blog-en.png
+---
+<h1>Audio Visualizer: How Beat-Drop Markers Work</h1>
+
+<div class="blog-meta">
+  <span class="blog-meta-badge">Feature Guide</span>
+  <span>November 30, 2026</span>
+  <span>· 5 min read</span>
+</div>
+
+<p>
+  A beat-drop marker is a point in your song where the visualizer rebuilds your video automatically. You place the marker on the drop, decide what should happen there, and during playback and recording the tool switches at exactly that moment. No editing software, no manual cuts afterwards.
+</p>
+
+<p class="blog-cta-inline">
+  <a href="https://kodinitools.com/visualizer/" target="_blank" rel="noopener">Open the visualizer →</a>
+</p>
+
+<h2>Set a marker in two seconds</h2>
+
+<p>
+  Play the song and press <strong>M</strong> on the drop. The player captures the current position and opens the “New Marker” form. You can also open the <strong>Beat markers</strong> window in the player bar and add the marker there.
+</p>
+
+<p>
+  Each marker gets a name like “Drop 1”, “Drop 2” and so on. Rename it to something like “Chorus” or “Bass Drop”. The marker shows up as a dot in the progress bar. Click it to jump straight to that spot.
+</p>
+
+<figure class="blog-demo">
+  <img
+    src="/image/visualizer-beat-drop-marker-en.webp"
+    alt="Beat-Drop Markers window in the Audio Visualizer with three markers: Intro at 0:00.00 with the visualizer hidden, Drop at 0:14.50 with Radial Bars, Outro at 0:24.00 with Tunnel, crossfade set to 1.5 seconds above"
+    width="1440"
+    height="900"
+    loading="lazy"
+  />
+  <figcaption>Three markers in the “Beat-Drop Markers” window: each shows its time, name and what it switches. The yellow triangles in the progress bar mark the points in time.</figcaption>
+</figure>
+
+<h2>Hit the beat to the hundredth of a second</h2>
+
+<p>
+  When you tap M, you rarely land exactly on the beat. That is why you can adjust the time afterwards. Type it as <code>1:30.25</code> or simply in seconds, or nudge it with the arrow buttons in three step sizes:
+</p>
+
+<ul>
+  <li><strong>slow:</strong> 0.01 s, for the exact beat</li>
+  <li><strong>medium:</strong> 0.1 s</li>
+  <li><strong>fast:</strong> 1 s, for rough jumps</li>
+</ul>
+
+<p>
+  The tool also checks whether another marker already sits at the same spot and warns you. If the playhead is on an existing marker and you press M, that marker opens for editing instead of creating a duplicate.
+</p>
+
+<h2>What a marker can switch in your video</h2>
+
+<p>
+  One marker can trigger several changes at once. For each marker, you pick only what should change. Everything else stays as it is.
+</p>
+
+<h3>Visualizer, color and visibility</h3>
+<p>
+  Switch to a different visualizer or color on the drop. The “Show visualizer” switch decides whether the visualizer is visible from this marker on, or only the background remains. That way you build a calm intro without effects and let the visualizer kick in with the drop.
+</p>
+
+<h3>Background, background image and background video</h3>
+<p>
+  A marker can switch the background to one of your own presets or a template, turn an image from your gallery into the background, or start an uploaded video as the background. The video restarts at the marker, either looped or played once. If it plays once, the previous background comes back afterwards.
+</p>
+
+<h3>Text, shapes, images and videos on the canvas</h3>
+<p>
+  A song title, a logo, an arrow or a short clip: anything you placed on the canvas can be revealed by a marker. The element appears at the marker time and its animation restarts there. In the form, the <strong>Duration</strong> field shows how long the marker’s elements stay visible, and whether one of them stays on screen until another marker replaces it.
+</p>
+
+<h3>A second track with automatic ducking</h3>
+<p>
+  A marker can start a track from your playlist on top of the current song, with its own volume and start position within the track. With “Lower music (ducking)”, the song gets quieter while the second track plays and comes back up afterwards. That works for a voice-over in a tutorial or a sound effect on the drop. The track is audible in the recording and also drives the visualizer.
+</p>
+
+<h2>Smooth transitions instead of hard cuts</h2>
+
+<p>
+  By default, a marker switches instantly. That suits a hard drop. For calmer songs, turn on <strong>Crossfade</strong> in the marker window: the tool freezes the last frame of the old scene and fades it out over the new scene, adjustable from 1 to 5 seconds in half-second steps. The crossfade applies to the preview and to the recording.
+</p>
+
+<h2>Example: a 30-second clip for Reels or Shorts</h2>
+
+<p>
+  Say your song drops at 0:14.50 and peaks again at 0:24.00. Your setup could look like this:
+</p>
+
+<ol>
+  <li><strong>Marker “Intro” at 0:00.00:</strong> visualizer hidden, your cover art as the background image, song title as text.</li>
+  <li><strong>Marker “Drop” at 0:14.50:</strong> visualizer on, new color, looping background video.</li>
+  <li><strong>Marker “Outro” at 0:24.00:</strong> different visualizer, logo as an image on the canvas, 2-second crossfade.</li>
+</ol>
+
+<p>
+  Then start the recording. The markers trigger at the same moments in the recording as in the preview.
+</p>
+
+<h2>Manage markers without losing work</h2>
+
+<ul>
+  <li><strong>Pause all markers:</strong> the “Markers active” switch turns all markers off at once without deleting them. Handy for checking a scene without changes.</li>
+  <li><strong>Pause to edit:</strong> markers only take effect during playback. While paused, all elements are visible and free to edit.</li>
+  <li><strong>Rewind:</strong> when you jump back, the markers trigger again on the next pass.</li>
+  <li><strong>Undo:</strong> marker changes can be undone like any other edit.</li>
+  <li><strong>Save:</strong> the project file stores your markers together with images, videos, audio, text and shapes.</li>
+</ul>
+
+<div class="tip-box">
+  <p><strong>Not to be confused with:</strong> the “Beat-Drop Effects” section in the visualizer is a separate feature. It reacts automatically to the audio, for example to the bass, with flash, color burst, strobe or vignette. Beat-drop markers, on the other hand, are points in time you set yourself. You can combine both.</p>
+</div>
+
+<p>
+  A good first step: load your next song, press M once on the drop and let only the visualizer kick in there. Once that works, add a background and text.
+</p>
+
+<div class="blog-cta">
+  <p>Try beat-drop markers – free, right in your browser, no sign-up.</p>
+  <a href="https://kodinitools.com/visualizer/" class="blog-cta-btn" target="_blank" rel="noopener">
+    Open the visualizer →
+  </a>
+</div>
+
+<div class="blog-related">
+  <h2>Related Articles</h2>
+  <div class="blog-related-grid">
+    <a href="/en/blog/visualizer-effects/" class="blog-related-card">
+      <span>Visualizer Effects: 169 Audio Visualizations</span>
+    </a>
+    <a href="/en/blog/music-video-tiktok-free/" class="blog-related-card">
+      <span>How to Create a Music Video for TikTok Free</span>
+    </a>
+    <a href="/en/blog/cut-audio-online/" class="blog-related-card">
+      <span>Cut Audio Online with Millisecond Precision</span>
+    </a>
+  </div>
+</div>
