@@ -150,7 +150,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
   },
   'tools.playlistToWebm': {
     processing: 'server',
-    formats: ['mp3', 'wav', 'webm'],
+    formats: ['mp3', 'webm', 'ogg'],
     keywords: {
       de: ['tracks zusammenfügen', 'audio verbinden', 'mix', 'kapitel', 'webm'],
       en: ['join tracks', 'merge audio', 'mix', 'chapters', 'webm'],
