@@ -1,11 +1,11 @@
 ---
 title: "Extract Colors from an Image & Make a Palette | KodiniTools"
-description: "Kodini Color Extractor and Color Palette Generator: read the dominant colors of any image, create harmonious palettes and export them in nine formats — HEX, RGB, HSL, CSS, SCSS, Tailwind and design tokens. Free, no upload."
+description: "Kodini Color Extractor and Color Palette Generator: read the dominant colors of any image, create harmonious palettes and export them in twelve formats — HEX, RGB, HSL, CSS, SCSS, Tailwind, design tokens and palettes for GIMP and Adobe. Free, no upload."
 published: "2026-09-16"
 alternate: farbextraktor-farbpalette
 card:
   title: "Extract Colors from an Image & Generate a Color Palette: Free in Your Browser"
-  description: Read the dominant colors of any image as HEX or RGB, adjust the image live and create harmonious palettes with the spacebar — no upload.
+  description: Read the dominant colors of any image as HEX, RGB or CSS, adjust the image live and create harmonious palettes with the spacebar — no upload.
   tag: Image
   minutes: 6
   image: /image/farbextraktor-blog-en.png
@@ -41,7 +41,7 @@ card:
 <h2>Part 1: The Color Extractor</h2>
 
 <p>
-  The extractor analyzes an image and identifies the colors that define it. Each color appears as a tile with its HEX and RGB value; one click on the copy icon puts the code on the clipboard. Markers on the image show where each color comes from.
+  The extractor analyzes an image and identifies the colors that define it. Each color appears with its value in the chosen format; one click on the copy icon puts the code on the clipboard. Markers on the image show where each color comes from.
 </p>
 
 <h3>What You Can Adjust</h3>
@@ -49,10 +49,10 @@ card:
 <ul>
   <li><strong>Image source:</strong> upload your own photo or click one of the sample images to try the tool right away.</li>
   <li><strong>Number of colors:</strong> how many colors are extracted, for example 5 for a compact palette.</li>
-  <li><strong>Format:</strong> output color values as HEX or RGB, depending on what your design tool expects.</li>
+  <li><strong>Format:</strong> the notation of the color values, from HEX and RGB to CSS variables, Tailwind or design tokens, depending on what your tool expects. Display, copying and download follow it.</li>
   <li><strong>Image editing:</strong> zoom, brightness, contrast, saturation and hue can be changed with sliders. The extraction responds to them, so you can get a stronger or more muted palette from the same photo.</li>
   <li><strong>Effects:</strong> blur smooths details and yields calmer blended colors, grayscale reduces the image to brightness values.</li>
-  <li><strong>Export:</strong> download the edited image as PNG in a selectable size — and the extracted palette in nine formats, from a plain HEX list to design tokens.</li>
+  <li><strong>Export:</strong> download the palette as an image (PNG, JPG or WebP, 400 to 1600 pixels wide) — and as a file in twelve formats, from a plain HEX list to design tokens and Adobe swatches.</li>
 </ul>
 
 <h3>Step by Step: Reading Colors from an Image</h3>
@@ -85,7 +85,7 @@ card:
   <li>
     <div class="step-content">
       <strong>Copy the color codes</strong>
-      <p>Take over individual values via the copy icon, download the whole palette in one of the nine export formats, or export the image as PNG.</p>
+      <p>Take over individual values via the copy icon, download the whole palette in one of the twelve export formats, or save the palette as an image.</p>
     </div>
   </li>
 </ol>
@@ -116,19 +116,19 @@ card:
   <li><strong>Lock colors:</strong> if you like a tone, lock it and it survives the next generation.</li>
   <li><strong>Adjustments:</strong> change brightness, contrast, saturation and hue for all colors together or for a single field. Undo, redo and reset are available.</li>
   <li><strong>Pick color:</strong> click a field and fine-tune the tone directly in the color picker.</li>
-  <li><strong>Copy:</strong> individual HEX values with one click, or the whole palette via "Copy all".</li>
-  <li><strong>Export:</strong> the same nine formats as in the extractor — the generated palette goes straight into your project as CSS, SCSS, a Tailwind config or design tokens.</li>
+  <li><strong>Copy:</strong> individual color values with one click (in the chosen export format), or all HEX values via "Copy all".</li>
+  <li><strong>Export:</strong> the same twelve formats as in the extractor — the generated palette goes straight into your project as CSS, SCSS, a Tailwind config or design tokens.</li>
 </ul>
 
 
 <div class="tip-box">
-  <p><strong>Combine both parts:</strong> extract colors from a reference photo, take the main tone into the generator and create matching shades for buttons, backgrounds and text there. That turns one image into a complete color scheme.</p>
+  <p><strong>Combine both parts:</strong> extract colors from a reference photo, open the palette in the generator with "Edit in generator" (its colors are locked there) and create matching shades for buttons, backgrounds and text there. That turns one image into a complete color scheme.</p>
 </div>
 
-<h2>Nine Export Formats in Both Tools</h2>
+<h2>Twelve Export Formats in Both Tools</h2>
 
 <p>
-  Colors are only useful once they reach your project. That is why the extractor and the palette generator offer the same nine export formats. Pick the one your tooling understands and download the finished file — no retyping, no reformatting.
+  Colors are only useful once they reach your project. That is why the extractor and the palette generator offer the same twelve export formats. Pick the one your tooling understands and download the finished file — no retyping, no reformatting.
 </p>
 
 <div class="blog-table-wrap">
@@ -148,14 +148,17 @@ card:
       <tr><td>HSLA</td><td>.txt</td><td>Like HSL, plus an alpha channel</td></tr>
       <tr><td>CSS custom properties</td><td>.css</td><td>Drop straight into any stylesheet as variables</td></tr>
       <tr><td>SCSS variables</td><td>.scss</td><td>For Sass projects with variables and mixins</td></tr>
+      <tr><td>Tailwind v4 theme</td><td>.css</td><td>Colors as an <code>@theme</code> block for Tailwind CSS v4</td></tr>
       <tr><td>Tailwind v3 config</td><td>.js</td><td>Move the colors into your <code>tailwind.config.js</code></td></tr>
       <tr><td>W3C DTCG design tokens</td><td>.json</td><td>Standardized tokens for Figma, Style Dictionary and design systems</td></tr>
+      <tr><td>GIMP/Inkscape palette</td><td>.gpl</td><td>Palette for GIMP, Inkscape and Krita</td></tr>
+      <tr><td>Adobe swatches</td><td>.ase</td><td>Swatches for Photoshop, Illustrator and InDesign</td></tr>
     </tbody>
   </table>
 </div>
 
 <p>
-  The first five formats are plain text lists: one color per line, in exactly the notation you need. The other four are ready-made code files. The CSS file holds custom properties, the SCSS file named variables, the Tailwind file a color block for your configuration, and the JSON file design tokens following the standard of the W3C Design Tokens Community Group.
+  The first five formats are plain text lists: one color per line, in exactly the notation you need. The rest are ready-made code and palette files. The CSS file holds custom properties, the SCSS file named variables, the Tailwind files a color block for v4 or v3, the JSON file design tokens following the standard of the W3C Design Tokens Community Group, and the GPL and ASE files load as a color palette into your graphics app.
 </p>
 
 <div class="tip-box">
