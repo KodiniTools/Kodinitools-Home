@@ -144,8 +144,8 @@
     },
     "playlistToWebm": {
       "title": "Wiedergabelisten-Konverter",
-      "description": "Bis zu 50 Audio-Tracks in eine WebM-Datei konvertieren",
-      "badge": "WebM",
+      "description": "Beliebig viele Audio-Tracks (bis 5 GB) zu einer MP3-, WebM- oder OGG-Datei zusammenfügen",
+      "badge": "MP3 · WebM · OGG",
       "processing": "server",
       "link": "https://kodinitools.com/playlistkonverter/",
       "svg": "/image/playlist-konverter.svg"
@@ -387,9 +387,9 @@
         },
         "playlistWebm": {
           "title": "Wiedergabelisten-Konverter",
-          "description": "Ein einzigartiges Tool für spezielle Anforderungen: Konvertieren Sie bis zu 50 Audio-Tracks in eine einzige WebM-Datei. Ideal für die Erstellung von Hintergrundmusik-Compilations oder langen Audio-Sammlungen in einem websicheren Format.",
-          "feature1": "Bis zu 50 Tracks in einer Datei",
-          "feature2": "WebM-Format für maximale Web-Kompatibilität",
+          "description": "Fügt beliebig viele Audio-Tracks (MP3, WAV, FLAC, M4A, OGG, OPUS; bis 5 GB, je Datei 500 MB) zu einer einzigen MP3-, WebM- oder OGG-Datei zusammen – mit Übergängen, Lautstärke-Angleichung, Zuschnitt, Tags und Kapiteln. Ideal für Alben, DJ-Mixe, Hörbücher oder lange Audio-Sammlungen.",
+          "feature1": "Beliebig viele Tracks in einer Datei (bis 5 GB)",
+          "feature2": "Ausgabe als MP3, WebM oder OGG",
           "feature3": "Einfache Batch-Auswahl",
           "usecase": "Perfekt für Webentwickler, die Hintergrundmusik einbinden möchten, oder für alle, die lange Audio-Compilations erstellen."
         }
@@ -588,7 +588,7 @@
       },
       "q23": {
         "question": "Wie füge ich mehrere Audiodateien zu einer Datei zusammen?",
-        "answer": "Mit dem Wiedergabelisten-Konverter: bis zu 50 Audio-Tracks per Drag-and-Drop hochladen, die Reihenfolge festlegen und alles in eine einzige MP3- oder WebM-Datei umwandeln. Die Verarbeitung läuft auf unseren Servern mit Fortschrittsanzeige, die Dateien werden nach dem Download automatisch gelöscht."
+        "answer": "Mit dem Wiedergabelisten-Konverter: beliebig viele Audio-Tracks (bis 5 GB) per Drag-and-Drop hinzufügen, die Reihenfolge festlegen und alles in eine einzige MP3-, WebM- oder OGG-Datei umwandeln. Die Verarbeitung läuft auf unseren Servern mit Fortschrittsanzeige, die Dateien werden nach dem Download automatisch gelöscht."
       }
     }
   }

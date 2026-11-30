@@ -56,9 +56,9 @@
     },
     "playlistToWebm": {
       "svg": "",
-      "badge": "50 tracks",
-      "title": "Playlist to MP3/WebM Converter\nmp3-webm",
-      "description": "Convert up to 50 audio tracks into one MP3 or WebM file."
+      "badge": "MP3 · WebM · OGG",
+      "title": "Playlist Converter\nmp3-webm-ogg",
+      "description": "Join any number of audio tracks (up to 5 GB) into one MP3, WebM or OGG file."
     },
     "audioCutter": {
       "svg": ""

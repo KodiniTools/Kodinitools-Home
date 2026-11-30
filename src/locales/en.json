@@ -143,9 +143,9 @@
       "svg": "/image/audio-normalizer-en.svg"
     },
     "playlistToWebm": {
-      "title": "Playlist to WebM Converter",
-      "description": "Convert up to 50 audio tracks into a WebM file",
-      "badge": "WebM",
+      "title": "Playlist Converter",
+      "description": "Join any number of audio tracks (up to 5 GB) into one MP3, WebM or OGG file",
+      "badge": "MP3 · WebM · OGG",
       "processing": "server",
       "link": "https://kodinitools.com/playlistkonverter/",
       "svg": "/image/playlist-converter.svg"
@@ -386,10 +386,10 @@
           "usecase": "A must-have for podcasters, audiobook creators, and anyone who needs consistent volume across multiple files."
         },
         "playlistWebm": {
-          "title": "Playlist to WebM Converter",
-          "description": "A unique tool for special requirements: Convert up to 50 audio tracks into a single WebM file. Ideal for creating background music compilations or long audio collections in a web-safe format.",
-          "feature1": "Up to 50 tracks in one file",
-          "feature2": "WebM format for maximum web compatibility",
+          "title": "Playlist Converter",
+          "description": "Joins any number of audio tracks (MP3, WAV, FLAC, M4A, OGG, OPUS; up to 5 GB, 500 MB per file) into one single MP3, WebM or OGG file – with transitions, loudness matching, trimming, tags and chapters. Ideal for albums, DJ mixes, audiobooks or long audio collections.",
+          "feature1": "Any number of tracks in one file (up to 5 GB)",
+          "feature2": "Output as MP3, WebM or OGG",
           "feature3": "Simple batch selection",
           "usecase": "Perfect for web developers who want to embed background music, or for anyone creating long audio compilations."
         }
@@ -588,7 +588,7 @@
       },
       "q23": {
         "question": "How do I merge several audio files into one file?",
-        "answer": "With the Audio Playlist Converter: drag and drop up to 50 audio tracks, set their order and convert everything into a single MP3 or WebM file. Processing runs on our servers with a progress display, and the files are deleted automatically after download."
+        "answer": "With the Audio Playlist Converter: drag and drop any number of audio tracks (up to 5 GB), set their order and convert everything into a single MP3, WebM or OGG file. Processing runs on our servers with a progress display, and the files are deleted automatically after download."
       }
     }
   }
