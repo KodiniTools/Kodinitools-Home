@@ -251,7 +251,8 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
   },
   // Admin-Karte (nur in overrides.*.json, Schlüssel historisch „textEditor-kopie“).
   'diverseTools.textEditor-kopie': {
-    processing: 'browser',
+    // Icons erzeugt der Server (Favicon-Tool main.py: POST convert/package); das Bild wird hochgeladen
+    processing: 'server',
     formats: ['ico', 'png', 'webp', 'gif', 'bmp', 'svg'],
     keywords: {
       de: ['favicon', 'website icon', 'app icon', 'apple touch icon', 'ico erstellen'],
