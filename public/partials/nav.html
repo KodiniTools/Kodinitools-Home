@@ -601,7 +601,7 @@ html:not(.custom-nav-page) {
 
 <nav class="global-nav sticky" role="navigation" aria-label="Hauptnavigation">
     <div class="global-nav-container">
-        <a href="https://kodinitools.com/" class="global-nav-brand">
+        <a href="https://kodinitools.com/" data-href-de="https://kodinitools.com/" data-href-en="https://kodinitools.com/en/" class="global-nav-brand">
             <img src="https://kodinitools.com/image/logo.webp" alt="KodiniTools Logo" class="brand-logo-icon">
             <span>KodiniTools</span>
             <img src="https://kodinitools.com/image/schweiz.webp" alt="Made in Switzerland" class="brand-flag-icon">
@@ -737,6 +737,21 @@ html:not(.custom-nav-page) {
     }, true);
 
     // ==========================================
+    // Sprache der Seite
+    // ==========================================
+    // Standard, wenn localStorage noch keine Sprache kennt (z. B. Crawler).
+    // nav.en.html (beim Build aus dieser Datei erzeugt) setzt hier 'en'.
+    var DEFAULT_LANG = 'de';
+
+    function getLang() {
+        try {
+            return localStorage.getItem('locale') || DEFAULT_LANG;
+        } catch (e) {
+            return DEFAULT_LANG;
+        }
+    }
+
+    // ==========================================
     // i18n Übersetzungen (synchron mit locales/de.json & en.json)
     // ==========================================
     var NAV_TRANSLATIONS = {
@@ -834,7 +849,7 @@ html:not(.custom-nav-page) {
         initMobileMenu();
 
         // Apply translations on init
-        var currentLang = localStorage.getItem('locale') || 'de';
+        var currentLang = getLang();
         applyTranslations(currentLang);
 
         var dropdowns = document.querySelectorAll('.global-nav-dropdown');
@@ -967,7 +982,7 @@ html:not(.custom-nav-page) {
                     navLinks.classList.remove('is-open');
                     hamburger.classList.remove('is-active');
                     hamburger.setAttribute('aria-expanded', 'false');
-                    var lang = localStorage.getItem('locale') || 'de';
+                    var lang = getLang();
                     hamburger.setAttribute('aria-label', NAV_TRANSLATIONS[lang]['aria.menuOpen']);
                 }
             }
@@ -1039,6 +1054,12 @@ html:not(.custom-nav-page) {
             }
         });
 
+        // Übrige Tool-Links: englische Fassung über ?lang=en (wie im erzeugten nav.en.html)
+        document.querySelectorAll('.global-nav a[href^="https://kodinitools.com/"]:not([data-href-en])').forEach(function(el) {
+            var base = el.getAttribute('href').replace(/\?lang=[a-z]+$/, '');
+            el.setAttribute('href', lang === 'en' ? base + '?lang=en' : base);
+        });
+
         // Nav aria-label aktualisieren
         var nav = document.querySelector('.global-nav');
         if (nav) {
@@ -1059,7 +1080,7 @@ html:not(.custom-nav-page) {
             var isOpen = navLinks.classList.toggle('is-open');
             hamburger.classList.toggle('is-active', isOpen);
             hamburger.setAttribute('aria-expanded', isOpen);
-            var lang = localStorage.getItem('locale') || 'de';
+            var lang = getLang();
             var translations = NAV_TRANSLATIONS[lang] || NAV_TRANSLATIONS['de'];
             hamburger.setAttribute('aria-label', isOpen ? translations['aria.menuClose'] : translations['aria.menuOpen']);
         });
@@ -1070,7 +1091,7 @@ html:not(.custom-nav-page) {
                 navLinks.classList.remove('is-open');
                 hamburger.classList.remove('is-active');
                 hamburger.setAttribute('aria-expanded', 'false');
-                var lang = localStorage.getItem('locale') || 'de';
+                var lang = getLang();
                 hamburger.setAttribute('aria-label', NAV_TRANSLATIONS[lang]['aria.menuOpen']);
             });
         });
@@ -1081,7 +1102,7 @@ html:not(.custom-nav-page) {
                 navLinks.classList.remove('is-open');
                 hamburger.classList.remove('is-active');
                 hamburger.setAttribute('aria-expanded', 'false');
-                var lang = localStorage.getItem('locale') || 'de';
+                var lang = getLang();
                 hamburger.setAttribute('aria-label', NAV_TRANSLATIONS[lang]['aria.menuOpen']);
             }
         });
@@ -1095,7 +1116,7 @@ html:not(.custom-nav-page) {
         if (!langBtns.length) return;
 
         // Aktuelle Sprache aus localStorage lesen (Standard: 'de')
-        var currentLang = localStorage.getItem('locale') || 'de';
+        var currentLang = getLang();
         document.documentElement.setAttribute('lang', currentLang);
 
         // Aktiven Button markieren
@@ -1116,7 +1137,7 @@ html:not(.custom-nav-page) {
         langBtns.forEach(function(btn) {
             btn.addEventListener('click', function() {
                 var targetLang = this.getAttribute('data-lang');
-                var storedLang = localStorage.getItem('locale') || 'de';
+                var storedLang = getLang();
                 if (targetLang === storedLang) return;
 
                 // Sprache in localStorage speichern

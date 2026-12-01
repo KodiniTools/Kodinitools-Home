@@ -106,9 +106,9 @@
 <footer class="site-footer">
   <div class="footer-content">
     <div class="footer-links">
-      <a href="https://kodinitools.com/datenschutz/" class="footer-link" data-i18n="footer.privacy">Datenschutz</a>
+      <a href="https://kodinitools.com/datenschutz/" class="footer-link" data-i18n="footer.privacy" data-i18n-href="footer.privacyHref">Datenschutz</a>
       <a href="https://kodinitools.com/impressum/" class="footer-link" data-i18n="footer.imprint" data-i18n-href="footer.imprintHref">Impressum</a>
-      <a href="https://kodinitools.com/kontaktformular/" class="footer-link" data-i18n="footer.contact">Kontakt</a>
+      <a href="https://kodinitools.com/kontaktformular/" class="footer-link" data-i18n="footer.contact" data-i18n-href="footer.contactHref">Kontakt</a>
       <a href="https://www.facebook.com/KodiniTools" target="_blank" rel="noopener noreferrer" class="footer-link social-link" aria-label="Facebook">
         <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
           <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
@@ -129,18 +129,30 @@
       'footer.privacy': 'Datenschutz',
       'footer.imprint': 'Impressum',
       'footer.imprintHref': 'https://kodinitools.com/impressum/',
-      'footer.contact': 'Kontakt'
+      'footer.privacyHref': 'https://kodinitools.com/datenschutz/',
+      'footer.contact': 'Kontakt',
+      'footer.contactHref': 'https://kodinitools.com/kontaktformular/'
     },
     en: {
       'footer.privacy': 'Privacy Policy',
       'footer.imprint': 'Legal Notice',
       'footer.imprintHref': 'https://kodinitools.com/en/legal-notice/',
-      'footer.contact': 'Contact'
+      'footer.privacyHref': 'https://kodinitools.com/datenschutz/?lang=en',
+      'footer.contact': 'Contact',
+      'footer.contactHref': 'https://kodinitools.com/kontaktformular/?lang=en'
     }
   };
 
+  // Standard ohne gespeicherte Sprache; footer.en.html (Build) setzt 'en'.
+  var DEFAULT_LANG = 'de';
+
   function applyFooterTranslations() {
-    var lang = localStorage.getItem('locale') || 'de';
+    var lang = DEFAULT_LANG;
+    try {
+      lang = localStorage.getItem('locale') || DEFAULT_LANG;
+    } catch (e) {
+      /* localStorage gesperrt: Standard behalten */
+    }
     var t = FOOTER_TRANSLATIONS[lang] || FOOTER_TRANSLATIONS['de'];
     var footer = document.querySelector('.site-footer');
     if (!footer) return;
