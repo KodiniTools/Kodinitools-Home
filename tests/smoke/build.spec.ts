@@ -461,6 +461,12 @@ describe('PDF-Editor (neues Tool, 23.11.2026)', () => {
     expect(html.indexOf('<a href="https://kodinitools.com/favicon-tool/"')).toBeLessThan(at);
   });
 
+  it.each(['nav', 'footer'])('Build erzeugt das englische Partial %s.en.html', (name) => {
+    const html = read(`partials/${name}.en.html`);
+    expect(html).toContain('ERZEUGT beim Build');
+    expect(html).toContain("var DEFAULT_LANG = 'en';");
+  });
+
   it('Partial nav.html (Tool-Seiten) führt den PDF-Editor mit Übersetzung', () => {
     const html = read('partials/nav.html');
     expect(html).toContain(

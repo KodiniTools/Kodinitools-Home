@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import vue from '@astrojs/vue';
 import singleSitemap, { langAlternatePages } from './single-sitemap';
 import rszIntegration from './rsz-integration';
+import partialsEnIntegration from './partials-en-integration';
 
 // Tool pages live as standalone apps in sub-directories (e.g. /audiokonverter/),
 // so Astro does not build them and they are missing from the generated sitemap.
@@ -109,5 +110,8 @@ export default defineConfig({
     vue(),
     // Verkleinerte Fassungen hochgeladener Bilder für srcset (Hero-Banner).
     rszIntegration(),
+    // Englische SSI-Partials (partials/nav.en.html, footer.en.html) für Tool-Seiten
+    // unter ?lang=en; nginx wählt sie aus (docs/SSI_PARTIALS_EN.md).
+    partialsEnIntegration(),
   ],
 });
