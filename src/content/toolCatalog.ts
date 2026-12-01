@@ -156,8 +156,8 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
   'tools.audioCutter': {
     processing: 'hybrid',
     hybridNote: {
-      de: 'Schneidet im Browser; optional schneidet unser Server in Deutschland millisekundengenau.',
-      en: 'Cuts in the browser; optionally our server in Germany cuts with millisecond precision.',
+      de: 'Schneidet im Browser; nur für OGG (bzw. AAC/Opus ohne Browser-Unterstützung) wandelt unser Server in Deutschland den fertigen Ausschnitt um.',
+      en: 'Cuts in the browser; only for OGG (or AAC/Opus without browser support) our server in Germany converts the finished clip.',
     },
     formats: ['mp3', 'wav', 'ogg', 'aac', 'flac', 'm4a'],
     keywords: {
