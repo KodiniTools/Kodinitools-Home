@@ -46,7 +46,7 @@ card:
   <li><strong>Preview:</strong> listen to the selection before cutting; with "Follow marker" the play position moves visibly along.</li>
   <li><strong>Fade-in and fade-out:</strong> fade in and out in milliseconds so the cut does not click.</li>
   <li><strong>Cut repeatedly:</strong> every cut applies to the edited buffer. Undo and redo protect every step.</li>
-  <li><strong>Browser or server:</strong> processing runs locally in the browser by default. For very large files you can switch to server-side processing.</li>
+  <li><strong>Browser or server:</strong> cutting always runs locally in the browser. Only for OGG (and for AAC/Opus if the browser cannot create them itself) the server optionally converts the finished clip. Server mode does not help with large files.</li>
 </ul>
 
 <h2>Step by Step: Cutting an Audio File</h2>
@@ -100,7 +100,7 @@ card:
 <h2>Privacy First</h2>
 
 <p>
-  In browser mode the file is processed entirely locally; there is no upload. Only if you deliberately switch to server-side processing is the file transferred for the cut. For voice recordings, interviews and unreleased music, browser mode is the right choice.
+  In browser mode the file is processed entirely locally; there is no upload. Only if you deliberately switch to server mode is the finished clip transferred for conversion when you export. For voice recordings, interviews and unreleased music, browser mode is the right choice.
 </p>
 
 <div class="blog-cta">
