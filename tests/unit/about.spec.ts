@@ -12,6 +12,7 @@ import {
   ABOUT_PATH,
   ABOUT_PHOTO,
 } from '../../src/i18n/about';
+import { NAV_PAGES, navPagePairs } from '../../src/content/navigation';
 import { HOME_UI } from '../../src/i18n/home-ui';
 
 describe('Über-mich-Texte', () => {
@@ -66,10 +67,10 @@ describe('Über-mich-Link in den Navigationen', () => {
   });
 
   it('steht in der globalen Navigation mit Sprachgegenstück', () => {
-    const nav = read('src/components/GlobalNav.astro');
-    expect(nav).toContain("aboutHref: '/ueber-mich/'");
-    expect(nav).toContain("aboutHref: '/en/about/'");
-    expect(nav).toContain("'/ueber-mich/': '/en/about/'");
+    const about = NAV_PAGES.find((page) => page.key === 'nav.about');
+    expect(about?.path).toEqual({ de: '/ueber-mich/', en: '/en/about/' });
+    expect(navPagePairs()['/ueber-mich/']).toBe('/en/about/');
+    expect(read('src/components/GlobalNav.astro')).toContain('NAV_PAGES.map');
   });
 
   it('steht im Partial public/partials/nav.html mit Übersetzungen', () => {
