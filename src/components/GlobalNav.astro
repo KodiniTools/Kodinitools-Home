@@ -1,4 +1,12 @@
 ---
+import {
+  NAV_ARIA,
+  NAV_GROUPS,
+  NAV_PAGES,
+  navPagePairs,
+  navUrl,
+} from '../content/navigation'
+
 interface Props {
   lang: 'de' | 'en'
   // Path or full URL of the same page in the other language (e.g. from a blog
@@ -9,92 +17,13 @@ interface Props {
 
 const { lang, altHref } = Astro.props
 
-const t = {
-  de: {
-    audioTools: 'Audiotools',
-    imageTools: 'Bildtools',
-    tools: 'Tools',
-    contact: 'Kontakt',
-    blog: 'Blog',
-    blogHref: '/blog/',
-    gallery: 'Bildergalerie',
-    faq: 'FAQ',
-    faqHref: '/faq/',
-    about: 'Über mich',
-    aboutHref: '/ueber-mich/',
-    donate: 'Spenden',
-    donateHref: '/spenden/',
-    mp3Converter: 'MP3-Konverter',
-    audioEqualizer: 'Interaktiver Audio-Equalizer',
-    modernPlayer: 'Moderner Musikplayer',
-    ultimatePlayer: 'Ultimativer Musikplayer',
-    playlistGenerator: 'Wiedergabelisten-Generator',
-    playlistConverter: 'Wiedergabelisten-Konverter',
-    alarmTool: 'Alarmtool',
-    audioNormalizer: 'Audio-Normalizer',
-    audioCutter: 'Audio-Schneider',
-    visualizer: 'Visualizer',
-    equalizer19: '19-Band Equalizer',
-    audioConverter: 'Audio-Konverter',
-    imageConverter: 'Bildkonverter',
-    batchImageEditor: 'Bildserie bearbeiten',
-    photoCollage: 'Fotocollage',
-    colorExtractor: 'Kodini Farbextraktor',
-    videoConverter: 'Videokonverter',
-    textEditor: 'Texteditor',
-    faviconConverter: 'Favicon-Generator',
-    pdfEditor: 'PDF-Editor',
-    ariaToggleTheme: 'Theme wechseln',
-    ariaSelectLanguage: 'Sprache wählen',
-    ariaMenuOpen: 'Menü öffnen',
-    ariaMenuClose: 'Menü schließen',
-    ariaMainNav: 'Hauptnavigation',
-    deActive: true,
-  },
-  en: {
-    audioTools: 'Audio Tools',
-    imageTools: 'Image Tools',
-    tools: 'Tools',
-    contact: 'Contact',
-    blog: 'Blog',
-    blogHref: '/en/blog/',
-    gallery: 'Image Gallery',
-    faq: 'FAQ',
-    faqHref: '/en/faq/',
-    about: 'About',
-    aboutHref: '/en/about/',
-    donate: 'Donate',
-    donateHref: '/en/donate/',
-    mp3Converter: 'MP3 Converter',
-    audioEqualizer: 'Interactive Audio Equalizer',
-    modernPlayer: 'Modern Music Player',
-    ultimatePlayer: 'Ultimate Music Player',
-    playlistGenerator: 'Audio Playlist Generator',
-    playlistConverter: 'Audio Playlist Converter',
-    alarmTool: 'Alarm Tool',
-    audioNormalizer: 'Audio Normalizer',
-    audioCutter: 'Audio Cutter',
-    visualizer: 'Visualizer',
-    equalizer19: '19-Band Equalizer',
-    audioConverter: 'Audio Converter',
-    imageConverter: 'Image Converter',
-    batchImageEditor: 'Batch Image Editor',
-    photoCollage: 'Photo Collage',
-    colorExtractor: 'Kodini Color Extractor',
-    videoConverter: 'Video Converter',
-    textEditor: 'Text Editor',
-    faviconConverter: 'Favicon Generator',
-    pdfEditor: 'PDF Editor',
-    ariaToggleTheme: 'Toggle theme',
-    ariaSelectLanguage: 'Select language',
-    ariaMenuOpen: 'Open menu',
-    ariaMenuClose: 'Close menu',
-    ariaMainNav: 'Main navigation',
-    deActive: false,
-  },
-} as const
-
-const c = t[lang]
+// Einträge, Bezeichnungen und Links kommen aus src/content/navigation.ts (dieselbe Quelle
+// wie das SSI-Partial public/partials/nav.html der Tool-Seiten).
+const aria = (key: string) => NAV_ARIA[key]![lang]
+const pages = NAV_PAGES.map((page) => ({
+  label: page.label[lang],
+  href: typeof page.path === 'string' ? navUrl(page.path) : page.path[lang],
+}))
 // Language switcher: link to the counterpart of the current page, not to the home page.
 const normalizePath = (path: string) => (path.endsWith('/') ? path : `${path}/`)
 const toPath = (href: string) => {
@@ -106,13 +35,7 @@ const toPath = (href: string) => {
 }
 const currentPath = normalizePath(Astro.url.pathname)
 // Pages that exist in both languages under different (or identical) paths.
-const pagePairs: Record<string, string> = {
-  '/': '/en/',
-  '/blog/': '/en/blog/',
-  '/faq/': '/en/faq/',
-  '/spenden/': '/en/donate/',
-  '/ueber-mich/': '/en/about/',
-}
+const pagePairs = navPagePairs()
 const enToDe = Object.fromEntries(Object.entries(pagePairs).map(([de, en]) => [en, de]))
 const counterpart =
   (altHref && toPath(altHref)) ??
@@ -590,7 +513,7 @@ html {
 }
 </style>
 
-<nav class="global-nav sticky" role="navigation" aria-label={c.ariaMainNav}>
+<nav class="global-nav sticky" role="navigation" aria-label={aria('aria.mainNav')}>
     <div class="global-nav-container">
         <a href="https://kodinitools.com/" class="global-nav-brand">
             <img src="/image/logo.webp" alt="KodiniTools Logo" class="brand-logo-icon" />
@@ -598,102 +521,51 @@ html {
             <img src="/image/schweiz.webp" alt="Made in Switzerland" class="brand-flag-icon" />
         </a>
 
-        <button class="global-nav-hamburger" type="button" aria-label={c.ariaMenuOpen} aria-expanded="false">
+        <button class="global-nav-hamburger" type="button" aria-label={aria('aria.menuOpen')} aria-expanded="false">
             <span class="global-nav-hamburger-line"></span>
             <span class="global-nav-hamburger-line"></span>
             <span class="global-nav-hamburger-line"></span>
         </button>
 
         <div class="global-nav-links">
+            {NAV_GROUPS.map((group) => (
             <div class="global-nav-item global-nav-dropdown">
                 <button class="global-nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
-                    <span>{c.audioTools}</span>
+                    <span>{group.label[lang]}</span>
                     <span class="global-nav-dropdown-arrow">&#9660;</span>
                 </button>
                 <div class="global-nav-dropdown-menu" role="menu">
-                    <a href="https://kodinitools.com/mp3konverter/" class="global-nav-dropdown-item" role="menuitem">{c.mp3Converter}</a>
-                    <a href="https://kodinitools.com/audioequalizer/" class="global-nav-dropdown-item" role="menuitem">{c.audioEqualizer}</a>
-                    <a href="https://kodinitools.com/modernermusikplayer/" class="global-nav-dropdown-item" role="menuitem">{c.modernPlayer}</a>
-                    <a href="https://kodinitools.com/ultimativer-musikplayer/" class="global-nav-dropdown-item" role="menuitem">{c.ultimatePlayer}</a>
-                    <a href="https://kodinitools.com/playlist_generator/" class="global-nav-dropdown-item" role="menuitem">{c.playlistGenerator}</a>
-                    <a href="https://kodinitools.com/playlistkonverter/" class="global-nav-dropdown-item" role="menuitem">{c.playlistConverter}</a>
-                    <a href="https://kodinitools.com/alarmtool/" class="global-nav-dropdown-item" role="menuitem">{c.alarmTool}</a>
-                    <a href="https://kodinitools.com/audionormalisierer/" class="global-nav-dropdown-item" role="menuitem">{c.audioNormalizer}</a>
-                    <a href="https://kodinitools.com/audio-cutter/" class="global-nav-dropdown-item" role="menuitem">{c.audioCutter}</a>
-                    <a href="https://kodinitools.com/visualizer/" class="global-nav-dropdown-item" role="menuitem">{c.visualizer}</a>
-                    <a href="https://kodinitools.com/equaliser19/" class="global-nav-dropdown-item" role="menuitem">{c.equalizer19}</a>
-                    <a href="https://kodinitools.com/audiokonverter/" class="global-nav-dropdown-item" role="menuitem">{c.audioConverter}</a>
+                    {group.tools.map((tool) => (
+                    <a href={navUrl(tool.path)} class="global-nav-dropdown-item" role="menuitem">{tool.label[lang]}</a>
+                    ))}
                 </div>
             </div>
+            ))}
 
-            <div class="global-nav-item global-nav-dropdown">
-                <button class="global-nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
-                    <span>{c.imageTools}</span>
-                    <span class="global-nav-dropdown-arrow">&#9660;</span>
-                </button>
-                <div class="global-nav-dropdown-menu" role="menu">
-                    <a href="https://kodinitools.com/bildkonverter/" class="global-nav-dropdown-item" role="menuitem">{c.imageConverter}</a>
-                    <a href="https://kodinitools.com/bilderseriebearbeiten/" class="global-nav-dropdown-item" role="menuitem">{c.batchImageEditor}</a>
-                    <a href="https://kodinitools.com/collagemaker/" class="global-nav-dropdown-item" role="menuitem">{c.photoCollage}</a>
-                    <a href="https://kodinitools.com/kodini-color-extractor/" class="global-nav-dropdown-item" role="menuitem">{c.colorExtractor}</a>
-                </div>
-            </div>
-
-            <div class="global-nav-item global-nav-dropdown">
-                <button class="global-nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
-                    <span>{c.tools}</span>
-                    <span class="global-nav-dropdown-arrow">&#9660;</span>
-                </button>
-                <div class="global-nav-dropdown-menu" role="menu">
-                    <a href="https://kodinitools.com/videokonverter/" class="global-nav-dropdown-item" role="menuitem">{c.videoConverter}</a>
-                    <a href="https://kodinitools.com/texteditor/" class="global-nav-dropdown-item" role="menuitem">{c.textEditor}</a>
-                    <a href="https://kodinitools.com/favicon-tool/" class="global-nav-dropdown-item" role="menuitem">{c.faviconConverter}</a>
-                    <a href="https://kodinitools.com/pdf-editor/" class="global-nav-dropdown-item" role="menuitem">{c.pdfEditor}</a>
-                </div>
-            </div>
-
+            {pages.map((page) => (
             <div class="global-nav-item">
-                <a href={c.blogHref} class="global-nav-link">{c.blog}</a>
+                <a href={page.href} class="global-nav-link">{page.label}</a>
             </div>
-
-            <div class="global-nav-item">
-                <a href="https://kodinitools.com/bildergalerie/" class="global-nav-link">{c.gallery}</a>
-            </div>
-
-            <div class="global-nav-item">
-                <a href={c.faqHref} class="global-nav-link">{c.faq}</a>
-            </div>
-
-            <div class="global-nav-item">
-                <a href={c.aboutHref} class="global-nav-link">{c.about}</a>
-            </div>
-
-            <div class="global-nav-item">
-                <a href="https://kodinitools.com/kontaktformular/" class="global-nav-link">{c.contact}</a>
-            </div>
-
-            <div class="global-nav-item">
-                <a href={c.donateHref} class="global-nav-link">{c.donate}</a>
-            </div>
+            ))}
 
             <div class="global-nav-controls global-nav-controls-mobile">
-                <button class="global-nav-theme-toggle" type="button" aria-label={c.ariaToggleTheme}>
+                <button class="global-nav-theme-toggle" type="button" aria-label={aria('aria.toggleTheme')}>
                     <span class="global-nav-theme-icon"></span>
                 </button>
-                <div class="global-nav-lang-switcher" role="group" aria-label={c.ariaSelectLanguage}>
-                    <a href={deHref} class:list={['global-nav-lang-btn', { active: c.deActive }]}>DE</a>
-                    <a href={enHref} class:list={['global-nav-lang-btn', { active: !c.deActive }]}>EN</a>
+                <div class="global-nav-lang-switcher" role="group" aria-label={aria('aria.selectLanguage')}>
+                    <a href={deHref} class:list={['global-nav-lang-btn', { active: lang === 'de' }]}>DE</a>
+                    <a href={enHref} class:list={['global-nav-lang-btn', { active: lang === 'en' }]}>EN</a>
                 </div>
             </div>
         </div>
 
         <div class="global-nav-controls global-nav-controls-desktop">
-            <button class="global-nav-theme-toggle" type="button" aria-label={c.ariaToggleTheme}>
+            <button class="global-nav-theme-toggle" type="button" aria-label={aria('aria.toggleTheme')}>
                 <span class="global-nav-theme-icon" id="globalNavThemeIcon"></span>
             </button>
-            <div class="global-nav-lang-switcher" role="group" aria-label={c.ariaSelectLanguage}>
-                <a href={deHref} class:list={['global-nav-lang-btn', { active: c.deActive }]}>DE</a>
-                <a href={enHref} class:list={['global-nav-lang-btn', { active: !c.deActive }]}>EN</a>
+            <div class="global-nav-lang-switcher" role="group" aria-label={aria('aria.selectLanguage')}>
+                <a href={deHref} class:list={['global-nav-lang-btn', { active: lang === 'de' }]}>DE</a>
+                <a href={enHref} class:list={['global-nav-lang-btn', { active: lang === 'en' }]}>EN</a>
             </div>
         </div>
     </div>

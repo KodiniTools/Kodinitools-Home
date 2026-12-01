@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getContent } from '../../src/content/content';
+import { NAV_GROUPS, NAV_PAGES, navUrl } from '../../src/content/navigation';
 import { FAQ_LINKS, faqSegmentsToHtml, linkFaqAnswer } from '../../src/i18n/faq';
 import type { Lang } from '../../src/i18n/lang';
 
@@ -21,7 +22,6 @@ function knownUrls(): Set<string> {
     'src/locales/en.json',
     'src/content/overrides.de.json',
     'src/content/overrides.en.json',
-    'src/components/GlobalNav.astro',
     'src/components/SiteFooter.astro',
   ];
   for (const f of files) {
@@ -31,6 +31,9 @@ function knownUrls(): Set<string> {
       urls.add(m[0]);
     }
   }
+  // GlobalNav: Einträge aus der gemeinsamen Datenquelle
+  for (const tool of NAV_GROUPS.flatMap((g) => g.tools)) urls.add(navUrl(tool.path));
+  for (const page of NAV_PAGES) if (typeof page.path === 'string') urls.add(navUrl(page.path));
   return urls;
 }
 

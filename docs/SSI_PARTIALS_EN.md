@@ -13,8 +13,17 @@ sahen gemischte Seiten, und alle Links zeigten auf die deutschen Fassungen.
 
 ## So funktioniert es jetzt
 
-1. **Quelle** bleiben `public/partials/nav.html` und `footer.html` (deutsch, mit den
-   Übersetzungstabellen `NAV_TRANSLATIONS` und `FOOTER_TRANSLATIONS`).
+1. **Quelle** der Einträge (Tools, Hauptpunkte, Texte DE/EN, Links) ist
+   `src/content/navigation.ts`. Daraus entstehen die Navigation dieser Website
+   (`GlobalNav.astro`) und die markierten Abschnitte in `public/partials/nav.html`
+   (`NAV-LINKS:START … END` und `NAV_TRANSLATIONS`). Styles, Marke, Schalter und Script von
+   `nav.html` sowie `footer.html` (mit `FOOTER_TRANSLATIONS`) bleiben handgepflegt.
+
+   **Neues Tool eintragen:** in `src/content/navigation.ts` ergänzen, dann `npm run nav`
+   (schreibt `public/partials/nav.html`) und beide Dateien einchecken. Der Build erzeugt
+   `dist/partials/nav.html` ohnehin frisch aus den Daten; `tests/unit/navigation.spec.ts`
+   meldet eine abweichende eingecheckte Datei.
+
 2. **Build:** `partials-en-integration.ts` erzeugt daraus `dist/partials/nav.en.html` und
    `footer.en.html`. Texte, aria-labels und Links sind dort englisch (`/en/…` oder `?lang=en`),
    und `DEFAULT_LANG` im Script ist `'en'`. Fehlt eine englische Übersetzung, bricht der Build ab.

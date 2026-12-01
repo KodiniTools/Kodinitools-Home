@@ -615,6 +615,7 @@ html:not(.custom-nav-page) {
         </button>
 
         <div class="global-nav-links">
+            <!-- NAV-LINKS:START erzeugt aus src/content/navigation.ts (npm run nav), nicht von Hand bearbeiten -->
             <!-- Audiotools Dropdown -->
             <div class="global-nav-item global-nav-dropdown">
                 <button class="global-nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
@@ -685,6 +686,8 @@ html:not(.custom-nav-page) {
                 <a href="https://kodinitools.com/kontaktformular/" class="global-nav-link" data-i18n="nav.contact">Kontakt</a>
             </div>
 
+            <!-- NAV-LINKS:END -->
+
             <!-- Mobile: Controls inside menu -->
             <div class="global-nav-controls global-nav-controls-mobile">
                 <!-- Theme Toggle -->
@@ -752,7 +755,8 @@ html:not(.custom-nav-page) {
     }
 
     // ==========================================
-    // i18n Übersetzungen (synchron mit locales/de.json & en.json)
+    // i18n Übersetzungen: erzeugt aus src/content/navigation.ts (npm run nav),
+    // nicht von Hand bearbeiten
     // ==========================================
     var NAV_TRANSLATIONS = {
         de: {
@@ -760,6 +764,7 @@ html:not(.custom-nav-page) {
             'nav.imageTools': 'Bildtools',
             'nav.tools': 'Tools',
             'nav.blog': 'Blog',
+            'nav.imageGallery': 'Bildergalerie',
             'nav.faq': 'FAQ',
             'nav.about': 'Über mich',
             'nav.contact': 'Kontakt',
@@ -779,11 +784,10 @@ html:not(.custom-nav-page) {
             'nav.batchImageEditor': 'Bildserie bearbeiten',
             'nav.photoCollage': 'Fotocollage',
             'nav.colorExtractor': 'Kodini Farbextraktor',
+            'nav.faviconConverter': 'Favicon-Generator',
             'nav.videoConverter': 'Videokonverter',
             'nav.textEditor': 'Texteditor',
-            'nav.faviconConverter': 'Favicon-Generator',
             'nav.pdfEditor': 'PDF-Editor',
-            'nav.imageGallery': 'Bildergalerie',
             'aria.toggleTheme': 'Theme wechseln',
             'aria.selectLanguage': 'Sprache wählen',
             'aria.menuOpen': 'Menü öffnen',
@@ -795,6 +799,7 @@ html:not(.custom-nav-page) {
             'nav.imageTools': 'Image Tools',
             'nav.tools': 'Tools',
             'nav.blog': 'Blog',
+            'nav.imageGallery': 'Image Gallery',
             'nav.faq': 'FAQ',
             'nav.about': 'About',
             'nav.contact': 'Contact',
@@ -814,11 +819,10 @@ html:not(.custom-nav-page) {
             'nav.batchImageEditor': 'Batch Image Editor',
             'nav.photoCollage': 'Photo Collage',
             'nav.colorExtractor': 'Kodini Color Extractor',
+            'nav.faviconConverter': 'Favicon Generator',
             'nav.videoConverter': 'Video Converter',
             'nav.textEditor': 'Text Editor',
-            'nav.faviconConverter': 'Favicon Generator',
             'nav.pdfEditor': 'PDF Editor',
-            'nav.imageGallery': 'Image Gallery',
             'aria.toggleTheme': 'Toggle theme',
             'aria.selectLanguage': 'Select language',
             'aria.menuOpen': 'Open menu',
