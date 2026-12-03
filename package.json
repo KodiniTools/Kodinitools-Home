@@ -17,6 +17,7 @@
     "typecheck": "astro check && vue-tsc --noEmit -p tsconfig.vue.json && vue-tsc --noEmit -p tsconfig.admin.json && tsc --noEmit -p tsconfig.server.json",
     "tokens": "node scripts/build-tokens.ts",
     "nav": "jiti scripts/sync-nav.ts",
+    "indexnow": "jiti scripts/indexnow.ts",
     "build:server": "node server/admin/build-server.mjs",
     "build:admin": "vite build --config vite.admin.config.ts"
   },
