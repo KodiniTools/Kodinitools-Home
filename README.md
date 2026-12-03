@@ -48,7 +48,8 @@ src/
 server/admin/         # Admin-Dienst (Node, ohne Abhängigkeiten): Inhalte, Medien, Design,
                       # Hintergrund, Tool-Karten, Vorschau, Veröffentlichen (siehe server/admin/README.md)
 deploy/, deploy.sh    # Server-Deployment (nginx, systemd)
-docs/                 # ADMIN_DEPLOY_PLAN.md – Architektur und Betriebsablauf des Admin-Bereichs
+docs/                 # ADMIN_DEPLOY_PLAN.md – Architektur und Betriebsablauf des Admin-Bereichs,
+                      # BING_INDEXNOW.md – Bing-Verifizierung und IndexNow
 ```
 
 ## Design-Tokens und barrierearme Variante
@@ -91,3 +92,6 @@ Siehe `deploy/README.md` und `docs/ADMIN_DEPLOY_PLAN.md`. Kurzfassung auf dem Se
 sudo -u www-data /opt/kodini/repo/deploy.sh
 sudo systemctl restart kodini-admin
 ```
+
+Bing-Verifizierung (`public/BingSiteAuth.xml`) und IndexNow-Meldung geänderter
+Seiten (`npm run indexnow`, nur manuell): siehe `docs/BING_INDEXNOW.md`.

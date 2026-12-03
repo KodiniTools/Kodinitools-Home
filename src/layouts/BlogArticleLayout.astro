@@ -93,6 +93,7 @@ const schemaBreadcrumb = {
   <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
   <meta property="og:site_name" content="KodiniTools" />
   <meta property="article:published_time" content={publishedDate} />
+  {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
 
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:title" content={title} />

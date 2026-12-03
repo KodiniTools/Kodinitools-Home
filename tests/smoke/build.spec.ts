@@ -258,6 +258,13 @@ describe('sitemap.xml', () => {
     expect(attr(robots, /^Disallow: (.+)$/gm)).toEqual(['/admin/']);
   });
 
+  it('Bing-Verifizierung und IndexNow-Schlüssel liegen im Webroot', () => {
+    expect(read('BingSiteAuth.xml')).toContain('<user>474B14C15047C43EA5CFAD157E29C7C7</user>');
+    const keyFiles = allFiles.filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+    expect(keyFiles).toHaveLength(1);
+    expect(read(keyFiles[0] ?? '')).toBe(keyFiles[0]?.replace(/\.txt$/, ''));
+  });
+
   it('robots.txt verweist nur auf diese eine Sitemap', () => {
     const robots = read('robots.txt');
     expect(attr(robots, /^Sitemap: (.+)$/gm)).toEqual([`${SITE}/sitemap.xml`]);

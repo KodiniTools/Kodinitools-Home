@@ -18,7 +18,7 @@
 //     beiden Sprachen; die Zuordnung wird aus den hreflang-Tags der gebauten
 //     Seiten gelesen, daher bekommen auch Blog-Artikel mit abweichenden Slugs
 //     und /spenden/ <-> /en/donate/ Alternates. Blog-Artikel erhalten zudem
-//     <lastmod> aus article:published_time.
+//     <lastmod> aus article:modified_time bzw. article:published_time.
 
 import { fileURLToPath } from 'node:url';
 import { writeFile, rm, readFile } from 'node:fs/promises';
@@ -41,7 +41,7 @@ function xmlEscape(value: unknown) {
 }
 
 // Liest aus einer gebauten HTML-Seite die hreflang-Alternates (inkl. x-default)
-// und das Veröffentlichungsdatum (article:published_time). So bekommen auch
+// und das Änderungs- bzw. Veröffentlichungsdatum (article:modified_time/published_time). So bekommen auch
 // Blog-Artikel mit sprachabhängigen Slugs und Seitenpaare wie /spenden/ <->
 // /en/donate/ korrekte Alternates, ohne dass die Integration die Zuordnung
 // kennen muss – die Seite selbst ist die Quelle der Wahrheit.
@@ -61,7 +61,11 @@ async function readPageMeta(
     const href = tag.match(/href="([^"]+)"/)?.[1];
     if (hreflang && href) alternates.push({ hreflang, href });
   }
-  const lastmod = html.match(/<meta\s+property="article:published_time"\s+content="([^"]+)"/)?.[1];
+  // lastmod nur bei echtem Datum: zuletzt geändert (article:modified_time), sonst
+  // veröffentlicht. Kein Build-Datum, sonst wirkt jede Seite bei jedem Deploy neu.
+  const metaDate = (prop: string) =>
+    html.match(new RegExp(`<meta\\s+property="${prop}"\\s+content="([^"]+)"`))?.[1];
+  const lastmod = metaDate('article:modified_time') ?? metaDate('article:published_time');
   return { alternates, lastmod };
 }
 
