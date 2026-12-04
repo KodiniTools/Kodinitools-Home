@@ -572,7 +572,7 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
           post.image ? (
             <a href={post.slug} class="blog-featured-card blog-card-image" data-slug={post.slug} data-search={searchText(post)} target={post.newTab ? '_blank' : undefined} rel={post.newTab ? 'noopener' : undefined}>
               <div class="blog-featured-media">
-                <img src={post.image} alt="" width="640" height="360" loading="lazy" />
+                <img src={post.image} alt={post.title} width="640" height="360" loading="lazy" />
               </div>
               <div class="blog-featured-content">
                 <div class="blog-card-header">

@@ -37,7 +37,7 @@ export interface DonatePage {
 
 export const DONATE_PAGE: Record<Lang, DonatePage> = {
   de: {
-    title: 'KodiniTools unterstützen – Freiwillig spenden statt Paywall | KodiniTools',
+    title: 'KodiniTools unterstützen – Spenden statt Paywall | KodiniTools',
     description:
       'Unterstützen Sie KodiniTools freiwillig per PayPal oder Buy Me a Coffee. Keine Paywalls, keine Abofallen – einfach nützliche, kostenlose Werkzeuge, die durch freiwillige Spenden am Laufen gehalten werden.',
     ogTitle: 'KodiniTools unterstützen – Freiwillig spenden statt Paywall',
@@ -96,7 +96,7 @@ export const DONATE_PAGE: Record<Lang, DonatePage> = {
     back: 'Zurück zur Startseite',
   },
   en: {
-    title: 'Support KodiniTools – Voluntary Donations Instead of a Paywall | KodiniTools',
+    title: 'Support KodiniTools – Donate Instead of a Paywall | KodiniTools',
     description:
       'Support KodiniTools voluntarily via PayPal or Buy Me a Coffee. No paywalls, no subscription traps — just useful, free tools kept running by voluntary donations.',
     ogTitle: 'Support KodiniTools – Voluntary Donations Instead of a Paywall',
