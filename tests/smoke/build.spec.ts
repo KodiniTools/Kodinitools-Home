@@ -192,12 +192,27 @@ describe('sitemap.xml', () => {
     for (const url of [
       `${SITE}/collagemaker/faq`,
       `${SITE}/texteditor/blog`,
-      `${SITE}/videokonverter/converter.html`,
+      `${SITE}/videokonverter/app/`,
       `${SITE}/visualizer/blog`,
-      `${SITE}/bildkonverter/konvertieren/heic-zu-jpg`,
+      `${SITE}/bildkonverter/konvertieren/jpg-zu-png`,
     ]) {
       expect(locs).toContain(url);
       expect(locs).toContain(`${url}?lang=en`);
+    }
+  });
+
+  it('keine entfernten oder umgezogenen Tool-Seiten (Prüfung 09.12.2026)', () => {
+    // Bildkonverter hat diese Paare entfernt (kein eigenes HTML mehr, Rückfall auf die
+    // Startseite ohne Canonical); der Videokonverter liegt unter /app/.
+    for (const url of [
+      `${SITE}/bildkonverter/konvertieren/gif-zu-webp`,
+      `${SITE}/bildkonverter/konvertieren/heic-zu-jpg`,
+      `${SITE}/bildkonverter/konvertieren/heic-zu-png`,
+      `${SITE}/bildkonverter/konvertieren/png-zu-svg`,
+      `${SITE}/videokonverter/converter.html`,
+    ]) {
+      expect(locs).not.toContain(url);
+      expect(locs).not.toContain(`${url}?lang=en`);
     }
   });
 

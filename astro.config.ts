@@ -43,14 +43,10 @@ const EXTRA_SITEMAP_PAGES = [
   'https://kodinitools.com/bildkonverter/gallery',
   'https://kodinitools.com/bildkonverter/guide',
   'https://kodinitools.com/bildkonverter/konvertieren/bmp-zu-webp',
-  'https://kodinitools.com/bildkonverter/konvertieren/gif-zu-webp',
-  'https://kodinitools.com/bildkonverter/konvertieren/heic-zu-jpg',
-  'https://kodinitools.com/bildkonverter/konvertieren/heic-zu-png',
   'https://kodinitools.com/bildkonverter/konvertieren/jpg-zu-pdf',
   'https://kodinitools.com/bildkonverter/konvertieren/jpg-zu-png',
   'https://kodinitools.com/bildkonverter/konvertieren/jpg-zu-webp',
   'https://kodinitools.com/bildkonverter/konvertieren/png-zu-jpg',
-  'https://kodinitools.com/bildkonverter/konvertieren/png-zu-svg',
   'https://kodinitools.com/bildkonverter/konvertieren/png-zu-webp',
   'https://kodinitools.com/bildkonverter/konvertieren/svg-zu-png',
   'https://kodinitools.com/bildkonverter/konvertieren/tiff-zu-jpg',
@@ -69,7 +65,7 @@ const EXTRA_SITEMAP_PAGES = [
   'https://kodinitools.com/texteditor/blog',
   'https://kodinitools.com/texteditor/funktionen',
   'https://kodinitools.com/ultimativer-musikplayer/app/',
-  'https://kodinitools.com/videokonverter/converter.html',
+  'https://kodinitools.com/videokonverter/app/',
   'https://kodinitools.com/visualizer/blog',
 ];
 // Bewusst NICHT in der Sitemap: reine App-Seiten, deren Metadaten die Tool-Startseite
