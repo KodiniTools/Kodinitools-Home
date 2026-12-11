@@ -91,11 +91,6 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
   <style>
     @import '../../styles/global.css';
 
-    .blog-index-main {
-      min-height: calc(100vh - 140px);
-      padding: 2rem 1rem 5rem;
-    }
-
     .blog-index-container {
       max-width: 800px;
       margin: 0 auto;
@@ -117,64 +112,165 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
 
     .blog-breadcrumb a:hover { text-decoration: underline; }
 
+    /*
+     * Konsolen-Look der Blog-Übersicht. Vorbild: Bildkonverter und Favicon Generator
+     * (Konsolen-Werte --eq-*). Das Panel ist das Gerät, der Kopf die Metallplatte,
+     * Suche und Beitragskarten sind Bildschirm-Module, „Nach oben“ ist ein Goldknopf.
+     * Ohne Hintergrund-Filter und ohne Weichzeichner (Performance-Regel der Website).
+     * Barrierefreiheit (WCAG 2.1 AA): Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1.
+     * Goldknopf: im hellen Theme weisse Schrift nur mit geschlossener dunkler Kontur
+     * (Weiss auf Hellgold allein erreicht 1,3–3,7:1), im dunklen Theme dunkle Schrift.
+     */
+    .blog-index-main {
+      min-height: calc(100vh - 140px);
+      padding: 2rem 1rem 5rem;
+
+      --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
+      --eq-console-border: #b5ae9f;
+      --eq-console-text: #14213a;
+      --eq-console-muted: #3f4a60;
+      --eq-console-gold: #734d10;
+      --eq-console-shadow: 0 24px 48px -28px rgba(40, 30, 10, 0.35);
+      --eq-screen-bg: linear-gradient(180deg, #f5f3ee, #e9e6de);
+      --eq-screen-border: #b5ae9f;
+      --eq-screen-shadow: inset 0 1px 0 #ffffff;
+      --eq-lcd-bg: #fdfcfa;
+      --eq-lcd-border: #b5ae9f;
+      --eq-field-border: #7d7767;
+      --eq-rail-blue: #0f5aa8;
+      --eq-plate-text: #14213a;
+      --eq-plate-link: #0058a0;
+      --eq-plate-border: #8f96a1;
+      --eq-plate-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(20, 33, 58, 0.12);
+      --eq-metal-plate:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1px, rgba(0, 0, 0, 0.02) 1px 2px, transparent 2px 4px),
+        linear-gradient(90deg, #dcdee2 0%, #eeeff1 18%, #f8f8f9 32%, #e4e6e9 50%, #f1f2f3 66%, #e0e2e6 84%, #dcdee2 100%);
+      --eq-focus: #0058a0;
+      --eq-knob-face: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+      --eq-knob-face-hover: linear-gradient(180deg, #fbe6b8 0%, #e2b56a 38%, #bd8838 62%, #ebc17c 100%);
+      --eq-knob-border: #7a5218;
+      --eq-knob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(40, 30, 10, 0.3);
+      --eq-on-knob: #ffffff;
+      --eq-on-knob-contour:
+        1px 0 0 #4a2f0a, -1px 0 0 #4a2f0a, 0 1px 0 #4a2f0a, 0 -1px 0 #4a2f0a,
+        1px 1px 0 #4a2f0a, -1px 1px 0 #4a2f0a, 1px -1px 0 #4a2f0a, -1px -1px 0 #4a2f0a;
+      --eq-on-knob-icon:
+        drop-shadow(1px 0 0 #4a2f0a) drop-shadow(-1px 0 0 #4a2f0a)
+        drop-shadow(0 1px 0 #4a2f0a) drop-shadow(0 -1px 0 #4a2f0a);
+    }
+
+    [data-theme="dark"] .blog-index-main {
+      --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
+      --eq-console-border: #3b4658;
+      --eq-console-text: #eef1f5;
+      --eq-console-muted: #a3acb9;
+      --eq-console-gold: #e9c27c;
+      --eq-console-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+      --eq-screen-bg: linear-gradient(180deg, #3a3c42, #26282d);
+      --eq-screen-border: #4a4d55;
+      --eq-screen-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.4);
+      --eq-lcd-bg: #151a22;
+      --eq-lcd-border: #0c0f14;
+      --eq-field-border: #8d94a1;
+      --eq-rail-blue: #2f8ae8;
+      --eq-plate-text: #1b2230;
+      --eq-plate-link: #14213a;
+      --eq-plate-border: #5d6168;
+      --eq-plate-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45);
+      --eq-metal-plate:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.035) 1px 2px, transparent 2px 4px),
+        linear-gradient(90deg, #8a8f97 0%, #c9ccd1 18%, #e9eaec 32%, #b9bcc2 50%, #dcdde0 66%, #a6aab1 84%, #8d9198 100%);
+      --eq-focus: #69dce8;
+      --eq-knob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.5);
+      --eq-on-knob: #2a1a04;
+      --eq-on-knob-contour: none;
+      --eq-on-knob-icon: none;
+    }
+
+    /* Gerät: trägt Metallplatte und Module. Deckende Fläche, damit der Text auf dem
+       globalen Hintergrund lesbar bleibt. */
+    .blog-panel {
+      display: grid;
+      gap: 14px;
+      /* Spalte darf schrumpfen: lange Wörter in Karten sprengen das Gerät sonst bei 320px */
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px;
+      color: var(--eq-console-text);
+      background: var(--eq-console-bg);
+      border: 1px solid var(--eq-console-border);
+      border-radius: 26px;
+      box-shadow: var(--eq-console-shadow);
+    }
+
+    /* Karten setzen display: grid/block – hidden muss das übersteuern */
+    .blog-panel [hidden] { display: none !important; }
+
+    /* Metallplatte mit Titel */
     .blog-index-header {
+      padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 2rem);
       text-align: center;
-      margin-bottom: 1.5rem;
+      color: var(--eq-plate-text);
+      background: var(--eq-metal-plate);
+      border: 1px solid var(--eq-plate-border);
+      border-radius: 16px;
+      box-shadow: var(--eq-plate-shadow);
     }
 
     .blog-index-header h1 {
       font-size: clamp(1.6rem, 4vw, 2.2rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, #014f99 0%, #003971 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.75rem;
+      font-weight: 400;
+      color: var(--eq-plate-text);
+      margin: 0 0 0.75rem;
       line-height: 1.2;
-    }
-
-    [data-theme="dark"] .blog-index-header h1 {
-      background: linear-gradient(135deg, #c9984d 0%, #f8e1a9 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
     }
 
     .blog-index-subtitle {
       font-size: 1rem;
-      color: var(--text-secondary, #014f99);
+      color: var(--eq-plate-text);
       max-width: 520px;
       margin: 0 auto;
     }
 
     .blog-index-guide {
       font-size: 0.92rem;
+      color: var(--eq-plate-text);
       max-width: 520px;
       margin: 0.75rem auto 0;
     }
 
     .blog-index-guide a {
-      font-weight: 700;
-      color: var(--primary-color, #014f99);
+      font-weight: 400;
+      color: var(--eq-plate-link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    /* Anzahl der Beiträge + Suche zwischen Kopfbereich und Liste */
+    .blog-index-guide a:focus-visible {
+      outline: 2px solid var(--eq-plate-link);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Modul: Anzahl der Beiträge + Suche */
     .blog-toolbar {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.85rem;
-      margin-bottom: 2rem;
+      padding: 14px;
+      background: var(--eq-screen-bg);
+      border: 1px solid var(--eq-screen-border);
+      border-radius: 16px;
+      box-shadow: var(--eq-screen-shadow);
     }
 
     .blog-count {
       font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-color, #003971);
+      font-weight: 400;
+      color: var(--eq-console-text);
       margin: 0;
       text-align: center;
     }
-
-    [data-theme="dark"] .blog-count { color: var(--text-color, #f9f2d5); }
 
     .blog-search {
       position: relative;
@@ -187,54 +283,50 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       left: 0.95rem;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-muted, #4f6f8e);
+      color: var(--eq-console-muted);
       pointer-events: none;
     }
 
+    /* Anzeigefeld */
     .blog-search-input {
       width: 100%;
       box-sizing: border-box;
+      min-height: 44px;
       padding: 0.7rem 1rem 0.7rem 2.6rem;
       font: inherit;
       font-size: 0.92rem;
-      color: var(--text-color, #003971);
-      background: var(--bg-secondary, #ffffff);
-      border: 1px solid var(--border-color, #d4c09a);
-      border-radius: 999px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      color: var(--eq-console-text);
+      background: var(--eq-lcd-bg);
+      border: 1px solid var(--eq-field-border);
+      border-radius: 12px;
     }
 
-    .blog-search-input::placeholder { color: var(--text-muted, #4f6f8e); opacity: 1; }
+    .blog-search-input::placeholder { color: var(--eq-console-muted); opacity: 1; }
 
-    .blog-search-input:focus {
-      outline: none;
-      border-color: var(--primary-color, #014f99);
-      box-shadow: 0 0 0 3px rgba(1, 79, 153, 0.15);
-    }
-
-    [data-theme="dark"] .blog-search-input {
-      color: var(--text-color, #f9f2d5);
-      background: rgba(9, 20, 40, 0.6);
-    }
-
-    [data-theme="dark"] .blog-search-input:focus {
-      border-color: var(--primary-color, #e8a945);
-      box-shadow: 0 0 0 3px rgba(232, 169, 69, 0.2);
+    .blog-search-input:focus-visible {
+      outline: 2px solid var(--eq-focus);
+      outline-offset: 2px;
     }
 
     .blog-search-status {
-      min-height: 1.2em;
       margin: 0;
       font-size: 0.8rem;
-      color: var(--text-muted, #4f6f8e);
+      color: var(--eq-console-muted);
     }
+
+    /* Leere Statuszeile nimmt keinen Platz ein; aria-live bleibt im DOM */
+    .blog-search-status:empty { display: none; }
 
     .blog-search-empty {
       text-align: center;
       font-size: 0.92rem;
-      color: var(--text-muted, #4f6f8e);
+      color: var(--eq-console-text);
       padding: 2rem 1rem;
       margin: 0;
+      background: var(--eq-screen-bg);
+      border: 1px solid var(--eq-screen-border);
+      border-radius: 16px;
+      box-shadow: var(--eq-screen-shadow);
     }
 
     .visually-hidden {
@@ -249,30 +341,16 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       border: 0;
     }
 
-    /* Karten setzen display: grid/block – hidden muss das übersteuern */
-    .blog-panel [hidden] { display: none !important; }
-
-    /* Content panel: keeps text readable on the animated global background (watermark, grid) */
-    .blog-panel {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border-color, #d4c09a);
-      border-radius: 1.1rem;
-      padding: clamp(1.25rem, 4vw, 2.25rem);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
-
-    [data-theme="dark"] .blog-panel {
-      background: rgba(14, 28, 50, 0.92);
-    }
-
     .blog-grid {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 14px;
     }
 
-    /* Ab 5 Beiträgen scrollt die Liste innerhalb des Panels. Die sichtbare Höhe
+    /* Ohne Treffer bleibt von der Liste nichts stehen (kein leerer Abstand im Gerät) */
+    .blog-grid:not(:has(> :not([hidden]))) { display: none; }
+
+    /* Ab 5 Beiträgen scrollt die Liste innerhalb des Geräts. Die sichtbare Höhe
        (4 Karten + kleiner Anriss der 5.) setzt das Script unten als CSS-Variable;
        70vh ist der Fallback ohne JavaScript. */
     .blog-grid-scroll {
@@ -280,8 +358,8 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
-      scrollbar-color: var(--primary-color, #014f99) transparent;
-      /* Innenabstand + negativer Rand: Hover-Schatten und Rahmen werden nicht abgeschnitten */
+      scrollbar-color: var(--eq-rail-blue) transparent;
+      /* Innenabstand + negativer Rand: Fokusrahmen und Schatten werden nicht abgeschnitten */
       padding: 0.25rem 0.75rem 0.25rem 0.25rem;
       margin: -0.25rem;
     }
@@ -291,37 +369,49 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       flex-shrink: 0;
     }
 
-    [data-theme="dark"] .blog-grid-scroll {
-      scrollbar-color: var(--primary-color, #e8a945) transparent;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       .blog-grid-scroll { scroll-behavior: smooth; }
+    }
+
+    /* Beitragskarten: Bildschirm-Module */
+    .blog-card,
+    .blog-featured-card {
+      color: var(--eq-console-text);
+      background: var(--eq-screen-bg);
+      border: 1px solid var(--eq-screen-border);
+      border-radius: 16px;
+      box-shadow: var(--eq-screen-shadow);
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .blog-card:hover,
+    .blog-featured-card:hover {
+      border-color: var(--eq-console-gold);
+      text-decoration: none;
+    }
+
+    .blog-card:focus-visible,
+    .blog-featured-card:focus-visible {
+      outline: 2px solid var(--eq-focus);
+      outline-offset: 2px;
+    }
+
+    .blog-card {
+      display: block;
+      padding: 1.25rem 1.5rem;
     }
 
     .blog-featured-card {
       display: grid;
       grid-template-columns: minmax(200px, 320px) 1fr;
       gap: 0;
-      background: var(--bg-secondary, #ffffff);
-      border: 1px solid var(--border-color, #d4c09a);
-      border-radius: 1.1rem;
       overflow: hidden;
-      text-decoration: none;
       margin-bottom: 1.5rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .blog-featured-card:hover {
-      border-color: var(--primary-color, #014f99);
-      box-shadow: 0 8px 28px rgba(1, 79, 153, 0.14);
-      text-decoration: none;
-    }
-
-    [data-theme="dark"] .blog-featured-card:hover {
-      border-color: var(--primary-color, #e8a945);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-    }
+    /* Beitrag mit Vorschaubild in der Liste */
+    .blog-featured-card.blog-card-image { margin-bottom: 0; }
 
     .blog-featured-media {
       min-height: 180px;
@@ -341,56 +431,36 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       justify-content: center;
     }
 
+    .blog-card h2,
     .blog-featured-content h2 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-color, #003971);
-      margin: 0 0 0.5rem;
-      line-height: 1.3;
+      font-weight: 400;
+      color: var(--eq-console-text);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
-    [data-theme="dark"] .blog-featured-content h2 { color: var(--text-color, #f9f2d5); }
+    .blog-card h2 {
+      font-size: 1rem;
+      margin: 0 0 0.4rem;
+    }
 
-    /* Description inside image cards: explicit color, otherwise the browser link color of the <a> wrapper leaks through */
+    .blog-featured-content h2 {
+      font-size: 1.2rem;
+      margin: 0 0 0.5rem;
+    }
+
+    /* Beschreibung: feste Farbe, sonst schlägt die Linkfarbe des umschliessenden <a> durch */
+    .blog-card p,
     .blog-featured-content p {
       font-size: 0.85rem;
       line-height: 1.6;
-      color: var(--text-secondary, #4f6f8e);
+      color: var(--eq-console-muted);
       margin: 0;
     }
-
-    [data-theme="dark"] .blog-featured-content p { color: var(--text-secondary, #f8e1a9); }
 
     @media (max-width: 640px) {
       .blog-featured-card { grid-template-columns: 1fr; }
       .blog-featured-media { min-height: 160px; }
-    }
-
-    /* Regular post with image preview (same layout as featured card, sits inside the grid) */
-    .blog-featured-card.blog-card-image {
-      margin-bottom: 0;
-      border-radius: 1rem;
-    }
-
-    .blog-card {
-      display: block;
-      background: var(--bg-secondary, #ffffff);
-      border: 1px solid var(--border-color, #d4c09a);
-      border-radius: 1rem;
-      padding: 1.25rem 1.5rem;
-      text-decoration: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .blog-card:hover {
-      border-color: var(--primary-color, #014f99);
-      box-shadow: 0 4px 20px rgba(1, 79, 153, 0.1);
-      text-decoration: none;
-    }
-
-    [data-theme="dark"] .blog-card:hover {
-      border-color: var(--primary-color, #e8a945);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
 
     .blog-card-header {
@@ -401,40 +471,20 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       flex-wrap: wrap;
     }
 
+    /* Kategorie als kleine Anzeige */
     .blog-card-tag {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 400;
       padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      color: var(--primary-color, #014f99);
-      background: rgba(1,79,153,0.08);
-    }
-
-    [data-theme="dark"] .blog-card-tag {
-      background: rgba(201,152,77,0.12);
-      color: var(--primary-color, #e8a945);
+      border-radius: 8px;
+      color: var(--eq-console-gold);
+      background: var(--eq-lcd-bg);
+      border: 1px solid var(--eq-lcd-border);
     }
 
     .blog-card-meta {
       font-size: 0.78rem;
-      color: var(--text-muted, #4f6f8e);
-    }
-
-    .blog-card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-color, #003971);
-      margin: 0 0 0.4rem;
-      line-height: 1.35;
-    }
-
-    [data-theme="dark"] .blog-card h2 { color: var(--text-color, #f9f2d5); }
-
-    .blog-card p {
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: var(--text-secondary, #4f6f8e);
-      margin: 0;
+      color: var(--eq-console-muted);
     }
 
     .blog-card-arrow {
@@ -442,15 +492,12 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       align-items: center;
       justify-content: flex-end;
       margin-top: 0.75rem;
-      color: var(--primary-color, #014f99);
+      color: var(--eq-console-gold);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 400;
       gap: 0.3rem;
     }
 
-    [data-theme="dark"] .blog-card-arrow { color: var(--primary-color, #e8a945); }
-
-    /* Back-to-top button below the post list */
     /* „Nach oben" steht normal unter der Liste. Sobald diese Stelle aus dem
        Viewport rutscht, dockt der Button unten rechts an (Script unten), damit er
        beim Scrollen der Liste und der Seite immer erreichbar bleibt. Der Wrapper
@@ -476,44 +523,47 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       }
     }
 
+    /* Goldknopf */
     .blog-top-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      min-height: 44px;
       padding: 0.7rem 1.4rem;
-      background: linear-gradient(135deg, #014f99 0%, #003971 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 0.75rem;
+      background: var(--eq-knob-face);
+      color: var(--eq-on-knob);
+      text-shadow: var(--eq-on-knob-contour);
+      border: 1px solid var(--eq-knob-border);
+      border-radius: 12px;
+      box-shadow: var(--eq-knob-shadow);
       font-family: inherit;
-      font-weight: 600;
+      font-weight: 400;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 15px rgba(1, 79, 153, 0.3);
     }
 
-    [data-theme="dark"] .blog-top-btn {
-      background: linear-gradient(135deg, #c9984d 0%, #a67d3d 100%);
-      color: #091428;
-      box-shadow: 0 4px 15px rgba(201, 152, 77, 0.3);
-    }
+    .blog-top-btn svg { filter: var(--eq-on-knob-icon); }
 
-    .blog-top-btn:hover,
+    .blog-top-btn:hover { background: var(--eq-knob-face-hover); }
+
     .blog-top-btn:focus-visible {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(1, 79, 153, 0.4);
-    }
-
-    [data-theme="dark"] .blog-top-btn:hover,
-    [data-theme="dark"] .blog-top-btn:focus-visible {
-      box-shadow: 0 6px 20px rgba(201, 152, 77, 0.4);
+      outline: 2px solid var(--eq-focus);
+      outline-offset: 3px;
     }
 
     @media (max-width: 600px) {
       .blog-index-main { padding: 1.5rem 0.75rem 3rem; }
-      .blog-panel { padding: 1rem 0.9rem; border-radius: 0.9rem; }
+      .blog-panel { padding: 10px; gap: 10px; border-radius: 20px; }
+      .blog-toolbar { padding: 12px; }
+      .blog-grid { gap: 10px; }
       .blog-card { padding: 1rem 1.1rem; }
+      .blog-featured-content { padding: 1rem 1.1rem; }
+    }
+
+    /* Erzwungene Farben (Windows-Kontrastmodus): Systemfarben statt Verläufe und Konturen */
+    @media (forced-colors: active) {
+      .blog-top-btn { text-shadow: none; }
+      .blog-top-btn svg { filter: none; }
     }
   </style>
   <SiteFont />
