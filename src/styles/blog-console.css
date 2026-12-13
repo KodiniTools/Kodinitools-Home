@@ -1,0 +1,117 @@
+/*
+ * Konsolen-Werte des Blogs (Übersicht und Artikel), Vorbild: Audio Konverter,
+ * Bildkonverter und Favicon Generator (--eq-*). Gemeinsame Quelle für
+ * BlogIndexPage.astro (.blog-index-main) und BlogArticleLayout.astro (.blog-main).
+ *
+ * Barrierefreiheit (WCAG 2.1 AA, geprüft in tests/unit/blog-console.spec.ts):
+ * Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1.
+ * Goldknopf (alle Buttons des Blogs): hellgold mit weisser Schrift und geschlossener
+ * dunkler Kontur in beiden Themes. Weiss auf Hellgold allein erreicht nur 1,3–2,1:1,
+ * den Kontrast trägt die Kontur (Weiss/Kontur und Kontur/jede Goldstufe >= 4,5:1).
+ */
+.blog-index-main,
+.blog-main {
+  --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
+  --eq-console-border: #b5ae9f;
+  --eq-console-text: #14213a;
+  --eq-console-muted: #3f4a60;
+  --eq-console-gold: #734d10;
+  --eq-console-shadow: 0 24px 48px -28px rgba(40, 30, 10, 0.35);
+  --eq-screen-bg: linear-gradient(180deg, #f5f3ee, #e9e6de);
+  --eq-screen-border: #b5ae9f;
+  --eq-screen-shadow: inset 0 1px 0 #ffffff;
+  --eq-lcd-bg: #fdfcfa;
+  --eq-lcd-border: #b5ae9f;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 48px);
+  --eq-field-border: #7d7767;
+  --eq-rail-blue: #0f5aa8;
+  --eq-link: #0058a0;
+  --eq-plate-text: #14213a;
+  --eq-plate-link: #0058a0;
+  --eq-plate-border: #8f96a1;
+  --eq-plate-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(20, 33, 58, 0.12);
+  --eq-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.35) 0 1px,
+      rgba(0, 0, 0, 0.02) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #dcdee2 0%,
+      #eeeff1 18%,
+      #f8f8f9 32%,
+      #e4e6e9 50%,
+      #f1f2f3 66%,
+      #e0e2e6 84%,
+      #dcdee2 100%
+    );
+  --eq-focus: #0058a0;
+  --eq-knob-face: linear-gradient(180deg, #f7e0a3 0%, #ebc97e 45%, #d9b062 100%);
+  --eq-knob-face-hover: linear-gradient(180deg, #f0d48c 0%, #e0b965 45%, #cc9f4c 100%);
+  --eq-knob-border: #9e7026;
+  --eq-knob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(40, 30, 10, 0.3);
+  --eq-on-knob: #ffffff;
+  --eq-on-knob-contour:
+    1px 0 0 #2e1f06, -1px 0 0 #2e1f06, 0 1px 0 #2e1f06, 0 -1px 0 #2e1f06, 1px 1px 0 #2e1f06,
+    -1px 1px 0 #2e1f06, 1px -1px 0 #2e1f06, -1px -1px 0 #2e1f06;
+  --eq-on-knob-icon: drop-shadow(1px 0 0 #2e1f06) drop-shadow(-1px 0 0 #2e1f06)
+    drop-shadow(0 1px 0 #2e1f06) drop-shadow(0 -1px 0 #2e1f06);
+}
+
+[data-theme='dark'] .blog-index-main,
+[data-theme='dark'] .blog-main {
+  --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --eq-console-border: #3b4658;
+  --eq-console-text: #eef1f5;
+  --eq-console-muted: #a3acb9;
+  --eq-console-gold: #e9c27c;
+  --eq-console-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  --eq-screen-bg: linear-gradient(180deg, #3a3c42, #26282d);
+  --eq-screen-border: #4a4d55;
+  --eq-screen-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --eq-lcd-bg: #151a22;
+  --eq-lcd-border: #0c0f14;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 48px);
+  --eq-field-border: #8d94a1;
+  --eq-rail-blue: #2f8ae8;
+  --eq-link: #e9c27c;
+  --eq-plate-text: #1b2230;
+  --eq-plate-link: #14213a;
+  --eq-plate-border: #5d6168;
+  --eq-plate-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --eq-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.035) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #8a8f97 0%,
+      #c9ccd1 18%,
+      #e9eaec 32%,
+      #b9bcc2 50%,
+      #dcdde0 66%,
+      #a6aab1 84%,
+      #8d9198 100%
+    );
+  --eq-focus: #69dce8;
+  --eq-knob-border: #d9b062;
+  --eq-knob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Erzwungene Farben (Windows-Kontrastmodus): Systemfarben statt Konturen */
+@media (forced-colors: active) {
+  .blog-index-main,
+  .blog-main {
+    --eq-on-knob-contour: none;
+    --eq-on-knob-icon: none;
+  }
+}
