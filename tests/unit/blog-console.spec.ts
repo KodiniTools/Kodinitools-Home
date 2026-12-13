@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { splitArticleHead } from '../../src/content/articleHead';
-import { BLOG_HOME_URL } from '../../src/i18n/lang';
 
 // Konsolen-Look des ganzen Blogs: gemeinsame Werte (blog-console.css) und Artikel-Layout.
 const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -106,15 +105,20 @@ describe('Blog-Konsole: Kontraste (WCAG 2.1 AA)', () => {
 });
 
 describe('Blog: „Startseite“ der Brotkrumen-Zeile', () => {
-  it('führt in Übersicht und Artikeln zur Audio-Konverter-Landingpage', () => {
-    expect(BLOG_HOME_URL).toEqual({
-      de: 'https://kodinitools.com/audiokonverter/',
-      en: 'https://kodinitools.com/audiokonverter/?lang=en',
-    });
-    const index = read('../../src/components/pages/BlogIndexPage.astro');
-    expect(index).toContain('<a href={BLOG_HOME_URL[lang]}>{HOME_LABEL[lang]}</a>');
-    expect(layout).toContain('const homeHref = BLOG_HOME_URL[lang]');
+  const index = read('../../src/components/pages/BlogIndexPage.astro');
+  const home = (file: string): string | undefined =>
+    /^home: (.+)$/m.exec(read(`../../src/content/blog/${file}`).split('---')[1] ?? '')?.[1];
+
+  it('führt in Übersicht und Artikeln standardmässig zur Website-Startseite', () => {
+    expect(index).toContain('<a href={HOME_PATH[lang]}>{HOME_LABEL[lang]}</a>');
+    expect(layout).toContain('const homeHref = home ?? HOME_PATH[lang]');
     expect(layout).toContain('<a href={homeHref}>{homeLabel}</a>');
+    expect(home('de/audio-normalisieren.html')).toBeUndefined();
+  });
+
+  it('führt im Artikel des Audio Konverters zu dessen Landingpage', () => {
+    expect(home('de/audiodatei-format-aendern.html')).toBe('/audiokonverter/');
+    expect(home('en/change-audio-file-format.html')).toBe('/audiokonverter/?lang=en');
   });
 });
 

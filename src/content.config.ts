@@ -24,6 +24,11 @@ const blog = defineCollection({
       modified: isoDate.optional(),
       /** Slug desselben Artikels in der anderen Sprache (hreflang). */
       alternate: slug,
+      /**
+       * Ziel von „Startseite“ in der Brotkrumen-Zeile dieses Artikels, z. B. die Landingpage
+       * des zugehörigen Tools („/audiokonverter/“); ohne Angabe = Website-Startseite.
+       */
+      home: sitePath.optional(),
       /** Social-Preview-Bild (1200×630); ohne Angabe = Standardbild. */
       ogImage: z.string().optional(),
       /** Karte in der Blog-Übersicht. */

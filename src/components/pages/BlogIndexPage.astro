@@ -4,7 +4,7 @@ import TickerBar from '../TickerBar.astro'
 import SiteFooter from '../SiteFooter.astro'
 import SiteFont from '../SiteFont.astro'
 import { compareNewestFirst, getArticles, toBlogPost, type BlogPost } from '../../content/blog'
-import { alternates, BLOG_HOME_URL, HOME_LABEL, OG_LOCALE, SITE, type Lang } from '../../i18n/lang'
+import { alternates, HOME_LABEL, HOME_PATH, OG_LOCALE, SITE, type Lang } from '../../i18n/lang'
 import { pageMetaFor } from '../../content/content'
 import { BLOG_INDEX, BLOG_INDEX_PATH } from '../../i18n/blog-index'
 
@@ -519,7 +519,7 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
     <div class="blog-index-container">
 
       <nav class="blog-breadcrumb" aria-label="Breadcrumb">
-        <a href={BLOG_HOME_URL[lang]}>{HOME_LABEL[lang]}</a>
+        <a href={HOME_PATH[lang]}>{HOME_LABEL[lang]}</a>
         <span aria-hidden="true">›</span>
         <span aria-current="page">Blog</span>
       </nav>
