@@ -26,17 +26,14 @@ describe('Blog-Übersicht im Konsolen-Look', () => {
     expect(css).toMatch(/\.blog-card,\s*\.blog-featured-card \{[^}]*var\(--eq-screen-bg\)/);
   });
 
-  it('Goldknopf: hell weisse Schrift nur mit geschlossener Kontur, dunkel dunkle Schrift', () => {
-    const light = rule('.blog-index-main');
-    const dark = rule('[data-theme="dark"] .blog-index-main');
-    expect(light).toContain('--eq-on-knob: #ffffff');
-    const contour = light.slice(
-      light.indexOf('--eq-on-knob-contour'),
-      light.indexOf('--eq-on-knob-icon'),
-    );
-    expect(contour.match(/#4a2f0a/g)).toHaveLength(8);
-    expect(dark).toContain('--eq-on-knob: #2a1a04');
-    expect(dark).toContain('--eq-on-knob-contour: none');
+  it('holt die Konsolen-Werte aus der gemeinsamen Blog-Datei', () => {
+    expect(css).toContain("@import '../../styles/blog-console.css';");
+    expect(css).not.toMatch(/--eq-[a-z-]+:/);
+  });
+
+  it('Goldknopf: hellgold, weisse Schrift mit geschlossener Kontur', () => {
+    expect(rule('.blog-top-btn')).toContain('background: var(--eq-knob-face)');
+    expect(rule('.blog-top-btn')).toContain('color: var(--eq-on-knob)');
     expect(rule('.blog-top-btn')).toContain('text-shadow: var(--eq-on-knob-contour)');
   });
 

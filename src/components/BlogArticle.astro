@@ -2,6 +2,7 @@
 // Rendert einen Blog-Artikel aus der Collection (src/content/blog/) im Artikel-Layout.
 import BlogArticleLayout from '../layouts/BlogArticleLayout.astro';
 import { alternateUrl, articleUrl, type BlogEntry } from '../content/blog';
+import { splitArticleHead } from '../content/articleHead';
 
 interface Props {
   entry: BlogEntry;
@@ -9,6 +10,8 @@ interface Props {
 
 const { entry } = Astro.props;
 const { title, description, published, modified, lang, ogImage } = entry.data;
+// Kopf (Titel + Meta) als Metallplatte, Rumpf als Bildschirm-Modul der Konsole
+const { head, body } = splitArticleHead(entry.body ?? '');
 ---
 
 <BlogArticleLayout
@@ -21,5 +24,6 @@ const { title, description, published, modified, lang, ogImage } = entry.data;
   lang={lang}
   ogImage={ogImage}
 >
-  <Fragment set:html={entry.body} />
+  {head && <Fragment slot="head" set:html={head} />}
+  <Fragment set:html={body} />
 </BlogArticleLayout>
