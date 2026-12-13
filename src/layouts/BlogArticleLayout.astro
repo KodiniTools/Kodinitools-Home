@@ -6,6 +6,7 @@ import GlobalNav from '../components/GlobalNav.astro'
 import TickerBar from '../components/TickerBar.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { getSiteBackgroundStyle } from '../content/content'
+import { BLOG_HOME_URL } from '../i18n/lang'
 
 // Globale Basis-Schrift (im Admin per Kachel gesetzt, sprachübergreifend).
 // Globale Seiten-Hintergrundfarbe (Admin-Tab „Hintergrund", sprachübergreifend).
@@ -30,7 +31,8 @@ interface Props {
 const { title, description, canonical, publishedDate, lang, altHref, modifiedDate, ogImage } = Astro.props
 const DEFAULT_OG_IMAGE = 'https://kodinitools.com/image/kodinitools-og-image.jpg'
 const ogImageUrl = ogImage ? new URL(ogImage, 'https://kodinitools.com').href : DEFAULT_OG_IMAGE
-const homeHref = lang === 'de' ? '/' : '/en/'
+// „Startseite“ der Brotkrumen-Zeile führt zur Audio-Konverter-Landingpage
+const homeHref = BLOG_HOME_URL[lang]
 const blogHref = lang === 'de' ? '/blog/' : '/en/blog/'
 const homeLabel = lang === 'de' ? 'Startseite' : 'Home'
 const hreflangSelf = lang === 'de' ? 'de' : 'en'
@@ -62,7 +64,7 @@ const schemaBreadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: homeLabel, item: `https://kodinitools.com${homeHref}` },
+    { '@type': 'ListItem', position: 1, name: homeLabel, item: homeHref },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: `https://kodinitools.com${blogHref}` },
     { '@type': 'ListItem', position: 3, name: title, item: canonical },
   ],

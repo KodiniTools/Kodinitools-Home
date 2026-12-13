@@ -5,9 +5,10 @@
  *
  * Barrierefreiheit (WCAG 2.1 AA, geprüft in tests/unit/blog-console.spec.ts):
  * Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1.
- * Goldknopf (alle Buttons des Blogs): hellgold mit weisser Schrift und geschlossener
- * dunkler Kontur in beiden Themes. Weiss auf Hellgold allein erreicht nur 1,3–2,1:1,
- * den Kontrast trägt die Kontur (Weiss/Kontur und Kontur/jede Goldstufe >= 4,5:1).
+ * Goldknopf (alle Buttons des Blogs, nach KodiniTools-Design): hellgold. Im hellen Theme
+ * weisse Schrift mit geschlossener dunkler Kontur (Weiss auf Hellgold allein erreicht nur
+ * 1,3–2,1:1, den Kontrast trägt die Kontur), im dunklen Theme dunkle Schrift ohne Kontur
+ * (>= 4,5:1 auf jeder Goldstufe).
  */
 .blog-index-main,
 .blog-main {
@@ -105,6 +106,9 @@
   --eq-focus: #69dce8;
   --eq-knob-border: #d9b062;
   --eq-knob-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.5);
+  --eq-on-knob: #2a1a04;
+  --eq-on-knob-contour: none;
+  --eq-on-knob-icon: none;
 }
 
 /* Erzwungene Farben (Windows-Kontrastmodus): Systemfarben statt Konturen */
