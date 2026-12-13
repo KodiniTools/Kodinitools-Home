@@ -25,3 +25,12 @@ export function alternates(paths: Record<Lang, string>) {
     xDefault: `${SITE}${paths.de}`,
   };
 }
+
+/**
+ * Ziel von „Startseite“ in der Brotkrumen-Zeile des Blogs (Übersicht und Artikel):
+ * die Landingpage des Audio Konverters statt der Website-Startseite.
+ */
+export const BLOG_HOME_URL: Record<Lang, string> = {
+  de: `${SITE}/audiokonverter/`,
+  en: `${SITE}/audiokonverter/?lang=en`,
+};

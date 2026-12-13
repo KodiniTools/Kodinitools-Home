@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { splitArticleHead } from '../../src/content/articleHead';
+import { BLOG_HOME_URL } from '../../src/i18n/lang';
 
 // Konsolen-Look des ganzen Blogs: gemeinsame Werte (blog-console.css) und Artikel-Layout.
 const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -78,23 +79,43 @@ describe('Blog-Konsole: Kontraste (WCAG 2.1 AA)', () => {
     expect(failures).toEqual([]);
   });
 
-  it.each(Object.entries(themes))(
-    '%s: Goldknopf hellgold, Weiss/Kontur und Kontur/jede Goldstufe mindestens 4.5:1',
-    (_, theme) => {
-      const contour = value(theme, '--eq-on-knob-contour');
-      expect(new Set(contour).size).toBe(1);
-      expect(contour).toHaveLength(8);
-      const outline = contour[0] ?? '';
-      expect(value(theme, '--eq-on-knob')).toEqual(['#ffffff']);
-      expect(contrast('#ffffff', outline)).toBeGreaterThanOrEqual(4.5);
-      for (const face of ['--eq-knob-face', '--eq-knob-face-hover']) {
-        for (const stop of value(theme, face)) {
-          expect(contrast('#ffffff', stop)).toBeLessThan(2.5); // hell, kein Dunkelgold
-          expect(contrast(outline, stop)).toBeGreaterThanOrEqual(4.5);
-        }
-      }
-    },
-  );
+  const FACES = ['--eq-knob-face', '--eq-knob-face-hover'];
+
+  it('hell: Goldknopf mit weisser Schrift, Weiss/Kontur und Kontur/jede Goldstufe mindestens 4.5:1', () => {
+    const contour = value(light, '--eq-on-knob-contour');
+    expect(new Set(contour).size).toBe(1);
+    expect(contour).toHaveLength(8);
+    const outline = contour[0] ?? '';
+    expect(value(light, '--eq-on-knob')).toEqual(['#ffffff']);
+    expect(contrast('#ffffff', outline)).toBeGreaterThanOrEqual(4.5);
+    for (const stop of FACES.flatMap((face) => value(light, face))) {
+      expect(contrast('#ffffff', stop)).toBeLessThan(2.5); // hell, kein Dunkelgold
+      expect(contrast(outline, stop)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('dunkel: Goldknopf mit dunkler Schrift ohne Kontur, mindestens 4.5:1 auf jeder Goldstufe', () => {
+    expect(dark).toContain('--eq-on-knob-contour: none;');
+    expect(dark).toContain('--eq-on-knob-icon: none;');
+    const text = hexes(dark, '--eq-on-knob')[0] ?? '';
+    expect(contrast(text, '#000000')).toBeLessThan(1.5); // dunkle Schrift
+    for (const stop of FACES.flatMap((face) => value(dark, face))) {
+      expect(contrast(text, stop)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+describe('Blog: „Startseite“ der Brotkrumen-Zeile', () => {
+  it('führt in Übersicht und Artikeln zur Audio-Konverter-Landingpage', () => {
+    expect(BLOG_HOME_URL).toEqual({
+      de: 'https://kodinitools.com/audiokonverter/',
+      en: 'https://kodinitools.com/audiokonverter/?lang=en',
+    });
+    const index = read('../../src/components/pages/BlogIndexPage.astro');
+    expect(index).toContain('<a href={BLOG_HOME_URL[lang]}>{HOME_LABEL[lang]}</a>');
+    expect(layout).toContain('const homeHref = BLOG_HOME_URL[lang]');
+    expect(layout).toContain('<a href={homeHref}>{homeLabel}</a>');
+  });
 });
 
 describe('Blog-Artikel im Konsolen-Look', () => {
