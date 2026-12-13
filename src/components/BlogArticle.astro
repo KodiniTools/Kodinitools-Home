@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, description, published, modified, lang, ogImage } = entry.data;
+const { title, description, published, modified, lang, ogImage, home } = entry.data;
 // Kopf (Titel + Meta) als Metallplatte, Rumpf als Bildschirm-Modul der Konsole
 const { head, body } = splitArticleHead(entry.body ?? '');
 ---
@@ -23,6 +23,7 @@ const { head, body } = splitArticleHead(entry.body ?? '');
   modifiedDate={modified}
   lang={lang}
   ogImage={ogImage}
+  home={home}
 >
   {head && <Fragment slot="head" set:html={head} />}
   <Fragment set:html={body} />
