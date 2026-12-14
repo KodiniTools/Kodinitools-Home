@@ -171,7 +171,24 @@ export function renderNavTranslations(): string {
  * Setzt die erzeugten Abschnitte (Links, Übersetzungstabelle) in das deutsche Partial ein.
  * Alles andere (Styles, Marke, Schalter, Script) bleibt handgepflegt.
  */
+const NAV_LANG_START =
+  '/* NAV-LANG:START erzeugt aus src/styles/nav-lang-switcher.css (npm run nav), nicht von Hand bearbeiten */';
+const NAV_LANG_END = '/* NAV-LANG:END */';
+
+/** Zentrale Sprachumschalter-Regeln (eine Quelle für Partial und GlobalNav.astro). */
+export function navLangCss(): string {
+  return readFileSync(resolve('src/styles/nav-lang-switcher.css'), 'utf-8').trimEnd();
+}
+
+function syncNavLang(navDe: string): string {
+  const start = navDe.indexOf(NAV_LANG_START);
+  const end = navDe.indexOf(NAV_LANG_END);
+  if (start < 0 || end < start) throw new Error('NAV-LANG-Marken fehlen in partials/nav.html');
+  return `${navDe.slice(0, start + NAV_LANG_START.length)}\n${navLangCss()}\n${navDe.slice(end)}`;
+}
+
 export function syncNav(navDe: string): string {
+  navDe = syncNavLang(navDe);
   const start = navDe.indexOf(NAV_LINKS_START);
   const end = navDe.indexOf(NAV_LINKS_END);
   if (start < 0 || end < start) throw new Error('NAV-LINKS-Marken fehlen in partials/nav.html');

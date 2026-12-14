@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Sprachumschalter (DE/EN) – EINZIGE Quelle für alle Tool-Seiten.
+   Vorgabe Kodini 14.12.2026, Werte wie Home .kt-btn-gold (tokens.json › „Buttons (Gold)“):
+   aktiv = Hellgold; Hell: weisse Schrift mit 1-px-Kontur #2a1a04, Rahmen #7a5218;
+   Dunkel: Schrift #2a1a04 ohne Kontur, Rahmen #d3ab6f.
+   Absichtlich hohe Spezifität (#kt-global-nav doppelt) + !important: Tool-CSS soll den
+   Umschalter nicht mehr verändern können. Tools dürfen .global-nav-lang-* NICHT stylen.
+   ========================================================================== */
+html body nav#kt-global-nav#kt-global-nav.global-nav {
+    --kt-nav-gold-1: #f7e8c9;
+    --kt-nav-gold-2: #ecd6ae;
+    --kt-nav-gold-3: #dcba85;
+    --kt-nav-gold-hover-1: #efdcb6;
+    --kt-nav-gold-hover-2: #e0c290;
+    --kt-nav-gold-hover-3: #d2a96b;
+    --kt-nav-gold-active-1: #e0c290;
+    --kt-nav-gold-active-2: #d2a96b;
+    --kt-nav-gold-active-3: #cc9e5c;
+    --kt-nav-gold-ink: #2a1a04;
+    --kt-nav-gold-text: #ffffff;
+    --kt-nav-gold-contour: 1px 0 0 var(--kt-nav-gold-ink), -1px 0 0 var(--kt-nav-gold-ink), 0 1px 0 var(--kt-nav-gold-ink), 0 -1px 0 var(--kt-nav-gold-ink), 1px 1px 0 var(--kt-nav-gold-ink), -1px 1px 0 var(--kt-nav-gold-ink), 1px -1px 0 var(--kt-nav-gold-ink), -1px -1px 0 var(--kt-nav-gold-ink);
+    --kt-nav-gold-border: #7a5218;
+    --kt-nav-gold-focus: #0058a0;
+    --kt-nav-gold-shadow: 0 2px 8px rgba(122, 82, 24, 0.22);
+    --kt-nav-lang-text: #14213a;
+    --kt-nav-lang-hover-bg: rgba(122, 82, 24, 0.1);
+    --kt-nav-lang-frame: rgba(122, 82, 24, 0.28);
+}
+
+html[data-theme="dark"] body nav#kt-global-nav#kt-global-nav.global-nav {
+    --kt-nav-gold-1: #f1deba;
+    --kt-nav-gold-2: #e3c798;
+    --kt-nav-gold-3: #d3ab6f;
+    --kt-nav-gold-hover-1: #e6cca0;
+    --kt-nav-gold-hover-2: #d8b37a;
+    --kt-nav-gold-hover-3: #cc9e5c;
+    --kt-nav-gold-active-1: #d8b37a;
+    --kt-nav-gold-active-2: #d0a464;
+    --kt-nav-gold-active-3: #cc9e5c;
+    --kt-nav-gold-text: #2a1a04;
+    --kt-nav-gold-contour: none;
+    --kt-nav-gold-border: #d3ab6f;
+    --kt-nav-gold-focus: #f1deba;
+    --kt-nav-gold-shadow: 0 6px 20px rgba(212, 162, 87, 0.22);
+    --kt-nav-lang-text: #f2eee2;
+    --kt-nav-lang-hover-bg: rgba(241, 222, 186, 0.12);
+    --kt-nav-lang-frame: rgba(241, 222, 186, 0.28);
+}
+
+/* Bevor das Nav-Skript data-theme setzt: Systemeinstellung */
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme]) body nav#kt-global-nav#kt-global-nav.global-nav {
+        --kt-nav-gold-1: #f1deba;
+        --kt-nav-gold-2: #e3c798;
+        --kt-nav-gold-3: #d3ab6f;
+        --kt-nav-gold-hover-1: #e6cca0;
+        --kt-nav-gold-hover-2: #d8b37a;
+        --kt-nav-gold-hover-3: #cc9e5c;
+        --kt-nav-gold-active-1: #d8b37a;
+        --kt-nav-gold-active-2: #d0a464;
+        --kt-nav-gold-active-3: #cc9e5c;
+        --kt-nav-gold-text: #2a1a04;
+        --kt-nav-gold-contour: none;
+        --kt-nav-gold-border: #d3ab6f;
+        --kt-nav-gold-focus: #f1deba;
+        --kt-nav-gold-shadow: 0 6px 20px rgba(212, 162, 87, 0.22);
+        --kt-nav-lang-text: #f2eee2;
+        --kt-nav-lang-hover-bg: rgba(241, 222, 186, 0.12);
+        --kt-nav-lang-frame: rgba(241, 222, 186, 0.28);
+    }
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-switcher {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+    margin: 0 !important;
+    border: 1px solid var(--kt-nav-lang-frame) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.25rem !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0.4rem 0.6rem !important;
+    border: 1px solid transparent !important;
+    border-radius: 0.375rem !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--kt-nav-lang-text) !important;
+    text-shadow: none !important;
+    font-family: 'Supreme', Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:hover {
+    background: var(--kt-nav-lang-hover-bg) !important;
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active {
+    border-color: var(--kt-nav-gold-border) !important;
+    background-color: var(--kt-nav-gold-2) !important;
+    background-image: linear-gradient(180deg, var(--kt-nav-gold-1) 0%, var(--kt-nav-gold-2) 45%, var(--kt-nav-gold-3) 100%) !important;
+    color: var(--kt-nav-gold-text) !important;
+    text-shadow: var(--kt-nav-gold-contour) !important;
+    box-shadow: var(--kt-nav-gold-shadow) !important;
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active:hover {
+    background-color: var(--kt-nav-gold-hover-2) !important;
+    background-image: linear-gradient(180deg, var(--kt-nav-gold-hover-1) 0%, var(--kt-nav-gold-hover-2) 45%, var(--kt-nav-gold-hover-3) 100%) !important;
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active:active {
+    background-color: var(--kt-nav-gold-active-2) !important;
+    background-image: linear-gradient(180deg, var(--kt-nav-gold-active-1) 0%, var(--kt-nav-gold-active-2) 50%, var(--kt-nav-gold-active-3) 100%) !important;
+    box-shadow: inset 0 2px 4px rgba(42, 26, 4, 0.28) !important;
+}
+
+html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:focus-visible {
+    outline: 3px solid var(--kt-nav-gold-focus) !important;
+    outline-offset: 2px !important;
+}
+
+@media (max-width: 768px) {
+    html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
+        padding: 0.3rem 0.5rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Windows-Kontrastmodus: Systemfarben, Kontur entfällt, Rahmen bleibt sichtbar */
+@media (forced-colors: active) {
+    html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active {
+        border-color: ButtonText !important;
+        text-shadow: none !important;
+    }
+}
