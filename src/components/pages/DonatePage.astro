@@ -191,8 +191,11 @@ const paypalUrl = 'https://www.paypal.com/qrcodes/managed/3dd3fbb9-29f0-4293-809
       margin: 2rem 0;
     }
 
+    /* Dunkel: Navy statt Gold, damit Hellgold-Buttons und weisser Text sich abheben
+       (Weiss auf dem früheren Gold #c9984d nur 2,4:1). */
     [data-theme="dark"] .donate-action {
-      background: linear-gradient(135deg, #c9984d 0%, #a67d3d 100%);
+      background: linear-gradient(135deg, #142640 0%, #0e1c32 100%);
+      border: 1px solid #1d3a5c;
     }
 
     .donate-content p.donate-action-text {
@@ -238,27 +241,22 @@ const paypalUrl = 'https://www.paypal.com/qrcodes/managed/3dd3fbb9-29f0-4293-809
       align-items: center;
     }
 
+    /* Farben, Rahmen, Zustände: .kt-btn-gold (styles/parts/buttons.css). */
     .donate-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: #ffffff;
-      color: var(--primary-color, #014f99);
-      text-decoration: none;
+      min-height: 44px;
+      box-sizing: border-box;
       font-weight: 700;
       font-size: 0.95rem;
       padding: 0.8rem 1.6rem;
       border-radius: 0.75rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
-
-    [data-theme="dark"] .donate-btn { color: #091428; }
 
     .donate-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-      text-decoration: none;
     }
 
     .donate-signature {
@@ -278,25 +276,17 @@ const paypalUrl = 'https://www.paypal.com/qrcodes/managed/3dd3fbb9-29f0-4293-809
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      min-height: 44px;
+      box-sizing: border-box;
       padding: 0.7rem 1.4rem;
-      background: linear-gradient(135deg, #014f99 0%, #003971 100%);
-      color: #ffffff;
-      text-decoration: none;
       border-radius: 0.75rem;
       font-weight: 600;
       font-size: 0.88rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 15px rgba(1, 79, 153, 0.3);
-    }
-
-    [data-theme="dark"] .donate-back-btn {
-      background: linear-gradient(135deg, #c9984d 0%, #a67d3d 100%);
-      color: #091428;
     }
 
     .donate-back-btn:hover {
       transform: translateY(-2px);
-      text-decoration: none;
     }
 
     @media (max-width: 600px) {
@@ -371,7 +361,7 @@ const paypalUrl = 'https://www.paypal.com/qrcodes/managed/3dd3fbb9-29f0-4293-809
                 <img src="/image/qrcode.png" alt={t.paypalQrAlt} width="160" height="160" loading="lazy" />
                 <span>{t.scanHint}</span>
               </div>
-              <a href={paypalUrl} class="donate-btn" target="_blank" rel="noopener">
+              <a href={paypalUrl} class="donate-btn kt-btn-gold" target="_blank" rel="noopener">
                 {t.paypalButton}
               </a>
             </div>
@@ -380,7 +370,7 @@ const paypalUrl = 'https://www.paypal.com/qrcodes/managed/3dd3fbb9-29f0-4293-809
                 <img src="/image/qr-code.png" alt={t.coffeeQrAlt} width="160" height="160" loading="lazy" />
                 <span>{t.scanHint}</span>
               </div>
-              <a href="https://www.buymeacoffee.com/dinkoramic" class="donate-btn" target="_blank" rel="noopener">
+              <a href="https://www.buymeacoffee.com/dinkoramic" class="donate-btn kt-btn-gold" target="_blank" rel="noopener">
                 Buy Me a Coffee →
               </a>
             </div>
@@ -394,7 +384,7 @@ const paypalUrl = 'https://www.paypal.com/qrcodes/managed/3dd3fbb9-29f0-4293-809
       </div>
 
       <div class="donate-back">
-        <a href={HOME_PATH[lang]} class="donate-back-btn">
+        <a href={HOME_PATH[lang]} class="donate-back-btn kt-btn-gold">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
           </svg>
