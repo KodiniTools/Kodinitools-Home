@@ -40,7 +40,9 @@ describe('Sprachumschalter (zentral)', () => {
       .map(([, sel, body]) => ({ sel: sel.trim(), body }));
     expect(rules.length).toBeGreaterThan(5);
     for (const { sel, body } of rules) {
-      expect(sel).toContain('nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav');
+      expect(sel).toContain(
+        'nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav',
+      );
       for (const decl of body
         .split(';')
         .map((d) => d.trim())
