@@ -35,15 +35,15 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 57, 113, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 57, 113, 0.12);
   /* Buttons (Gold) */
-  --btn-gold-1: #f7e0a3;
-  --btn-gold-2: #ebc97e;
-  --btn-gold-3: #d9b062;
-  --btn-gold-hover-1: #f0d48c;
-  --btn-gold-hover-2: #e0b965;
-  --btn-gold-hover-3: #cc9f4c;
-  --btn-gold-active-1: #e0b965;
-  --btn-gold-active-2: #d4aa58;
-  --btn-gold-active-3: #cc9f4c;
+  --btn-gold-1: #f7e8c9;
+  --btn-gold-2: #ecd6ae;
+  --btn-gold-3: #dcba85;
+  --btn-gold-hover-1: #efdcb6;
+  --btn-gold-hover-2: #e0c290;
+  --btn-gold-hover-3: #d2a96b;
+  --btn-gold-active-1: #e0c290;
+  --btn-gold-active-2: #d2a96b;
+  --btn-gold-active-3: #cc9e5c;
   --btn-gold-bg: linear-gradient(180deg, var(--btn-gold-1) 0%, var(--btn-gold-2) 45%, var(--btn-gold-3) 100%);
   --btn-gold-bg-hover: linear-gradient(180deg, var(--btn-gold-hover-1) 0%, var(--btn-gold-hover-2) 45%, var(--btn-gold-hover-3) 100%);
   --btn-gold-bg-active: linear-gradient(180deg, var(--btn-gold-active-1) 0%, var(--btn-gold-active-2) 50%, var(--btn-gold-active-3) 100%);
@@ -116,11 +116,20 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.7);
   /* Buttons (Gold) */
+  --btn-gold-1: #f1deba;
+  --btn-gold-2: #e3c798;
+  --btn-gold-3: #d3ab6f;
+  --btn-gold-hover-1: #e6cca0;
+  --btn-gold-hover-2: #d8b37a;
+  --btn-gold-hover-3: #cc9e5c;
+  --btn-gold-active-1: #d8b37a;
+  --btn-gold-active-2: #d0a464;
+  --btn-gold-active-3: #cc9e5c;
   --btn-gold-text: #2a1a04;
   --btn-gold-contour: none;
   --btn-gold-icon-contour: none;
-  --btn-gold-border: #d9b062;
-  --btn-gold-focus: #f7e0a3;
+  --btn-gold-border: #d3ab6f;
+  --btn-gold-focus: #f1deba;
   --btn-gold-shadow: 0 6px 20px rgba(212, 162, 87, 0.22);
   --btn-gold-disabled-bg: #3a3324;
   --btn-gold-disabled-text: #cbbd9c;
