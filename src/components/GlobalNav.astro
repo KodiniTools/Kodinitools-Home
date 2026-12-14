@@ -6,6 +6,7 @@ import {
   navPagePairs,
   navUrl,
 } from '../content/navigation'
+import '../styles/nav-lang-switcher.css'
 
 interface Props {
   lang: 'de' | 'en'
@@ -472,48 +473,10 @@ html {
     line-height: 1;
 }
 
-.global-nav-lang-switcher {
-    display: flex;
-    gap: 0.25rem;
-    border: 1px solid var(--nav-border);
-    border-radius: 0.5rem;
-    padding: 0.25rem;
-}
-
-.global-nav-lang-btn {
-    padding: 0.4rem 0.6rem;
-    border: none;
-    background: transparent;
-    border-radius: 0.375rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--nav-text);
-    font-family: 'Supreme', Arial, 'Helvetica Neue', Helvetica, sans-serif;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-}
-
-.global-nav-lang-btn:hover { background: var(--nav-bg-hover); }
-
-.global-nav-lang-btn.active {
-    background: var(--accent-color);
-    color: #ffffff;
-}
-
-:global([data-theme="dark"]) .global-nav-lang-btn.active { color: #0C0C10; }
-
-@media (max-width: 768px) {
-    .global-nav-lang-btn {
-        padding: 0.3rem 0.5rem;
-        font-size: 0.8rem;
-    }
-}
+/* Sprachumschalter: zentrale Regeln in src/styles/nav-lang-switcher.css (auch im SSI-Partial). */
 </style>
 
-<nav class="global-nav sticky" role="navigation" aria-label={aria('aria.mainNav')}>
+<nav id="kt-global-nav" class="global-nav sticky" role="navigation" aria-label={aria('aria.mainNav')}>
     <div class="global-nav-container">
         <a href="https://kodinitools.com/" class="global-nav-brand">
             <img src="/image/logo.webp" alt="KodiniTools Logo" class="brand-logo-icon" />
