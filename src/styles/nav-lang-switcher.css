@@ -97,6 +97,9 @@ html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
     box-shadow: none !important;
     color: var(--kt-nav-lang-text) !important;
     text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    paint-order: normal !important;
+    filter: none !important;
     font-family: 'Supreme', Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
     font-size: 0.85rem !important;
     font-weight: 400 !important;
