@@ -562,10 +562,10 @@ html:not(.custom-nav-page) {
    Vorgabe Kodini 14.12.2026, Werte wie Home .kt-btn-gold (tokens.json › „Buttons (Gold)“):
    aktiv = Hellgold; Hell: weisse Schrift mit 1-px-Kontur #2a1a04, Rahmen #7a5218;
    Dunkel: Schrift #2a1a04 ohne Kontur, Rahmen #d3ab6f.
-   Absichtlich hohe Spezifität (#kt-global-nav doppelt) + !important: Tool-CSS soll den
+   Absichtlich hohe Spezifität (#kt-global-nav vierfach, Tools nutzen bis zu 3 IDs) + !important: Tool-CSS soll den
    Umschalter nicht mehr verändern können. Tools dürfen .global-nav-lang-* NICHT stylen.
    ========================================================================== */
-html body nav#kt-global-nav#kt-global-nav.global-nav {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav {
     --kt-nav-gold-1: #f7e8c9;
     --kt-nav-gold-2: #ecd6ae;
     --kt-nav-gold-3: #dcba85;
@@ -586,7 +586,7 @@ html body nav#kt-global-nav#kt-global-nav.global-nav {
     --kt-nav-lang-frame: rgba(122, 82, 24, 0.28);
 }
 
-html[data-theme="dark"] body nav#kt-global-nav#kt-global-nav.global-nav {
+html[data-theme="dark"] body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav {
     --kt-nav-gold-1: #f1deba;
     --kt-nav-gold-2: #e3c798;
     --kt-nav-gold-3: #d3ab6f;
@@ -608,7 +608,7 @@ html[data-theme="dark"] body nav#kt-global-nav#kt-global-nav.global-nav {
 
 /* Bevor das Nav-Skript data-theme setzt: Systemeinstellung */
 @media (prefers-color-scheme: dark) {
-    html:not([data-theme]) body nav#kt-global-nav#kt-global-nav.global-nav {
+    html:not([data-theme]) body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav {
         --kt-nav-gold-1: #f1deba;
         --kt-nav-gold-2: #e3c798;
         --kt-nav-gold-3: #d3ab6f;
@@ -629,7 +629,7 @@ html[data-theme="dark"] body nav#kt-global-nav#kt-global-nav.global-nav {
     }
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-switcher {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-switcher {
     display: flex !important;
     align-items: center !important;
     gap: 0.25rem !important;
@@ -641,7 +641,7 @@ html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-switcher {
     box-shadow: none !important;
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -672,11 +672,11 @@ html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
     transition: background-color 0.2s ease, color 0.2s ease !important;
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:hover {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:hover {
     background: var(--kt-nav-lang-hover-bg) !important;
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active {
     border-color: var(--kt-nav-gold-border) !important;
     background-color: var(--kt-nav-gold-2) !important;
     background-image: linear-gradient(180deg, var(--kt-nav-gold-1) 0%, var(--kt-nav-gold-2) 45%, var(--kt-nav-gold-3) 100%) !important;
@@ -685,24 +685,24 @@ html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active
     box-shadow: var(--kt-nav-gold-shadow) !important;
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active:hover {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active:hover {
     background-color: var(--kt-nav-gold-hover-2) !important;
     background-image: linear-gradient(180deg, var(--kt-nav-gold-hover-1) 0%, var(--kt-nav-gold-hover-2) 45%, var(--kt-nav-gold-hover-3) 100%) !important;
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active:active {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active:active {
     background-color: var(--kt-nav-gold-active-2) !important;
     background-image: linear-gradient(180deg, var(--kt-nav-gold-active-1) 0%, var(--kt-nav-gold-active-2) 50%, var(--kt-nav-gold-active-3) 100%) !important;
     box-shadow: inset 0 2px 4px rgba(42, 26, 4, 0.28) !important;
 }
 
-html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:focus-visible {
+html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:focus-visible {
     outline: 3px solid var(--kt-nav-gold-focus) !important;
     outline-offset: 2px !important;
 }
 
 @media (max-width: 768px) {
-    html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
+    html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn {
         padding: 0.3rem 0.5rem !important;
         font-size: 0.8rem !important;
     }
@@ -710,7 +710,7 @@ html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn:focus-
 
 /* Windows-Kontrastmodus: Systemfarben, Kontur entfällt, Rahmen bleibt sichtbar */
 @media (forced-colors: active) {
-    html body nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active {
+    html body nav#kt-global-nav#kt-global-nav#kt-global-nav#kt-global-nav.global-nav .global-nav-lang-btn.active {
         border-color: ButtonText !important;
         text-shadow: none !important;
     }
