@@ -17,3 +17,4 @@
 @import './parts/favorites.css'; /* Favoriten-Feature */
 @import './parts/tool-cards.css'; /* Tool-Karten (Text-first) + Hover-Popup */
 @import './parts/a11y.css'; /* Barrierearme Variante (.kt-a11y auf <html>) */
+@import './parts/buttons.css'; /* Gefüllte Buttons (Hellgold, .kt-btn-gold) – Werte aus tokens.json */

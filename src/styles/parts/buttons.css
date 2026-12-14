@@ -1,0 +1,92 @@
+/*
+ * Gefüllte Buttons (Hellgold) – eine Klasse für alle Seiten der Website.
+ * Werte: tokens.json › „Buttons (Gold)“ (--btn-gold-*), Kontraste prüft tests/unit/tokens.spec.ts.
+ *
+ *  hell:   Hellgold-Verlauf, weisse Schrift mit geschlossener 1-px-Kontur #2a1a04, Rahmen #7a5218
+ *  dunkel: Hellgold-Verlauf, dunkle Schrift #2a1a04 ohne Kontur
+ *
+ * Nur Form und Grösse (Padding, Radius, Schriftgrösse) bleiben in der Komponente.
+ * Die Zeile mit #app[data-design='modern'] hebt die Klasse über die Grundregeln der
+ * modernen Startseite (home-modern.css setzt dort u. a. `a { color: inherit }`).
+ * Zustandsflächen ohne eigene Klasse (aktiver Reiter, Pfeil der überfahrenen Karte)
+ * stehen hier mit in der Liste, damit alle goldenen Flächen dieselben Werte nutzen.
+ */
+.kt-btn-gold,
+#app[data-design='modern'] .kt-btn-gold,
+#app[data-design='modern'] .mh-cat.is-active,
+#app[data-design='modern'] .mh-card:hover .mh-arrow {
+  border: 1px solid var(--btn-gold-border);
+  background-color: var(--btn-gold-2);
+  background-image: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  text-shadow: var(--btn-gold-contour);
+  text-decoration: none;
+  box-shadow: var(--btn-gold-shadow);
+  cursor: pointer;
+}
+
+.kt-btn-gold svg,
+#app[data-design='modern'] .kt-btn-gold svg,
+#app[data-design='modern'] .mh-cat.is-active svg,
+#app[data-design='modern'] .mh-card:hover .mh-arrow svg {
+  filter: var(--btn-gold-icon-contour);
+}
+
+.kt-btn-gold:hover,
+#app[data-design='modern'] .kt-btn-gold:hover,
+#app[data-design='modern'] .mh-cat.is-active:hover {
+  background-color: var(--btn-gold-hover-2);
+  background-image: var(--btn-gold-bg-hover);
+  color: var(--btn-gold-text);
+  text-decoration: none;
+}
+
+.kt-btn-gold:active,
+#app[data-design='modern'] .kt-btn-gold:active,
+#app[data-design='modern'] .mh-cat.is-active:active {
+  background-color: var(--btn-gold-active-2);
+  background-image: var(--btn-gold-bg-active);
+  box-shadow: var(--btn-gold-shadow-active);
+}
+
+.kt-btn-gold:focus-visible,
+#app[data-design='modern'] .kt-btn-gold:focus-visible,
+#app[data-design='modern'] .mh-cat.is-active:focus-visible {
+  outline: 3px solid var(--btn-gold-focus);
+  outline-offset: 3px;
+}
+
+.kt-btn-gold:disabled,
+.kt-btn-gold[aria-disabled='true'],
+#app[data-design='modern'] .kt-btn-gold:disabled,
+#app[data-design='modern'] .kt-btn-gold[aria-disabled='true'] {
+  border-style: dashed;
+  border-color: var(--btn-gold-disabled-border);
+  background-color: var(--btn-gold-disabled-bg);
+  background-image: none;
+  color: var(--btn-gold-disabled-text);
+  text-shadow: none;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.kt-btn-gold:disabled svg,
+.kt-btn-gold[aria-disabled='true'] svg {
+  filter: none;
+}
+
+/* Windows-Kontrastmodus: Systemfarben, Kontur und Verlauf entfallen, Rahmen bleibt sichtbar. */
+@media (forced-colors: active) {
+  .kt-btn-gold,
+  #app[data-design='modern'] .kt-btn-gold,
+  #app[data-design='modern'] .mh-cat.is-active {
+    border-color: ButtonText;
+    text-shadow: none;
+  }
+
+  .kt-btn-gold svg,
+  #app[data-design='modern'] .kt-btn-gold svg {
+    filter: none;
+  }
+}

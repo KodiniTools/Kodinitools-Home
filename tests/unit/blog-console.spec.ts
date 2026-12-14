@@ -78,29 +78,17 @@ describe('Blog-Konsole: Kontraste (WCAG 2.1 AA)', () => {
     expect(failures).toEqual([]);
   });
 
-  const FACES = ['--eq-knob-face', '--eq-knob-face-hover'];
-
-  it('hell: Goldknopf mit weisser Schrift, Weiss/Kontur und Kontur/jede Goldstufe mindestens 4.5:1', () => {
-    const contour = value(light, '--eq-on-knob-contour');
-    expect(new Set(contour).size).toBe(1);
-    expect(contour).toHaveLength(8);
-    const outline = contour[0] ?? '';
-    expect(value(light, '--eq-on-knob')).toEqual(['#ffffff']);
-    expect(contrast('#ffffff', outline)).toBeGreaterThanOrEqual(4.5);
-    for (const stop of FACES.flatMap((face) => value(light, face))) {
-      expect(contrast('#ffffff', stop)).toBeLessThan(2.5); // hell, kein Dunkelgold
-      expect(contrast(outline, stop)).toBeGreaterThanOrEqual(4.5);
-    }
-  });
-
-  it('dunkel: Goldknopf mit dunkler Schrift ohne Kontur, mindestens 4.5:1 auf jeder Goldstufe', () => {
-    expect(dark).toContain('--eq-on-knob-contour: none;');
-    expect(dark).toContain('--eq-on-knob-icon: none;');
-    const text = hexes(dark, '--eq-on-knob')[0] ?? '';
-    expect(contrast(text, '#000000')).toBeLessThan(1.5); // dunkle Schrift
-    for (const stop of FACES.flatMap((face) => value(dark, face))) {
-      expect(contrast(text, stop)).toBeGreaterThanOrEqual(4.5);
-    }
+  // Goldknöpfe nutzen die gemeinsamen Button-Tokens (tokens.json › Buttons (Gold));
+  // deren Kontraste je Goldstufe und Theme prüft tests/unit/tokens.spec.ts.
+  it('Goldknöpfe verweisen auf die Website-Tokens der gefüllten Buttons', () => {
+    expect(light).toContain('--eq-knob-face: var(--btn-gold-bg);');
+    expect(light).toContain('--eq-knob-face-hover: var(--btn-gold-bg-hover);');
+    expect(light).toContain('--eq-knob-border: var(--btn-gold-border);');
+    expect(light).toContain('--eq-on-knob: var(--btn-gold-text);');
+    expect(light).toContain('--eq-on-knob-contour: var(--btn-gold-contour);');
+    expect(light).toContain('--eq-on-knob-icon: var(--btn-gold-icon-contour);');
+    // Dunkel kommt allein aus den Tokens (dunkle Schrift, keine Kontur), keine Sonderwerte.
+    expect(dark).not.toMatch(/--eq-(knob-face|knob-border|on-knob)[a-z-]*:/);
   });
 });
 

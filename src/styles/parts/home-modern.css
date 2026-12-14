@@ -37,12 +37,6 @@
   --md-badge-icon: #6aaef5;
   --md-cta: #d4a257; /* accent */
   --md-cta-hover: #e0b06a; /* accent-hover */
-  --md-on-cta: #ffffff; /* Schrift auf gefüllten Goldflächen (wie Playlist-Generator) */
-  /* Gefüllte Buttons: dunkles Gold, damit Weiß lesbar ist (Playlist-Generator --ds-accent-fill, 5,3:1) */
-  --md-cta-fill: #8f6320;
-  /* Verlauf der gefüllten Buttons (dreistufig): hellster Punkt #9c6c26 (Weiß 4,6:1), unten #4a2f0a; Hover etwas dunkler */
-  --md-cta-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --md-cta-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
   --md-cta-soft: rgba(212, 162, 87, 0.14); /* accent-soft */
   --md-cta-glow: rgba(212, 162, 87, 0.35);
 
@@ -74,10 +68,6 @@
   --md-badge-icon: #0f5aa8;
   --md-cta: #c9984d;
   --md-cta-hover: #b8842f;
-  --md-on-cta: #ffffff;
-  --md-cta-fill: #8f6320;
-  --md-cta-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --md-cta-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
   --md-cta-soft: rgba(201, 152, 77, 0.16);
   --md-cta-glow: rgba(201, 152, 77, 0.35);
 }
@@ -475,17 +465,10 @@ body:has(#app[data-design='modern']) {
   font-weight: 600;
 }
 
+/* Farben, Rahmen, Zustände: .kt-btn-gold (buttons.css, Werte aus tokens.json). */
 #app[data-design='modern'] .mh-all {
   padding: 0 40px;
-  border: 1px solid var(--md-cta-fill);
-  color: var(--md-on-cta);
-  background: var(--md-cta-grad);
-  box-shadow: 0 8px 28px var(--md-cta-glow);
   transition: background 0.2s;
-}
-
-#app[data-design='modern'] .mh-all:hover {
-  background: var(--md-cta-grad-hover);
 }
 
 #app[data-design='modern'] .mh-all svg {
@@ -681,17 +664,10 @@ body:has(#app[data-design='modern']) {
 #app[data-design='modern'] .mh-search button {
   height: 42px;
   padding: 0 28px;
-  border: 1px solid var(--md-cta-fill);
   border-radius: 999px;
   font-size: 17px;
   font-weight: 700;
-  color: var(--md-on-cta);
-  background: var(--md-cta-grad);
   transition: background 0.2s;
-}
-
-#app[data-design='modern'] .mh-search button:hover {
-  background: var(--md-cta-grad-hover);
 }
 
 /* Such-Overlay: die eigene Schaltfläche entfällt, die Lupe im Kopf öffnet es. */
@@ -757,12 +733,9 @@ body:has(#app[data-design='modern']) {
     0 0 10px var(--md-cta-soft);
 }
 
+/* Aktiver Reiter: Hellgold wie alle gefüllten Buttons (buttons.css, tokens.json › Buttons). */
 #app[data-design='modern'] .mh-cat.is-active {
   position: relative;
-  color: var(--md-on-cta);
-  border-color: var(--md-cta-fill);
-  background: var(--md-cta-grad);
-  box-shadow: 0 8px 30px var(--md-cta-glow);
 }
 
 /* Lichtkante unter dem aktiven Reiter (ohne Blur: weicher Verlauf). */
@@ -981,6 +954,8 @@ body:has(#app[data-design='modern']) {
   height: 30px;
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  border: 1px solid transparent;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   transition:
@@ -996,9 +971,8 @@ body:has(#app[data-design='modern']) {
   stroke-width: 2.2;
 }
 
+/* Fläche und Schrift beim Überfahren: buttons.css (Hellgold). */
 #app[data-design='modern'] .mh-card:hover .mh-arrow {
-  background: var(--md-cta-grad);
-  color: var(--md-on-cta);
   transform: translateX(2px);
 }
 
