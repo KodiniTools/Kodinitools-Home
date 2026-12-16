@@ -1105,108 +1105,48 @@ body:has(#app[data-design='modern']) {
   display: flex;
 }
 
-/* ---------- Info-Konsole (So arbeitet KodiniTools + Beliebte Werkzeuge) ----------
-   Konsolen-Muster wie Blog (src/styles/blog-console.css): Gerät, Metallplatte mit Titel,
-   Bildschirm-Module. Ohne Weichzeichner und ohne Skript; Aufklappen per <details>.
-   Kontraste (WCAG 2.1 AA): Text >= 4,5:1 auf Modul und Platte, Fokus >= 3:1. */
+/* ---------- Info-Bereich (So arbeitet KodiniTools + Beliebte Werkzeuge) ----------
+   Gleiches Muster wie der Hero-Untertitel (.mh-lead): dezenter hellgoldener Rahmen,
+   leichte Goldtönung, runde Ecken (Kodini 16.12.2026). Kein Metall-/Konsolen-Look,
+   eine Farbwelt für Kopf und Aufklapp-Felder. Ohne Skript; Aufklappen per <details>.
+   Kontraste (WCAG 2.1 AA): Text = --md-text/--md-muted (>= 4,5:1), Fokus >= 3:1. */
 #app[data-design='modern'] .mh-guide {
-  --mhc-bg: linear-gradient(180deg, #23262d, #16181d);
-  --mhc-border: #3b4658;
-  --mhc-text: #eef1f5;
-  --mhc-muted: #a3acb9;
-  --mhc-gold: #e9c27c;
-  --mhc-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
-  --mhc-screen-bg: linear-gradient(180deg, #3a3c42, #26282d);
-  --mhc-screen-border: #4a4d55;
-  --mhc-screen-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.4);
-  --mhc-lcd-bg: #151a22;
-  --mhc-lcd-border: #0c0f14;
+  --mhc-frame: rgba(212, 162, 87, 0.45);
+  --mhc-tint: rgba(212, 162, 87, 0.06);
+  --mhc-frame-hover: rgba(212, 162, 87, 0.75);
+  --mhc-arrow: #e0b06a;
   --mhc-link: #e9c27c;
-  --mhc-plate-text: #1b2230;
-  --mhc-plate-border: #5d6168;
-  --mhc-plate-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45);
-  --mhc-plate:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.05) 0 1px,
-      rgba(0, 0, 0, 0.035) 1px 2px,
-      transparent 2px 4px
-    ),
-    linear-gradient(
-      90deg,
-      #8a8f97 0%,
-      #c9ccd1 18%,
-      #e9eaec 32%,
-      #b9bcc2 50%,
-      #dcdde0 66%,
-      #a6aab1 84%,
-      #8d9198 100%
-    );
-  --mhc-focus: #69dce8;
+  --mhc-focus: #f1deba;
 
   padding: 8px 0 40px;
 }
 
 :root:not([data-theme='dark']) #app[data-design='modern'] .mh-guide {
-  --mhc-bg: linear-gradient(180deg, #ffffff, #f1efe9);
-  --mhc-border: #b5ae9f;
-  --mhc-text: #14213a;
-  --mhc-muted: #3f4a60;
-  --mhc-gold: #734d10;
-  --mhc-shadow: 0 24px 48px -28px rgba(40, 30, 10, 0.35);
-  --mhc-screen-bg: linear-gradient(180deg, #f5f3ee, #e9e6de);
-  --mhc-screen-border: #b5ae9f;
-  --mhc-screen-shadow: inset 0 1px 0 #ffffff;
-  --mhc-lcd-bg: #fdfcfa;
-  --mhc-lcd-border: #b5ae9f;
+  --mhc-frame: #dcba85;
+  --mhc-tint: rgba(247, 232, 201, 0.35);
+  --mhc-frame-hover: #c9984d;
+  --mhc-arrow: #8f6320;
   --mhc-link: #0058a0;
-  --mhc-plate-text: #14213a;
-  --mhc-plate-border: #8f96a1;
-  --mhc-plate-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(20, 33, 58, 0.12);
-  --mhc-plate:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.35) 0 1px,
-      rgba(0, 0, 0, 0.02) 1px 2px,
-      transparent 2px 4px
-    ),
-    linear-gradient(
-      90deg,
-      #dcdee2 0%,
-      #eeeff1 18%,
-      #f8f8f9 32%,
-      #e4e6e9 50%,
-      #f1f2f3 66%,
-      #e0e2e6 84%,
-      #dcdee2 100%
-    );
   --mhc-focus: #0058a0;
 }
 
-/* Gerät: mittig, deckende Fläche */
+/* Spalte mittig; Kopf und Felder stehen frei untereinander */
 #app[data-design='modern'] .mh-console {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
   max-width: 820px;
   margin: 0 auto;
-  padding: 14px;
-  color: var(--mhc-text);
-  background: var(--mhc-bg);
-  border: 1px solid var(--mhc-border);
-  border-radius: 26px;
-  box-shadow: var(--mhc-shadow);
+  color: var(--md-text);
 }
 
-/* Metallplatte mit Titel */
+/* Kopf: Titel und Einleitung im Goldrahmen */
 #app[data-design='modern'] .mh-console-plate {
-  padding: clamp(16px, 3vw, 24px) clamp(16px, 4vw, 32px);
+  padding: clamp(16px, 3vw, 22px) clamp(16px, 4vw, 28px);
   text-align: center;
-  color: var(--mhc-plate-text);
-  background: var(--mhc-plate);
-  border: 1px solid var(--mhc-plate-border);
+  border: 1px solid var(--mhc-frame);
   border-radius: 16px;
-  box-shadow: var(--mhc-plate-shadow);
+  background: var(--mhc-tint);
 }
 
 #app[data-design='modern'] .mh-console-plate h2 {
@@ -1214,33 +1154,35 @@ body:has(#app[data-design='modern']) {
   font-size: clamp(18px, 2.4vw, 22px);
   font-weight: 400;
   line-height: 1.3;
-  color: var(--mhc-plate-text);
+  color: var(--md-text);
 }
 
 #app[data-design='modern'] .mh-console-plate p {
   max-width: 620px;
   margin: 0 auto;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.6;
-  color: var(--mhc-plate-text);
+  color: var(--md-muted);
+  text-wrap: pretty;
 }
 
-/* Bildschirm-Modul */
+/* Gruppen ohne eigene Fläche: nur Abstand zwischen den Feldern */
 #app[data-design='modern'] .mh-console-screen {
   display: grid;
-  gap: 10px;
-  padding: 14px;
-  background: var(--mhc-screen-bg);
-  border: 1px solid var(--mhc-screen-border);
-  border-radius: 16px;
-  box-shadow: var(--mhc-screen-shadow);
+  gap: 12px;
 }
 
-/* Aufklappbare Punkte: Anzeigefelder mit Pfeil */
+/* Aufklappbare Felder: gleicher Goldrahmen wie Kopf und Hero-Untertitel */
 #app[data-design='modern'] .mh-acc {
-  background: var(--mhc-lcd-bg);
-  border: 1px solid var(--mhc-lcd-border);
-  border-radius: 12px;
+  border: 1px solid var(--mhc-frame);
+  border-radius: 16px;
+  background: var(--mhc-tint);
+  transition: border-color 0.2s;
+}
+
+#app[data-design='modern'] .mh-acc:hover,
+#app[data-design='modern'] .mh-acc[open] {
+  border-color: var(--mhc-frame-hover);
 }
 
 #app[data-design='modern'] .mh-acc summary {
@@ -1248,11 +1190,11 @@ body:has(#app[data-design='modern']) {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
-  padding: 10px 16px;
+  min-height: 48px;
+  padding: 10px 20px;
   cursor: pointer;
   list-style: none;
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 #app[data-design='modern'] .mh-acc summary::-webkit-details-marker {
@@ -1266,9 +1208,10 @@ body:has(#app[data-design='modern']) {
   width: 9px;
   height: 9px;
   margin-top: -4px;
-  border-right: 2px solid var(--mhc-gold);
-  border-bottom: 2px solid var(--mhc-gold);
+  border-right: 2px solid var(--mhc-arrow);
+  border-bottom: 2px solid var(--mhc-arrow);
   transform: rotate(45deg);
+  transition: transform 0.2s;
 }
 
 #app[data-design='modern'] .mh-acc[open] summary::after {
@@ -1281,29 +1224,21 @@ body:has(#app[data-design='modern']) {
   outline-offset: 2px;
 }
 
+#app[data-design='modern'] .mh-acc h2,
 #app[data-design='modern'] .mh-acc h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 400;
   line-height: 1.4;
-  color: var(--mhc-text);
+  color: var(--md-text);
 }
 
 #app[data-design='modern'] .mh-acc p {
   margin: 0;
-  padding: 0 16px 14px;
-  font-size: 15px;
+  padding: 0 20px 16px;
+  font-size: 15.5px;
   line-height: 1.6;
-  color: var(--mhc-muted);
-}
-
-/* Beliebte Werkzeuge: aufklappbar wie die Punkte darüber, Titel bleibt h2 */
-#app[data-design='modern'] .mh-popular h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--mhc-text);
+  color: var(--md-muted);
 }
 
 #app[data-design='modern'] .mh-popular a {
@@ -1317,6 +1252,13 @@ body:has(#app[data-design='modern']) {
   outline: 2px solid var(--mhc-focus);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app[data-design='modern'] .mh-acc,
+  #app[data-design='modern'] .mh-acc summary::after {
+    transition: none;
+  }
 }
 
 @media (forced-colors: active) {
