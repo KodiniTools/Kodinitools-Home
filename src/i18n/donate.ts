@@ -39,16 +39,16 @@ export const DONATE_PAGE: Record<Lang, DonatePage> = {
   de: {
     title: 'KodiniTools unterstützen – Spenden statt Paywall | KodiniTools',
     description:
-      'Unterstützen Sie KodiniTools freiwillig per PayPal oder Buy Me a Coffee. Keine Paywalls, keine Abofallen – einfach nützliche, kostenlose Werkzeuge, die durch freiwillige Spenden am Laufen gehalten werden.',
+      'Unterstütze KodiniTools freiwillig per PayPal oder Buy Me a Coffee. Keine Paywalls, keine Abofallen – einfach nützliche, kostenlose Werkzeuge, die durch freiwillige Spenden am Laufen gehalten werden.',
     ogTitle: 'KodiniTools unterstützen – Freiwillig spenden statt Paywall',
     ogDescription:
       'Keine Paywalls. Keine Abofallen. Einfach nützliche Werkzeuge – getragen von freiwilligen Spenden.',
     breadcrumb: 'Spenden',
-    heading: 'Unterstützen Sie KodiniTools: Software frei halten',
+    heading: 'Unterstütze KodiniTools: Software frei halten',
     subtitle: 'Keine Paywalls. Keine Abofallen. Einfach nützliche Werkzeuge.',
     intro: [
       'KodiniTools entstand aus einer einfachen Überzeugung: Moderne digitale Werkzeuge für Audio, Bild und Medien sollten für jeden direkt zugänglich sein – ohne teure Monatsabos, ohne Registrierungszwang und ohne künstliche Barrieren.',
-      'Ich entwickle und betreue diese Plattform unabhängig aus Uster in der Schweiz. Jedes Tool ist von Grund auf so gebaut, dass es Ihnen sofort Zeit spart und Ihre Arbeit erleichtert.',
+      'Ich entwickle und betreue diese Plattform unabhängig aus Uster in der Schweiz. Jedes Tool ist von Grund auf so gebaut, dass es dir sofort Zeit spart und deine Arbeit erleichtert.',
     ],
     whyHeading: 'Warum freiwillige Spenden?',
     costsIntro: 'Der Betrieb von KodiniTools ist mit realen Kosten verbunden:',
@@ -70,7 +70,7 @@ export const DONATE_PAGE: Record<Lang, DonatePage> = {
       'Statt alle Funktionen hinter einer 20-Euro-Paywall einzusperren, setze ich auf Vertrauen und Wertschätzung: Wer die Tools regelmäßig nutzt und davon profitiert, gibt freiwillig etwas zurück. Wer es sich gerade nicht leisten kann, nutzt sie trotzdem kostenfrei.',
     contributeHeading: 'Einen Beitrag leisten',
     contributeIntro:
-      'Wenn Ihnen KodiniTools geholfen hat, einen Auftrag abzuschließen, Zeit zu sparen oder ein kreatives Projekt umzusetzen, freue ich mich über Ihre Unterstützung:',
+      'Wenn dir KodiniTools geholfen hat, einen Auftrag abzuschließen, Zeit zu sparen oder ein kreatives Projekt umzusetzen, freue ich mich über deine Unterstützung:',
     options: [
       {
         title: 'Einen Kaffee spendieren',
@@ -78,20 +78,20 @@ export const DONATE_PAGE: Record<Lang, DonatePage> = {
       },
       {
         title: 'Projekt-Unterstützer',
-        text: 'Helfen Sie mit, die monatlichen Hosting- und Serverkosten direkt zu decken.',
+        text: 'Hilf mit, die monatlichen Hosting- und Serverkosten direkt zu decken.',
       },
       {
         title: 'Wunschbetrag',
         text: 'Jeder Franken oder Euro fließt direkt in die Weiterentwicklung der Tools.',
       },
     ],
-    actionText: 'Schnell & sicher spenden – wählen Sie Ihre bevorzugte Methode.',
+    actionText: 'Schnell & sicher spenden – wähle deine bevorzugte Methode.',
     paypalQrAlt: 'PayPal QR-Code zum Spenden an KodiniTools',
     coffeeQrAlt: 'Buy Me a Coffee QR-Code zum Spenden an KodiniTools',
     scanHint: 'Mit dem Smartphone scannen',
     paypalButton: 'Jetzt via PayPal spenden →',
     thanks:
-      'Ein großes Dankeschön an alle, die dieses Projekt mittragen. Ihre Unterstützung sorgt dafür, dass das Web ein Stück offener, fairer und werbefreier bleibt.',
+      'Ein großes Dankeschön an alle, die dieses Projekt mittragen. Eure Unterstützung sorgt dafür, dass das Web ein Stück offener, fairer und werbefreier bleibt.',
     signature: '– Dinko Ramic, Entwickler von KodiniTools',
     back: 'Zurück zur Startseite',
   },
