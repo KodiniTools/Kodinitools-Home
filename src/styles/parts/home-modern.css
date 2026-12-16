@@ -315,34 +315,63 @@ body:has(#app[data-design='modern']) {
   font-weight: 500;
 }
 
+/* Hell/Dunkel-Schalter: kleiner und ruhiger (Kodini 16.12.2026). Kugel = aktives Schema
+   (hell: Sonne links, dunkel: Mondlicht rechts); der Mond liegt immer auf der freien Seite
+   und zeigt, wohin der Schalter wechselt. Trefferfläche per ::after auf 44 × 44 px. */
 #app[data-design='modern'] .mh-switch {
-  width: 68px;
-  justify-content: space-between;
-  padding: 0 8px 0 13px;
   position: relative;
+  width: 54px;
+  height: 30px;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+#app[data-design='modern'] .mh-switch::after {
+  content: '';
+  position: absolute;
+  inset: -7px -2px;
 }
 
 #app[data-design='modern'] .mh-moon {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
   stroke-width: 2;
+  color: var(--md-muted);
+  transition: transform 0.3s;
 }
 
 #app[data-design='modern'] .mh-orb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #fff, #c9d5ea);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+  transform: translateX(26px);
   transition: transform 0.3s;
 }
 
 :root:not([data-theme='dark']) #app[data-design='modern'] .mh-orb {
-  transform: translateX(-30px);
-  background: radial-gradient(circle at 35% 35%, #ffd76a, #f5a524);
-  box-shadow: 0 0 10px rgba(245, 165, 36, 0.6);
+  transform: none;
+  background: radial-gradient(circle at 35% 35%, #ffe08a, #e9a93a);
+  box-shadow: 0 0 0 1px #a8752a;
 }
 
 :root:not([data-theme='dark']) #app[data-design='modern'] .mh-moon {
-  opacity: 0;
+  transform: translateX(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app[data-design='modern'] .mh-orb,
+  #app[data-design='modern'] .mh-moon {
+    transition: none;
+  }
 }
 
 :root:not([data-theme='dark']) #app[data-design='modern'] .mh-round,
@@ -447,12 +476,24 @@ body:has(#app[data-design='modern']) {
   color: var(--md-logo-blue);
 }
 
+/* Untertitel: mittig in einem dezenten hellgoldenen Rahmen (Kodini 16.12.2026).
+   Rahmen nur Schmuck (kein Bedienelement), Text bleibt --md-text ohne Transparenz. */
 #app[data-design='modern'] .mh-lead {
   margin: 0 0 26px;
-  max-width: 520px;
+  max-width: 540px;
+  padding: 14px 20px;
   font-size: 18.5px;
-  line-height: 1.36;
-  opacity: 0.9;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
+  border: 1px solid rgba(212, 162, 87, 0.45);
+  border-radius: 16px;
+  background: rgba(212, 162, 87, 0.06);
+}
+
+:root:not([data-theme='dark']) #app[data-design='modern'] .mh-lead {
+  border-color: #dcba85;
+  background: rgba(247, 232, 201, 0.35);
 }
 
 #app[data-design='modern'] .mh-all {
@@ -1256,23 +1297,13 @@ body:has(#app[data-design='modern']) {
   color: var(--mhc-muted);
 }
 
-/* Beliebte Werkzeuge: Textlinks im Modul */
-#app[data-design='modern'] .mh-popular {
-  padding: 16px 18px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--mhc-muted);
-}
-
+/* Beliebte Werkzeuge: aufklappbar wie die Punkte darüber, Titel bleibt h2 */
 #app[data-design='modern'] .mh-popular h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
+  line-height: 1.4;
   color: var(--mhc-text);
-}
-
-#app[data-design='modern'] .mh-popular p {
-  margin: 0;
 }
 
 #app[data-design='modern'] .mh-popular a {

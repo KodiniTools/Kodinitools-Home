@@ -71,4 +71,24 @@ describe('Info-Konsole „So arbeitet KodiniTools“', () => {
     expect(src).toContain('<details class="mh-acc">');
     expect(src).toMatch(/<summary>\s*<h3>\{it\.title\}<\/h3>\s*<\/summary>/);
   });
+
+  it('auch „Beliebte Online-Werkzeuge“ ist aufklappbar, Titel bleibt h2', () => {
+    expect(src).toMatch(/<summary>\s*<h2 id="mh-popular-title">/);
+  });
+});
+
+describe('Kopfleiste und Hero (Kodini 16.12.2026)', () => {
+  const css = readFileSync(
+    new URL('../../src/styles/parts/home-modern.css', import.meta.url),
+    'utf8',
+  );
+
+  it('Mond im hellen Modus sichtbar (nicht ausgeblendet), Schalter mit 44-px-Trefferfläche', () => {
+    expect(css).not.toMatch(/\.mh-moon \{\s*opacity: 0;/);
+    expect(css).toMatch(/\.mh-switch::after \{[^}]*inset: -7px -2px;/);
+  });
+
+  it('Untertitel mittig mit hellgoldenem Rahmen', () => {
+    expect(css).toMatch(/\.mh-lead \{[^}]*text-align: center;[^}]*border: 1px solid/);
+  });
 });
