@@ -1185,13 +1185,16 @@ body:has(#app[data-design='modern']) {
   border-color: var(--mhc-frame-hover);
 }
 
+/* Titel mittig (Kodini 16.12.2026); der Pfeil sitzt fest rechts, gleicher Innenabstand
+   links und rechts hält den Titel optisch in der Mitte. */
 #app[data-design='modern'] .mh-acc summary {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
   min-height: 48px;
-  padding: 10px 20px;
+  padding: 10px 48px;
+  text-align: center;
   cursor: pointer;
   list-style: none;
   border-radius: 16px;
@@ -1204,10 +1207,12 @@ body:has(#app[data-design='modern']) {
 /* Pfeil: zeigt nach unten, geöffnet nach oben */
 #app[data-design='modern'] .mh-acc summary::after {
   content: '';
-  flex: none;
+  position: absolute;
+  top: 50%;
+  right: 22px;
   width: 9px;
   height: 9px;
-  margin-top: -4px;
+  margin-top: -7px;
   border-right: 2px solid var(--mhc-arrow);
   border-bottom: 2px solid var(--mhc-arrow);
   transform: rotate(45deg);
@@ -1215,7 +1220,7 @@ body:has(#app[data-design='modern']) {
 }
 
 #app[data-design='modern'] .mh-acc[open] summary::after {
-  margin-top: 4px;
+  margin-top: -2px;
   transform: rotate(-135deg);
 }
 
@@ -1235,9 +1240,11 @@ body:has(#app[data-design='modern']) {
 
 #app[data-design='modern'] .mh-acc p {
   margin: 0;
-  padding: 0 20px 16px;
+  padding: 0 24px 16px;
   font-size: 15.5px;
   line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
   color: var(--md-muted);
 }
 
