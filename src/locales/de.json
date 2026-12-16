@@ -504,7 +504,7 @@
       },
       "q2": {
         "question": "Werden meine Dateien gespeichert oder weitergegeben?",
-        "answer": "Nicht dauerhaft. Bei Browser-basierten Tools verlassen Ihre Dateien niemals Ihren Computer – die Verarbeitung erfolgt komplett lokal. Bei Server-basierten Tools werden Ihre Dateien verschlüsselt übertragen, nur für die Verarbeitung zwischengespeichert und spätestens nach 12 Stunden automatisch gelöscht. Dauerhafte Kopien Ihrer Dateien speichern wir nicht."
+        "answer": "Nicht dauerhaft. Bei Browser-basierten Tools verlassen deine Dateien niemals deinen Computer – die Verarbeitung erfolgt komplett lokal. Bei Server-basierten Tools werden deine Dateien verschlüsselt übertragen, nur für die Verarbeitung zwischengespeichert und spätestens nach 12 Stunden automatisch gelöscht. Dauerhafte Kopien deiner Dateien speichern wir nicht."
       },
       "q3": {
         "question": "Welche Dateiformate werden unterstützt?",
@@ -512,31 +512,31 @@
       },
       "q4": {
         "question": "Was ist der Unterschied zwischen Browser- und Server-Verarbeitung?",
-        "answer": "Browser-basierte Tools verarbeiten Ihre Dateien direkt auf Ihrem Gerät – maximale Privatsphäre, keine Upload-Wartezeiten, funktioniert auch offline. Server-basierte Tools nutzen unsere leistungsstarken Server für rechenintensive Aufgaben – schnellere Verarbeitung großer Dateien, weniger Belastung für Ihr Gerät."
+        "answer": "Browser-basierte Tools verarbeiten deine Dateien direkt auf deinem Gerät – maximale Privatsphäre, keine Upload-Wartezeiten, funktioniert auch offline. Server-basierte Tools nutzen unsere leistungsstarken Server für rechenintensive Aufgaben – schnellere Verarbeitung großer Dateien, weniger Belastung für dein Gerät."
       },
       "q5": {
         "question": "Muss ich mich registrieren, um die Tools zu nutzen?",
-        "answer": "Nein, für die Nutzung unserer Tools ist keine Registrierung erforderlich. Sie können sofort loslegen – einfach Tool auswählen, Datei hochladen und bearbeiten."
+        "answer": "Nein, für die Nutzung unserer Tools ist keine Registrierung erforderlich. Du kannst sofort loslegen – einfach Tool auswählen, Datei hochladen und bearbeiten."
       },
       "q6": {
         "question": "Gibt es eine Größenbeschränkung für Dateien?",
-        "answer": "Bei Browser-basierten Tools hängt die maximale Dateigröße von Ihrem Gerätespeicher ab. Bei Server-basierten Tools gibt es je nach Tool unterschiedliche Limits – der Videokonverter unterstützt beispielsweise Dateien bis zu 5 GB."
+        "answer": "Bei Browser-basierten Tools hängt die maximale Dateigröße von deinem Gerätespeicher ab. Bei Server-basierten Tools gibt es je nach Tool unterschiedliche Limits – der Videokonverter unterstützt beispielsweise Dateien bis zu 5 GB."
       },
       "q7": {
         "question": "Funktionieren die Tools auf mobilen Geräten?",
-        "answer": "Ja, alle KodiniTools sind vollständig responsive und funktionieren auf Smartphones und Tablets. Die Benutzeroberfläche passt sich automatisch an Ihre Bildschirmgröße an."
+        "answer": "Ja, alle KodiniTools sind vollständig responsive und funktionieren auf Smartphones und Tablets. Die Benutzeroberfläche passt sich automatisch an deine Bildschirmgröße an."
       },
       "q8": {
         "question": "In welchen Sprachen ist KodiniTools verfügbar?",
-        "answer": "KodiniTools ist derzeit in Deutsch und Englisch verfügbar. Sie können die Sprache jederzeit über den Sprachumschalter oben rechts ändern. Ihre Spracheinstellung wird gespeichert."
+        "answer": "KodiniTools ist derzeit in Deutsch und Englisch verfügbar. Du kannst die Sprache jederzeit über den Sprachumschalter oben rechts ändern. Deine Spracheinstellung wird gespeichert."
       },
       "q9": {
         "question": "Wie kann ich Feedback geben oder neue Tools vorschlagen?",
-        "answer": "Wir freuen uns über Ihr Feedback! Nutzen Sie unser Kontaktformular, um uns Ihre Vorschläge, Wünsche oder Verbesserungsideen mitzuteilen. Wir lesen jede Nachricht und arbeiten ständig daran, KodiniTools zu verbessern."
+        "answer": "Wir freuen uns über dein Feedback! Nutze unser Kontaktformular, um uns deine Vorschläge, Wünsche oder Verbesserungsideen mitzuteilen. Wir lesen jede Nachricht und arbeiten ständig daran, KodiniTools zu verbessern."
       },
       "q10": {
         "question": "Ist KodiniTools DSGVO-konform?",
-        "answer": "Ja, KodiniTools ist vollständig DSGVO-konform. Wir setzen keine Analyse-, Marketing- oder Tracking-Cookies ein und speichern keine personenbezogenen Daten ohne Ihre Einwilligung. Detaillierte Informationen finden Sie in unserer Datenschutzerklärung."
+        "answer": "Ja, KodiniTools ist vollständig DSGVO-konform. Wir setzen keine Analyse-, Marketing- oder Tracking-Cookies ein und speichern keine personenbezogenen Daten ohne deine Einwilligung. Detaillierte Informationen findest du in unserer Datenschutzerklärung."
       },
       "q11": {
         "question": "Wie konvertiere ich MP3 zu WAV kostenlos?",
@@ -544,11 +544,11 @@
       },
       "q12": {
         "question": "Wie kann ich mehrere Bilder gleichzeitig verkleinern?",
-        "answer": "Mit dem Batch-Bildbearbeiter können Sie über 100 Bilder auf einmal verkleinern: Bilder per Drag-and-Drop hochladen, Zielgröße in Pixeln oder Prozent festlegen und als ZIP-Archiv herunterladen. Die Bearbeitung läuft direkt im Browser, Ihre Bilder bleiben dabei auf Ihrem Computer. Einzige Ausnahme: Für den Export als SVG werden die Bilder zur Umwandlung an unseren Server übertragen."
+        "answer": "Mit dem Batch-Bildbearbeiter kannst du über 100 Bilder auf einmal verkleinern: Bilder per Drag-and-Drop hochladen, Zielgröße in Pixeln oder Prozent festlegen und als ZIP-Archiv herunterladen. Die Bearbeitung läuft direkt im Browser, deine Bilder bleiben dabei auf deinem Computer. Einzige Ausnahme: Für den Export als SVG werden die Bilder zur Umwandlung an unseren Server übertragen."
       },
       "q13": {
         "question": "Was ist der Unterschied zwischen MP3 und WAV?",
-        "answer": "MP3 ist ein komprimiertes Format – kleinere Dateigröße, leichter Qualitätsverlust durch Kompression, ideal für Streaming und Podcasts. WAV ist unkomprimiert – größere Dateigröße, verlustfreie Qualität, ideal für professionelle Musikproduktion und Archivierung. Mit dem Audio-Konverter können Sie jederzeit zwischen beiden Formaten wechseln."
+        "answer": "MP3 ist ein komprimiertes Format – kleinere Dateigröße, leichter Qualitätsverlust durch Kompression, ideal für Streaming und Podcasts. WAV ist unkomprimiert – größere Dateigröße, verlustfreie Qualität, ideal für professionelle Musikproduktion und Archivierung. Mit dem Audio-Konverter kannst du jederzeit zwischen beiden Formaten wechseln."
       },
       "q14": {
         "question": "Wie erstelle ich ein Musik-Video für TikTok oder Instagram?",
@@ -560,7 +560,7 @@
       },
       "q16": {
         "question": "Wie normalisiere ich die Lautstärke meiner Audiodateien?",
-        "answer": "Mit dem Audio-Normalizer von KodiniTools: Laden Sie Ihre Audiodateien und wählen Sie einen Zielwert, etwa ein Plattform-Preset wie Spotify (-14 LUFS) oder Podcast (-16 LUFS). Das Tool bringt alle markierten Dateien auf diese Lautheit. Besonders nützlich für Podcasts, Hörbücher oder Musiksammlungen, bei denen unterschiedliche Tracks unterschiedlich laut sind. Die Verarbeitung erfolgt lokal in Ihrem Browser, ohne Upload."
+        "answer": "Mit dem Audio-Normalizer von KodiniTools: Lade deine Audiodateien und wähle einen Zielwert, etwa ein Plattform-Preset wie Spotify (-14 LUFS) oder Podcast (-16 LUFS). Das Tool bringt alle markierten Dateien auf diese Lautheit. Besonders nützlich für Podcasts, Hörbücher oder Musiksammlungen, bei denen unterschiedliche Tracks unterschiedlich laut sind. Die Verarbeitung erfolgt lokal in deinem Browser, ohne Upload."
       },
       "q17": {
         "question": "Wie erstelle ich eine Fotocollage kostenlos online?",
@@ -568,7 +568,7 @@
       },
       "q18": {
         "question": "Kann ich Audiodateien für Podcasts vorbereiten?",
-        "answer": "Ja, KodiniTools bietet mehrere Tools speziell für Podcaster: Mit dem Audio-Normalizer stellen Sie eine konstante Lautstärke sicher, mit dem MP3-Konverter erstellen Sie kompatible Podcast-Dateien und mit dem Audio-Konverter wechseln Sie zwischen Formaten wie WAV, MP3 oder M4A. Alle Tools sind kostenlos und ohne Registrierung nutzbar."
+        "answer": "Ja, KodiniTools bietet mehrere Tools speziell für Podcaster: Mit dem Audio-Normalizer stellst du eine konstante Lautstärke sicher, mit dem MP3-Konverter erstellst du kompatible Podcast-Dateien und mit dem Audio-Konverter wechselst du zwischen Formaten wie WAV, MP3 oder M4A. Alle Tools sind kostenlos und ohne Registrierung nutzbar."
       },
       "q19": {
         "question": "Was ist die KodiniTools Bildergalerie und darf ich die Bilder verwenden?",
@@ -580,11 +580,11 @@
       },
       "q21": {
         "question": "Wie erstelle ich ein Favicon für meine Website?",
-        "answer": "Mit dem Favicon-Generator: Bild hochladen, zum Beispiel als PNG oder SVG, und alle gängigen Formate auf einmal erhalten: favicon.ico (16, 32, 48 px), PNG in 16 und 32 px, Apple-Touch-Icon 180 px, Android-Icons 192 und 512 px (auch maskable), site.webmanifest und den passenden HTML-Code. Bei einer SVG-Quelle gibt es zusätzlich favicon.svg. Ihr Bild wird zur Umwandlung auf unseren Server hochgeladen, dort im Arbeitsspeicher verarbeitet und nicht dauerhaft gespeichert."
+        "answer": "Mit dem Favicon-Generator: Bild hochladen, zum Beispiel als PNG oder SVG, und alle gängigen Formate auf einmal erhalten: favicon.ico (16, 32, 48 px), PNG in 16 und 32 px, Apple-Touch-Icon 180 px, Android-Icons 192 und 512 px (auch maskable), site.webmanifest und den passenden HTML-Code. Bei einer SVG-Quelle gibt es zusätzlich favicon.svg. Dein Bild wird zur Umwandlung auf unseren Server hochgeladen, dort im Arbeitsspeicher verarbeitet und nicht dauerhaft gespeichert."
       },
       "q22": {
         "question": "Wie finde ich die Farbpalette eines Bildes heraus?",
-        "answer": "Mit dem Kodini Farbextraktor: Bild hochladen, die Anzahl der Farben (1 bis 20) wählen und die Farbpunkte auf dem Bild verschieben, um andere Farben aufzunehmen. Die Farbcodes gibt es als HEX, RGB, RGBA, HSL, HSLA oder CSS-Variablen, mit einem Klick kopierbar oder als TXT- und PNG-Datei zum Download. Ihre Bilder werden nicht hochgeladen."
+        "answer": "Mit dem Kodini Farbextraktor: Bild hochladen, die Anzahl der Farben (1 bis 20) wählen und die Farbpunkte auf dem Bild verschieben, um andere Farben aufzunehmen. Die Farbcodes gibt es als HEX, RGB, RGBA, HSL, HSLA oder CSS-Variablen, mit einem Klick kopierbar oder als TXT- und PNG-Datei zum Download. Deine Bilder werden nicht hochgeladen."
       },
       "q23": {
         "question": "Wie füge ich mehrere Audiodateien zu einer Datei zusammen?",
