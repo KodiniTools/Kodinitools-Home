@@ -542,12 +542,16 @@ const scriptData = {
           ))
         }
       </div>
-      <div class="mh-console-screen mh-popular" aria-labelledby="mh-popular-title" role="group">
-        <h2 id="mh-popular-title">{m.popular.title}</h2>
-        {/* Ein Ausdruck: Text und Links ohne zusätzliche Leerzeichen vor Komma und Punkt. */}
-        <p>
-          {popularParts.map((p) => (typeof p === 'string' ? p : <a href={p.href}>{p.label}</a>))}
-        </p>
+      <div class="mh-console-screen mh-popular">
+        <details class="mh-acc">
+          <summary>
+            <h2 id="mh-popular-title">{m.popular.title}</h2>
+          </summary>
+          {/* Ein Ausdruck: Text und Links ohne zusätzliche Leerzeichen vor Komma und Punkt. */}
+          <p>
+            {popularParts.map((p) => (typeof p === 'string' ? p : <a href={p.href}>{p.label}</a>))}
+          </p>
+        </details>
       </div>
     </div>
   </div>
