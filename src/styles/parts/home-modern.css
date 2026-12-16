@@ -1064,6 +1064,39 @@ body:has(#app[data-design='modern']) {
   display: flex;
 }
 
+/* ---------- So arbeitet KodiniTools ---------- */
+#app[data-design='modern'] .mh-how {
+  padding: 8px 0 24px;
+  color: var(--md-dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#app[data-design='modern'] .mh-how h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .mh-how p,
+#app[data-design='modern'] .mh-how ul {
+  margin: 0;
+  max-width: 760px;
+}
+
+#app[data-design='modern'] .mh-how ul {
+  margin-top: 10px;
+  padding-left: 1.2em;
+}
+
+#app[data-design='modern'] .mh-how li + li {
+  margin-top: 6px;
+}
+
+#app[data-design='modern'] .mh-how strong {
+  color: var(--md-text);
+}
+
 /* ---------- Footer ---------- */
 #app[data-design='modern'] .mh-popular {
   padding: 8px 0 32px;

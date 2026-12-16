@@ -3,7 +3,7 @@
     "title": "KodiniTools im Überblick"
   },
   "hero": {
-    "subtitle": "Öffnen Sie ein Tool und legen Sie direkt los:\nDatei auswählen, bearbeiten, herunterladen. Ohne Werbung.",
+    "subtitle": "Öffne ein Werkzeug und leg direkt los: Datei auswählen, bearbeiten und herunterladen – ohne Anmeldung und ohne Werbung.\nJede Karte zeigt dir sofort, ob die Verarbeitung lokal in deinem Browser oder DSGVO-konform auf unserem Server in Deutschland läuft.",
     "title": "Kostenlose Online-Tools für *Bild, Ton, Video und Text*",
     "features": {
       "free": "Sofort startklar",
@@ -14,7 +14,7 @@
   "tools": {
     "audioConverter": {
       "svg": "",
-      "title": "Audio-Konverter\nmp3-wav-aac-flac-ogg",
+      "title": "Audio-Konverter\nmp3 · wav · aac · flac · ogg",
       "badge": "Batch"
     },
     "audioEqualizer": {
@@ -24,13 +24,13 @@
     },
     "musicPlayer": {
       "svg": "",
-      "title": "Musikplayer\nmp3-wav-flac-m4a-ogg",
+      "title": "Musikplayer\nmp3 · wav · flac · m4a · ogg",
       "badge": "kein limit"
     },
     "audioVisualizer": {
       "svg": "",
       "badge": "50+ Visualizer",
-      "title": "Audio-Visualizer\nmp4-webm"
+      "title": "Audio-Visualizer\nmp4 · webm"
     },
     "mp3Converter": {
       "svg": "",
@@ -47,7 +47,7 @@
     },
     "playlistGenerator": {
       "svg": "",
-      "title": "Wiedergabelisten-Generator\nm3u-pls-cue-json-txt",
+      "title": "Wiedergabelisten-Generator\nm3u · xspf · json",
       "badge": "Playlist"
     },
     "alarmTool": {
@@ -61,23 +61,23 @@
       "svg": "",
       "description": "Beliebig viele Audio-Tracks (bis 5 GB) zu einer MP3-, WebM- oder OGG-Datei zusammenfügen.",
       "badge": "MP3 · WebM · OGG",
-      "title": "Wiedergabelisten-Konverter\nmp3-webm-ogg"
+      "title": "Wiedergabelisten-Konverter\nmp3 · webm · ogg"
     },
     "audioCutter": {
       "svg": ""
     },
     "sectionTitle": "Audio-Tools",
-    "sectionDescription": "Audiodateien umwandeln, schneiden, abspielen und aufnehmen. Jede Karte zeigt, ob das Tool im Browser oder auf unserem Server in Deutschland arbeitet."
+    "sectionDescription": "Audiodateien umwandeln, schneiden, abspielen und aufnehmen. Jede Karte zeigt dir, ob das Tool lokal im Browser oder auf unserem Server in Deutschland arbeitet."
   },
   "imageTools": {
     "imageConverter": {
       "svg": "",
-      "title": "Bildkonverter\npng-jpeg-webp-pdf-svg-gif-heif",
+      "title": "Bildkonverter\npng · jpeg · webp · pdf · svg · gif · tiff",
       "description": "JPG zu WebP konvertieren online kostenlos – und umgekehrt. Mehrere Bilder auf einmal zwischen JPG, PNG, WebP, AVIF, GIF und BMP umwandeln. DSGVO-konform."
     },
     "batchImageEditor": {
       "svg": "",
-      "title": "Bilderserie Bildbearbeitung\npng-jpg-webp-pdf-zip",
+      "title": "Bildserie bearbeiten\npng · jpg · webp · pdf · zip",
       "badge": "500+",
       "description": "Bildgröße mehrerer Bilder gleichzeitig ändern – 500+ Bilder auf einmal skalieren, umbenennen und als ZIP oder PDF exportieren."
     },
@@ -85,7 +85,7 @@
       "svg": ""
     },
     "sectionTitle": "Bild-Tools",
-    "sectionDescription": "Bilder umwandeln, bearbeiten und gestalten. Jede Karte zeigt, ob das Tool im Browser oder auf unserem Server in Deutschland arbeitet."
+    "sectionDescription": "Bilder umwandeln, bearbeiten und gestalten. Jede Karte zeigt dir, ob das Tool lokal im Browser oder auf unserem Server in Deutschland arbeitet."
   },
   "diverseTools": {
     "colorExtractor": {
@@ -96,19 +96,23 @@
     "videoConverter": {
       "svg": "",
       "badge": "max. 5 GB",
-      "title": "Videokonverter\nmp4-webm-avi-mov-mkv-flv-wmv-ts"
+      "title": "Videokonverter\nmp4 · webm · avi · mov · mkv · flv · wmv · ts"
     },
     "textEditor": {
       "svg": "",
-      "title": "Texteditor\ntxt-html-md-pdf",
+      "title": "Texteditor\ntxt · html · md · pdf",
       "badge": "Text"
     },
     "textEditor-kopie": {
-      "title": "Favicon-Generator\nico, png, webp, gif, bmp, svg",
+      "title": "Favicon-Generator\nico · png · webp · gif · bmp · svg",
       "badge": "Favicon",
       "description": "Alle Favicon-Größen auf einmal: favicon.ico, PNG, Apple-Touch- und Android-Icons, site.webmanifest und HTML-Code.",
       "link": "https://kodinitools.com/favicon-tool/",
       "svg": ""
     }
+  },
+  "search": {
+    "placeholder": "Tool oder Format finden (Strg + K)",
+    "noResults": "Keine Tools gefunden. Probiere einen anderen Suchbegriff."
   }
 }

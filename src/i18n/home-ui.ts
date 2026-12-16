@@ -70,6 +70,12 @@ export interface ModernHomeUi {
   showAll: string;
   /** Knopf im Reiter „Alle“ – {n} = Zahl aller Karten (ohne doppeltes „Alle … Alle Tools“). */
   showAllTools: string;
+  /** Abschnitt „So arbeitet KodiniTools“ unter dem Raster: Verarbeitung und Datenschutz. */
+  how: {
+    title: string;
+    lead: string;
+    items: readonly { title: string; text: string }[];
+  };
   /** Textabsatz unter dem Raster: beliebte Tools als Textlinks, Formatvergleich, Blog. */
   popular: {
     title: string;
@@ -128,8 +134,8 @@ export const HOME_UI: Record<Lang, HomeUi> = {
     workflows: {
       title: 'Workflows: Tools kombinieren',
       intro:
-        'Viele Aufgaben brauchen zwei oder drei Schritte. Diese Ketten zeigen, welche Tools Sie nacheinander nutzen.',
-      hint: 'Laden Sie das Ergebnis herunter und wählen Sie die Datei im nächsten Schritt aus. Alles ohne Registrierung.',
+        'Viele Aufgaben brauchen zwei oder drei Schritte. Diese Ketten zeigen dir, welche Tools du nacheinander nutzt.',
+      hint: 'Lade das Ergebnis herunter und wähle die Datei im nächsten Schritt aus. Alles ohne Registrierung.',
     },
     palette: {
       trigger: 'Tool finden',
@@ -137,7 +143,7 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       keyHintMac: '⌘ K',
       title: 'Tools durchsuchen',
       placeholder: 'Aufgabe, Tool oder Format, z. B. „lauter machen“, „schneiden“, „HEX“',
-      noResults: 'Kein Tool gefunden. Versuchen Sie einen anderen Begriff oder ein Dateiformat.',
+      noResults: 'Kein Tool gefunden. Probiere einen anderen Begriff oder ein Dateiformat.',
       favorites: 'Favoriten',
       recent: 'Zuletzt genutzt',
       all: 'Alle Tools',
@@ -167,6 +173,24 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       allDescription: 'Alle Werkzeuge auf einen Blick, kostenlos und ohne Registrierung.',
       showAll: 'Alle {n} {title} anzeigen',
       showAllTools: 'Alle {n} Tools anzeigen',
+      how: {
+        title: 'So arbeitet KodiniTools – transparent und ohne Umwege',
+        lead: 'Jedes Werkzeug auf kodinitools.com ist so gebaut, dass es deine Aufgabe ohne unnötige Hürden erledigt – mit klaren Regeln für deinen Datenschutz.',
+        items: [
+          {
+            title: 'Im Browser (ohne Upload)',
+            text: 'Viele Werkzeuge verarbeiten deine Dateien ausschließlich im Arbeitsspeicher deines Browsers. Deine Bilder, Texte oder Audiodateien verlassen zu keinem Zeitpunkt dein Gerät.',
+          },
+          {
+            title: 'Hybrid & Server (DE)',
+            text: 'Wenn bestimmte Formate oder große Dateien mehr Rechenleistung verlangen, übernimmt unser Server in Deutschland (DSGVO-konform) die Umwandlung. Deine Dateien werden verschlüsselt übertragen und nach der Verarbeitung automatisch wieder gelöscht.',
+          },
+          {
+            title: 'Ohne Konto & ohne Abo',
+            text: 'Du nutzt alle Werkzeuge direkt im Browser – ohne Registrierung, ohne fremde Wasserzeichen und ohne versteckte Bezahlschranken.',
+          },
+        ],
+      },
       popular: {
         title: 'Beliebte Online-Werkzeuge',
         lead: 'Direkt im Browser, ohne Anmeldung:',
@@ -179,10 +203,10 @@ export const HOME_UI: Record<Lang, HomeUi> = {
           { label: 'Fotocollage erstellen', href: 'https://kodinitools.com/collagemaker/' },
         ],
         and: 'und',
-        guideText: 'Unsicher, welches Bildformat passt?',
-        guideLink: 'Bildformate im Vergleich',
+        guideText: 'Unsicher, welches Bildformat passt? Lies unseren',
+        guideLink: 'Bildformate-Vergleich',
         guideHref: '/blog/bildformat-waehlen/',
-        blogText: 'Weitere Anleitungen finden Sie im',
+        blogText: 'Weitere Schritt-für-Schritt-Anleitungen und Praxis-Tipps findest du im',
         blogLink: 'Blog',
       },
       searchFor: 'Suche nach „{q}“',
@@ -265,6 +289,24 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       allDescription: 'Every tool at a glance, free and without sign-up.',
       showAll: 'Show all {n} {title}',
       showAllTools: 'Show all {n} tools',
+      how: {
+        title: 'How KodiniTools works – transparent and straightforward',
+        lead: 'Every tool on kodinitools.com is built to get your task done without unnecessary hurdles – with clear rules for your privacy.',
+        items: [
+          {
+            title: 'In the browser (no upload)',
+            text: 'Many tools process your files only in your browser’s memory. Your images, texts or audio files never leave your device.',
+          },
+          {
+            title: 'Hybrid & server (Germany)',
+            text: 'When certain formats or large files need more computing power, our server in Germany (GDPR-compliant) takes over the conversion. Your files are transferred encrypted and deleted automatically after processing.',
+          },
+          {
+            title: 'No account, no subscription',
+            text: 'You use every tool right in your browser – no registration, no third-party watermarks and no hidden paywalls.',
+          },
+        ],
+      },
       popular: {
         title: 'Popular online tools',
         lead: 'Right in your browser, no sign-up:',
@@ -280,10 +322,10 @@ export const HOME_UI: Record<Lang, HomeUi> = {
           { label: 'make a photo collage', href: 'https://kodinitools.com/collagemaker/?lang=en' },
         ],
         and: 'and',
-        guideText: 'Not sure which image format to use?',
-        guideLink: 'Image formats compared',
+        guideText: 'Not sure which image format to use? Read our',
+        guideLink: 'image format comparison',
         guideHref: '/en/blog/choose-image-format/',
-        blogText: 'More guides are on the',
+        blogText: 'More step-by-step guides and practical tips are on the',
         blogLink: 'blog',
       },
       searchFor: 'Searching for “{q}”',
