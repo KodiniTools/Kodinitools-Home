@@ -1,6 +1,6 @@
 {
   "hero": {
-    "subtitle": "Open a tool and get started right away:\nChoose a file, edit it, download it. No ads.",
+    "subtitle": "Open a tool and get started right away: choose a file, edit it and download it – no sign-up and no ads.\nEach card shows you right away whether processing runs locally in your browser or GDPR-compliant on our server in Germany.",
     "title": "Free online tools for *image, audio, video, and text*",
     "features": {
       "free": "Ready instantly",
@@ -11,7 +11,7 @@
   "tools": {
     "audioConverter": {
       "svg": "",
-      "title": "Audio Converter\nmp3-wav-aac-flac-ogg",
+      "title": "Audio Converter\nmp3 · wav · aac · flac · ogg",
       "badge": "Batch"
     },
     "audioEqualizer": {
@@ -21,13 +21,13 @@
     },
     "musicPlayer": {
       "svg": "",
-      "title": "Music Player\nmp3-wav-flac-m4a-ogg",
+      "title": "Music Player\nmp3 · wav · flac · m4a · ogg",
       "badge": "no limit"
     },
     "audioVisualizer": {
       "svg": "",
       "badge": "50+ Visualizer",
-      "title": "Audio Visualizer\nmp4-webm",
+      "title": "Audio Visualizer\nmp4 · webm",
       "description": "Create free music videos for TikTok – stunning MP4 visualizations for TikTok, Instagram Reels and YouTube. No app required."
     },
     "mp3Converter": {
@@ -45,7 +45,7 @@
     },
     "playlistGenerator": {
       "svg": "",
-      "title": "Audio Playlist Generator\nm3u-pls-cue-json-txt",
+      "title": "Audio Playlist Generator\nm3u · xspf · json",
       "badge": "Playlist"
     },
     "alarmTool": {
@@ -57,7 +57,7 @@
     "playlistToWebm": {
       "svg": "",
       "badge": "MP3 · WebM · OGG",
-      "title": "Playlist Converter\nmp3-webm-ogg",
+      "title": "Playlist Converter\nmp3 · webm · ogg",
       "description": "Join any number of audio tracks (up to 5 GB) into one MP3, WebM or OGG file."
     },
     "audioCutter": {
@@ -68,11 +68,11 @@
   "imageTools": {
     "imageConverter": {
       "svg": "",
-      "title": "Image Converter\npng-jpeg-webp-pdf-svg-gif-heif"
+      "title": "Image Converter\npng · jpeg · webp · pdf · svg · gif · tiff"
     },
     "batchImageEditor": {
       "svg": "",
-      "title": "Batch Image Editor\npng-jpg-webp-pdf-zip",
+      "title": "Batch Image Editor\npng · jpg · webp · pdf · zip",
       "badge": "500+",
       "description": "Resize multiple images at once – 500+ images simultaneously, rename and export as ZIP or PDF. Batch convert images free."
     },
@@ -90,19 +90,22 @@
     "videoConverter": {
       "svg": "",
       "badge": "max. 5 GB",
-      "title": "Video Converter\nmp4-webm-avi-mov-mkv-flv-wmv-ts"
+      "title": "Video Converter\nmp4 · webm · avi · mov · mkv · flv · wmv · ts"
     },
     "textEditor": {
       "svg": "",
-      "title": "Text Editor\ntxt-html-md-pdf",
+      "title": "Text Editor\ntxt · html · md · pdf",
       "badge": "Text"
     },
     "textEditor-kopie": {
-      "title": "Favicon Generator\nico, png, webp, gif, bmp, svg",
+      "title": "Favicon Generator\nico · png · webp · gif · bmp · svg",
       "badge": "Favicon",
       "description": "All favicon sizes at once: favicon.ico, PNG, Apple Touch and Android icons, site.webmanifest and HTML code.",
       "link": "https://kodinitools.com/favicon-tool/",
       "svg": ""
     }
+  },
+  "search": {
+    "placeholder": "Find a tool or format (Ctrl + K)"
   }
 }

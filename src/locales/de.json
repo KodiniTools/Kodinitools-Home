@@ -57,7 +57,7 @@
   },
   "tools": {
     "sectionTitle": "Audio Tools",
-    "sectionDescription": "Bearbeiten Sie Ihre Audiodateien sicher - einige Tools laufen im Browser, andere auf unseren Hostinger-Servern",
+    "sectionDescription": "Audiodateien umwandeln, schneiden, abspielen und aufnehmen. Jede Karte zeigt dir, ob das Tool lokal im Browser oder auf unserem Server in Deutschland arbeitet.",
     "processingBadge": {
       "browser": "Browser",
       "server": "Server"
@@ -104,7 +104,7 @@
     },
     "interactiveEqualizer": {
       "title": "Interaktiver Audio-Equalizer",
-      "description": "Passen Sie den Klang Ihrer Musik mit einem grafischen 15-Band-Equalizer an. Echtzeit-Wiedergabe, Presets und Visualisierung.",
+      "description": "Pass den Klang deiner Musik mit einem grafischen 15-Band-Equalizer an. Echtzeit-Wiedergabe, Presets und Visualisierung.",
       "badge": "Interaktiv",
       "processing": "browser",
       "link": "https://kodinitools.com/audioequalizer/",
@@ -120,7 +120,7 @@
     },
     "playlistGenerator": {
       "title": "Wiedergabelisten-Generator",
-      "description": "Erstellen Sie automatisch Playlists aus Ihren Audiodateien. Mit Sortier- und Filterfunktionen.",
+      "description": "Erstelle automatisch Playlists aus deinen Audiodateien. Mit Sortier- und Filterfunktionen.",
       "badge": "Playlist",
       "processing": "browser",
       "link": "https://kodinitools.com/playlist_generator/",
@@ -161,10 +161,10 @@
   },
   "diverseTools": {
     "sectionTitle": "Diverse Tools",
-    "sectionDescription": "Weitere nützliche Werkzeuge für Ihre Multimedia-Projekte",
+    "sectionDescription": "Weitere nützliche Werkzeuge für deine Multimedia-Projekte",
     "colorExtractor": {
       "title": "Kodini Farbextraktor",
-      "description": "Extrahieren Sie dominante Farben aus Bildern. Ideal für Designer und Kreative zur Farbpaletten-Erstellung.",
+      "description": "Extrahiere dominante Farben aus Bildern. Ideal für Designer und Kreative zur Farbpaletten-Erstellung.",
       "badge": "Farben",
       "processing": "browser",
       "link": "https://kodinitools.com/kodini-color-extractor/",
@@ -172,7 +172,7 @@
     },
     "videoConverter": {
       "title": "Videokonverter",
-      "description": "Konvertieren Sie Videos in verschiedene Formate. Unterstützt MP4, WebM, AVI und weitere gängige Formate.",
+      "description": "Konvertiere Videos in verschiedene Formate. Unterstützt MP4, WebM, AVI und weitere gängige Formate.",
       "badge": "Video",
       "processing": "server",
       "link": "https://kodinitools.com/videokonverter/",
@@ -180,15 +180,15 @@
     },
     "textEditor": {
       "title": "Texteditor",
-      "description": "Texte online schreiben und bearbeiten – direkt im Browser. Formatieren, speichern und exportieren Sie Ihre Dokumente einfach und schnell.",
+      "description": "Texte online schreiben und bearbeiten – direkt im Browser. Formatiere, speichere und exportiere deine Dokumente einfach und schnell.",
       "badge": "Text",
       "processing": "browser",
       "link": "https://kodinitools.com/texteditor/",
       "svg": "/image/texteditor.svg"
     },
     "pdfEditor": {
-      "title": "PDF-Editor\nzusammenführen-drehen-signieren",
-      "description": "PDFs direkt im Browser bearbeiten: Dateien zusammenführen, Seiten drehen, löschen und sortieren, Text und Markierungen einfügen und unterschreiben. Ihre Dateien bleiben auf Ihrem Gerät.",
+      "title": "PDF-Editor\nzusammenführen · drehen · signieren",
+      "description": "PDFs direkt im Browser bearbeiten: Dateien zusammenführen, Seiten drehen, löschen und sortieren, Text und Markierungen einfügen und unterschreiben. Deine Dateien bleiben auf deinem Gerät.",
       "badge": "PDF",
       "processing": "browser",
       "link": "https://kodinitools.com/pdf-editor/",
@@ -197,7 +197,7 @@
   },
   "imageTools": {
     "sectionTitle": "Bild Tools",
-    "sectionDescription": "Konvertieren und bearbeiten Sie Ihre Bilder sicher - einige Tools laufen im Browser, andere auf unseren Hostinger-Servern",
+    "sectionDescription": "Bilder umwandeln, bearbeiten und gestalten. Jede Karte zeigt dir, ob das Tool lokal im Browser oder auf unserem Server in Deutschland arbeitet.",
     "imageConverter": {
       "title": "Bildkonverter",
       "description": "JPG zu WebP konvertieren online kostenlos – und umgekehrt. Bilder batch konvertieren zwischen JPG, PNG, WebP, AVIF, GIF und BMP. DSGVO-konform.",
@@ -244,7 +244,7 @@
     "clear": "Suche löschen",
     "resultsTitle": "Suchergebnisse",
     "resultsFound": "Tools gefunden",
-    "noResults": "Keine Tools gefunden. Versuchen Sie einen anderen Suchbegriff."
+    "noResults": "Keine Tools gefunden. Probiere einen anderen Suchbegriff."
   },
   "tool": {
     "open": "Öffnen"

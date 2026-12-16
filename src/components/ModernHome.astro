@@ -89,7 +89,7 @@ const cards = tools.map((t) => {
     .map((l) => l.trim())
     .filter(Boolean);
   const formats = TOOL_CATALOG[t.i18nKey]?.formats ?? [];
-  const sub = rest.length ? rest.join(' ') : formats.join('-');
+  const sub = rest.length ? rest.join(' ') : formats.join(' · ');
   const proc: ToolProcessing | undefined = procBadge
     ? TOOL_CATALOG[t.i18nKey]?.processing
     : undefined;
@@ -517,6 +517,23 @@ const scriptData = {
     </section>
   </div>
 </main>
+
+{/* So arbeitet KodiniTools: Verarbeitung und Datenschutz, reines HTML ohne Skript. */}
+<section class="mh-how" aria-labelledby="mh-how-title">
+  <div class="mh-shell">
+    <h2 id="mh-how-title">{m.how.title}</h2>
+    <p>{m.how.lead}</p>
+    <ul>
+      {
+        m.how.items.map((it) => (
+          <li>
+            <strong>{it.title}:</strong> {it.text}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
 
 {
   /* Beliebte Tools als Textlinks: reines HTML ohne Skript, unter dem Raster (kein Einfluss auf LCP). */
