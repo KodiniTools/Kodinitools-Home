@@ -518,31 +518,38 @@ const scriptData = {
   </div>
 </main>
 
-{/* So arbeitet KodiniTools: Verarbeitung und Datenschutz, reines HTML ohne Skript. */}
-<section class="mh-how" aria-labelledby="mh-how-title">
-  <div class="mh-shell">
-    <h2 id="mh-how-title">{m.how.title}</h2>
-    <p>{m.how.lead}</p>
-    <ul>
-      {
-        m.how.items.map((it) => (
-          <li>
-            <strong>{it.title}:</strong> {it.text}
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</section>
-
 {
-  /* Beliebte Tools als Textlinks: reines HTML ohne Skript, unter dem Raster (kein Einfluss auf LCP). */
+  /* Info-Konsole (mittig): „So arbeitet KodiniTools“ mit aufklappbaren Punkten (<details>, ohne
+    Skript) und „Beliebte Online-Werkzeuge“ als Textlinks. Reines HTML unter dem Raster (kein
+    Einfluss auf LCP); zugeklappte Texte bleiben im HTML und damit für Suchmaschinen lesbar. */
 }
-<section class="mh-popular" aria-labelledby="mh-popular-title">
+<section class="mh-guide" aria-labelledby="mh-how-title">
   <div class="mh-shell">
-    <h2 id="mh-popular-title">{m.popular.title}</h2>
-    {/* Ein Ausdruck: Text und Links ohne zusätzliche Leerzeichen vor Komma und Punkt. */}
-    <p>{popularParts.map((p) => (typeof p === 'string' ? p : <a href={p.href}>{p.label}</a>))}</p>
+    <div class="mh-console">
+      <div class="mh-console-plate">
+        <h2 id="mh-how-title">{m.how.title}</h2>
+        <p>{m.how.lead}</p>
+      </div>
+      <div class="mh-console-screen mh-how">
+        {
+          m.how.items.map((it) => (
+            <details class="mh-acc">
+              <summary>
+                <h3>{it.title}</h3>
+              </summary>
+              <p>{it.text}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div class="mh-console-screen mh-popular" aria-labelledby="mh-popular-title" role="group">
+        <h2 id="mh-popular-title">{m.popular.title}</h2>
+        {/* Ein Ausdruck: Text und Links ohne zusätzliche Leerzeichen vor Komma und Punkt. */}
+        <p>
+          {popularParts.map((p) => (typeof p === 'string' ? p : <a href={p.href}>{p.label}</a>))}
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -1,4 +1,5 @@
 // Startseite (DE) spricht durchgehend mit „du“; Formate auf Karten sind mit „ · “ getrennt.
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { HOME_UI } from '../../src/i18n/home-ui';
 import de from '../../src/locales/de.json';
@@ -55,5 +56,19 @@ describe('Karten-Formate', () => {
     expect(deOverrides.imageTools.batchImageEditor.title.split('\n')[0]).toBe(
       'Bildserie bearbeiten',
     );
+  });
+});
+
+describe('Info-Konsole „So arbeitet KodiniTools“', () => {
+  const src = readFileSync(
+    new URL('../../src/components/ModernHome.astro', import.meta.url),
+    'utf8',
+  );
+
+  it('steckt mittig in einer Konsole mit Metallplatte, Punkte per <details> aufklappbar', () => {
+    expect(src).toContain('<div class="mh-console">');
+    expect(src).toContain('<div class="mh-console-plate">');
+    expect(src).toContain('<details class="mh-acc">');
+    expect(src).toMatch(/<summary>\s*<h3>\{it\.title\}<\/h3>\s*<\/summary>/);
   });
 });
