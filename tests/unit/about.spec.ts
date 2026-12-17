@@ -32,10 +32,28 @@ describe('Über-mich-Texte', () => {
         page.photoAlt,
         page.back,
         ...page.paragraphs,
+        page.contact.before,
+        page.contact.link,
       ]) {
         expect(value.trim().length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('verwenden den geglätteten Wortlaut (DE und EN)', () => {
+    const de = ABOUT_PAGE.de.paragraphs.join(' ');
+    const en = ABOUT_PAGE.en.paragraphs.join(' ');
+    expect(de).toContain('auf fremde Server ohne klare Datenschutzregeln hochladen');
+    expect(de).toContain('kostenlosen, schlanken und datenschutzfreundlichen');
+    expect(de).not.toContain('dubiose');
+    expect(en).not.toContain('questionable');
+  });
+
+  it('enden mit einem Kontakt-Hinweis, der auf das Kontaktformular verlinkt', () => {
+    expect(ABOUT_PAGE.de.contact.link).toBe('Kontaktformular');
+    expect(ABOUT_PAGE.en.contact.link).toBe('contact form');
+    const page = readFileSync(resolve('src/components/pages/AboutPage.astro'), 'utf8');
+    expect(page).toContain('<a href={CONTACT_URL}>{t.contact.link}</a>');
   });
 
   it('liegen unter /ueber-mich/ und /en/about/', () => {

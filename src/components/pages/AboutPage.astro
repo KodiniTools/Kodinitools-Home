@@ -12,6 +12,7 @@ import {
   ABOUT_PERSON,
   ABOUT_PHOTO,
 } from '../../i18n/about';
+import { CONTACT_URL } from '../../i18n/imprint';
 
 // „Über mich“ für /ueber-mich/ (de) und /en/about/ (en); die Routen in src/pages/ sind nur Hüllen.
 interface Props {
@@ -185,6 +186,16 @@ const jsonLd = JSON.stringify({
         margin: 0 0 1rem;
       }
 
+      .about-contact a {
+        color: var(--primary-color, #014f99);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      [data-theme='dark'] .about-contact a {
+        color: #f8e1a9;
+      }
+
       .about-text p:last-child {
         margin-bottom: 0;
       }
@@ -283,6 +294,9 @@ const jsonLd = JSON.stringify({
               <h1>{t.heading}</h1>
             </div>
             {t.paragraphs.map((text) => <p>{text}</p>)}
+            <p class="about-contact">
+              {t.contact.before}<a href={CONTACT_URL}>{t.contact.link}</a>{t.contact.after}
+            </p>
           </div>
         </div>
 
