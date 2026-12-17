@@ -31,6 +31,8 @@ export interface AboutPage {
   heading: string;
   photoAlt: string;
   paragraphs: string[];
+  /** Kontakt-Hinweis am Ende der Karte; `link` wird auf das Kontaktformular verlinkt. */
+  contact: { before: string; link: string; after: string };
   back: string;
 }
 
@@ -44,8 +46,14 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
     photoAlt: 'Dinko Ramic, Entwickler von KodiniTools',
     paragraphs: [
       'Hallo, ich bin Dinko – gelernter Elektrotechniker aus der Schweiz und leidenschaftlicher „Vibe Coder“. Ich bin kein klassischer Informatiker, sondern ein Macher, der Werkzeuge baut, die im Alltag einfach funktionieren müssen.',
-      'KodiniTools entstand aus einem einfachen Wunsch: Ich war es leid, für jede kleine Audio-, Bild- oder Video-Aufgabe ein Konto anlegen, ein Abo abschließen oder meine privaten Dateien auf dubiose Server hochladen zu müssen. Mithilfe moderner KI-Entwicklung habe ich deshalb diese Sammlung aus kostenlosen, schnellen und datenschutzfreundlichen Browser-Tools geschaffen. Viele Werkzeuge laufen direkt lokal auf deinem Gerät – und wenn doch einmal Serverleistung nötig ist, geschieht dies DSGVO-konform auf Servern in Deutschland. Kein Tracking, keine Bezahlschranken, einfach nützliche Technik.',
+      'KodiniTools entstand aus einem einfachen Wunsch: Ich war es leid, für jede kleine Audio-, Bild- oder Video-Aufgabe ein Konto anlegen, ein Abo abschließen oder meine privaten Dateien auf fremde Server ohne klare Datenschutzregeln hochladen zu müssen. Mithilfe moderner KI-Entwicklung habe ich deshalb diese Sammlung aus kostenlosen, schlanken und datenschutzfreundlichen Browser-Tools geschaffen. Viele Werkzeuge laufen direkt lokal auf deinem Gerät – und wenn doch einmal Serverleistung nötig ist, geschieht dies DSGVO-konform auf Servern in Deutschland. Kein Tracking, keine Bezahlschranken, einfach nützliche Technik.',
     ],
+    contact: {
+      before:
+        'Wenn dir ein Fehler auffällt oder du eine Idee für ein neues Werkzeug hast, schreib mir einfach über das ',
+      link: 'Kontaktformular',
+      after: '.',
+    },
     back: 'Zurück zur Startseite',
   },
   en: {
@@ -57,8 +65,13 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
     photoAlt: 'Dinko Ramic, developer of KodiniTools',
     paragraphs: [
       'Hi, I’m Dinko – a trained electrical technician based in Switzerland and a passionate "Vibe Coder." I’m not a formally trained computer scientist; I’m a builder who believes tools should simply work without unnecessary hurdles.',
-      'KodiniTools started with a simple frustration: having to create accounts, pay for subscriptions, or upload private files to questionable servers just to convert an audio track or resize an image. Using modern AI-assisted development, I built this suite of fast, free, and privacy-first browser utilities. Most tools run directly on your device, and whenever server processing is required, it runs strictly on GDPR-compliant servers in Germany. No tracking, no paywalls—just practical engineering.',
+      'KodiniTools started with a simple frustration: having to create accounts, pay for subscriptions, or upload private files to third-party servers with unclear privacy rules just to convert an audio track or resize an image. Using modern AI-assisted development, I built this suite of free, lightweight, and privacy-first browser utilities. Most tools run directly on your device, and whenever server processing is required, it runs strictly on GDPR-compliant servers in Germany. No tracking, no paywalls—just practical engineering.',
     ],
+    contact: {
+      before: 'If you spot a bug or have an idea for a new tool, just send me a message via the ',
+      link: 'contact form',
+      after: '.',
+    },
     back: 'Back to the homepage',
   },
 };
