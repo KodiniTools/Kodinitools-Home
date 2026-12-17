@@ -1,6 +1,10 @@
 // Texte der Seite „Über mich“ (/ueber-mich/, /en/about/).
 
 import type { Lang } from './lang';
+import { BLOG_INDEX_PATH } from './blog-index';
+import { DONATE_PATH } from './donate';
+import { FAQ_PATH } from './faq';
+import { CONTACT_URL } from './imprint';
 
 export const ABOUT_PATH: Record<Lang, string> = { de: '/ueber-mich/', en: '/en/about/' };
 
@@ -24,6 +28,36 @@ export const ABOUT_PERSON = 'Dinko Ramic';
 /** Bildunterschrift unter dem Porträt (Schreibweise mit ć). */
 export const ABOUT_CAPTION = 'Dinko Ramić';
 
+/** Blog-Artikel zur Philosophie (Slugs in src/content/blog/<lang>/). */
+export const ABOUT_PHILOSOPHY_SLUG: Record<Lang, string> = {
+  de: 'schluss-mit-abo-wahnsinn',
+  en: 'end-of-subscription-madness',
+};
+
+/** Ziele der „Nächste Schritte“-Links unter der Karte, je Sprache. */
+export const ABOUT_NEXT_HREF: Record<Lang, Record<AboutNextKey, string>> = {
+  de: {
+    philosophy: `${BLOG_INDEX_PATH.de}${ABOUT_PHILOSOPHY_SLUG.de}/`,
+    faq: FAQ_PATH.de,
+    donate: DONATE_PATH.de,
+    contact: CONTACT_URL,
+  },
+  en: {
+    philosophy: `${BLOG_INDEX_PATH.en}${ABOUT_PHILOSOPHY_SLUG.en}/`,
+    faq: FAQ_PATH.en,
+    donate: DONATE_PATH.en,
+    contact: CONTACT_URL,
+  },
+};
+
+export type AboutNextKey = 'philosophy' | 'faq' | 'donate' | 'contact';
+
+export interface AboutNextLink {
+  key: AboutNextKey;
+  label: string;
+  hint: string;
+}
+
 export interface AboutPage {
   title: string;
   description: string;
@@ -33,6 +67,9 @@ export interface AboutPage {
   paragraphs: string[];
   /** Kontakt-Hinweis am Ende der Karte; `link` wird auf das Kontaktformular verlinkt. */
   contact: { before: string; link: string; after: string };
+  /** Überschrift und Links „Nächste Schritte“ unter der Karte (Reihenfolge = Anzeige). */
+  nextHeading: string;
+  next: AboutNextLink[];
   back: string;
 }
 
@@ -54,6 +91,13 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
       link: 'Kontaktformular',
       after: '.',
     },
+    nextHeading: 'Wie geht es weiter?',
+    next: [
+      { key: 'philosophy', label: 'Meine Philosophie', hint: 'Warum die Tools kostenlos bleiben' },
+      { key: 'faq', label: 'Häufige Fragen', hint: 'Antworten rund um die Tools' },
+      { key: 'donate', label: 'Unterstützen', hint: 'KodiniTools mit einer Spende fördern' },
+      { key: 'contact', label: 'Kontakt', hint: 'Fehler melden oder Ideen schicken' },
+    ],
     back: 'Zurück zur Startseite',
   },
   en: {
@@ -72,6 +116,13 @@ export const ABOUT_PAGE: Record<Lang, AboutPage> = {
       link: 'contact form',
       after: '.',
     },
+    nextHeading: 'Where to go next',
+    next: [
+      { key: 'philosophy', label: 'My philosophy', hint: 'Why the tools stay free' },
+      { key: 'faq', label: 'FAQ', hint: 'Answers about the tools' },
+      { key: 'donate', label: 'Support', hint: 'Help KodiniTools with a donation' },
+      { key: 'contact', label: 'Contact', hint: 'Report a bug or share an idea' },
+    ],
     back: 'Back to the homepage',
   },
 };

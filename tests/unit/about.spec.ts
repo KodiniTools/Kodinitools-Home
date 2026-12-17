@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ABOUT_CAPTION,
   ABOUT_LOGO,
+  ABOUT_NEXT_HREF,
   ABOUT_PAGE,
   ABOUT_PATH,
   ABOUT_PHOTO,
@@ -54,6 +55,36 @@ describe('Über-mich-Texte', () => {
     expect(ABOUT_PAGE.en.contact.link).toBe('contact form');
     const page = readFileSync(resolve('src/components/pages/AboutPage.astro'), 'utf8');
     expect(page).toContain('<a href={CONTACT_URL}>{t.contact.link}</a>');
+  });
+
+  it('bieten nächste Schritte zu Philosophie-Artikel, FAQ, Spenden und Kontakt', () => {
+    for (const lang of ['de', 'en'] as const) {
+      expect(ABOUT_PAGE[lang].next.map((n) => n.key)).toEqual([
+        'philosophy',
+        'faq',
+        'donate',
+        'contact',
+      ]);
+      for (const n of ABOUT_PAGE[lang].next) {
+        expect(n.label.trim()).not.toBe('');
+        expect(n.hint.trim()).not.toBe('');
+      }
+    }
+    expect(ABOUT_NEXT_HREF.de).toEqual({
+      philosophy: '/blog/schluss-mit-abo-wahnsinn/',
+      faq: '/faq/',
+      donate: '/spenden/',
+      contact: 'https://kodinitools.com/kontaktformular/',
+    });
+    expect(ABOUT_NEXT_HREF.en).toEqual({
+      philosophy: '/en/blog/end-of-subscription-madness/',
+      faq: '/en/faq/',
+      donate: '/en/donate/',
+      contact: 'https://kodinitools.com/kontaktformular/',
+    });
+    // Der verlinkte Artikel existiert in beiden Sprachen.
+    expect(existsSync(resolve('src/content/blog/de/schluss-mit-abo-wahnsinn.html'))).toBe(true);
+    expect(existsSync(resolve('src/content/blog/en/end-of-subscription-madness.html'))).toBe(true);
   });
 
   it('liegen unter /ueber-mich/ und /en/about/', () => {

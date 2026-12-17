@@ -7,6 +7,7 @@ import { alternates, HOME_LABEL, HOME_PATH, OG_LOCALE, SITE, type Lang } from '.
 import {
   ABOUT_CAPTION,
   ABOUT_LOGO,
+  ABOUT_NEXT_HREF,
   ABOUT_PAGE,
   ABOUT_PATH,
   ABOUT_PERSON,
@@ -20,6 +21,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ABOUT_PAGE[lang];
+const nextHref = ABOUT_NEXT_HREF[lang];
 const pageUrl = `${SITE}${ABOUT_PATH[lang]}`;
 const alt = alternates(ABOUT_PATH);
 // Sprachumschalter der Navigation: Gegenstück dieser Seite statt Startseite.
@@ -204,6 +206,90 @@ const jsonLd = JSON.stringify({
         color: var(--text-color, #f9f2d5);
       }
 
+      .about-next {
+        margin-top: 2.25rem;
+      }
+
+      .about-next h2 {
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: var(--primary-color, #014f99);
+        margin: 0 0 0.9rem;
+      }
+
+      [data-theme='dark'] .about-next h2 {
+        color: #f8e1a9;
+      }
+
+      .about-next-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .about-next-link {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 0.9rem 1rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border-color, #d4c09a);
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--text-color, #003971);
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      [data-theme='dark'] .about-next-link {
+        background: rgba(14, 28, 50, 0.92);
+        color: var(--text-color, #f9f2d5);
+      }
+
+      .about-next-link:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-color, #014f99);
+      }
+
+      [data-theme='dark'] .about-next-link:hover {
+        border-color: #f8e1a9;
+      }
+
+      .about-next-link:focus-visible {
+        outline: 2px solid var(--primary-color, #014f99);
+        outline-offset: 2px;
+      }
+
+      [data-theme='dark'] .about-next-link:focus-visible {
+        outline-color: #f8e1a9;
+      }
+
+      .about-next-label {
+        font-weight: 600;
+        color: var(--primary-color, #014f99);
+      }
+
+      [data-theme='dark'] .about-next-label {
+        color: #f8e1a9;
+      }
+
+      .about-next-hint {
+        font-size: 0.85rem;
+        line-height: 1.45;
+      }
+
+      @media (max-width: 760px) {
+        .about-next-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
       .about-back {
         margin-top: 3rem;
         text-align: center;
@@ -299,6 +385,22 @@ const jsonLd = JSON.stringify({
             </p>
           </div>
         </div>
+
+        <nav class="about-next" aria-labelledby="about-next-heading">
+          <h2 id="about-next-heading">{t.nextHeading}</h2>
+          <ul class="about-next-list">
+            {
+              t.next.map((item) => (
+                <li>
+                  <a class="about-next-link" href={nextHref[item.key]}>
+                    <span class="about-next-label">{item.label}</span>
+                    <span class="about-next-hint">{item.hint}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
 
         <div class="about-back">
           <a href={HOME_PATH[lang]} class="about-back-btn kt-btn-gold">
