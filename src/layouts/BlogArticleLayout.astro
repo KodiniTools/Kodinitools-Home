@@ -353,6 +353,92 @@ const schemaBreadcrumb = {
       text-align: center;
     }
 
+    /* YouTube video: click-to-load facade (no third-party request before the click) */
+    .blog-video {
+      margin: 0.5rem 0 2rem;
+    }
+
+    .blog-video-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--eq-lcd-border);
+      box-shadow: var(--eq-plate-shadow);
+      background: var(--eq-lcd-bg);
+    }
+
+    .blog-video-frame iframe,
+    .blog-video-poster,
+    .blog-video-poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .blog-video-poster {
+      display: block;
+      padding: 0;
+      cursor: pointer;
+      background: none;
+      text-decoration: none;
+    }
+
+    .blog-video-poster img {
+      object-fit: cover;
+    }
+
+    .blog-video-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 72px;
+      height: 72px;
+      margin: -36px 0 0 -36px;
+      border-radius: 50%;
+      background: var(--eq-knob-face);
+      border: 1px solid var(--eq-knob-border);
+      box-shadow: var(--eq-knob-shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .blog-video-play::after {
+      content: '';
+      position: absolute;
+      left: 29px;
+      top: 22px;
+      border-style: solid;
+      border-width: 14px 0 14px 22px;
+      border-color: transparent transparent transparent var(--eq-on-knob);
+    }
+
+    .blog-video-poster:hover .blog-video-play,
+    .blog-video-poster:focus-visible .blog-video-play {
+      transform: scale(1.08);
+    }
+
+    .blog-video-poster:focus-visible {
+      outline: 3px solid var(--eq-focus);
+      outline-offset: -3px;
+    }
+
+    .blog-video figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--eq-console-muted);
+      text-align: center;
+    }
+
+    .blog-video figcaption a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
     /* Lightbox for demo screenshots */
     .lightbox-overlay {
       position: fixed;
@@ -668,6 +754,25 @@ const schemaBreadcrumb = {
     const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
   })();
+  </script>
+
+  <script>
+  document.querySelectorAll<HTMLElement>('.blog-video-frame').forEach((frame) => {
+    const poster = frame.querySelector<HTMLAnchorElement>('.blog-video-poster');
+    const id = frame.dataset.youtubeId;
+    if (!poster || !id) return;
+    poster.addEventListener('click', (event) => {
+      event.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = frame.dataset.title || 'YouTube';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      poster.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
   </script>
 
   <script>
