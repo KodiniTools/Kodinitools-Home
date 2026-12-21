@@ -708,6 +708,25 @@ describe('Modernes Design (Admin > Layout > Seiten-Layout)', () => {
       expect(html).not.toMatch(/<a [^>]*class="mh-card-link"(?:(?!<\/a>)[\s\S])*fav-btn/);
       expect(cards.length).toBeGreaterThan(10);
       for (const [, href] of cards) expect(href).toMatch(/^https:\/\/kodinitools\.com\//);
+      // Vorstellungsvideo: Vorschau zwischen Raster und Info-Konsole, vor dem Klick nur ein Link.
+      const lang = file.startsWith('en/') ? 'en' : 'de';
+      const video = /<figure class="mh-video">[\s\S]*?<\/figure>/.exec(html)?.[0] ?? '';
+      expect(video).toContain('href="https://youtu.be/cGShny9WY0o"');
+      // Bild lädt erst kurz vor dem Sichtbereich (LCP); ohne JavaScript über <noscript>.
+      const pre = video.replace(/<noscript>[\s\S]*?<\/noscript>/, '');
+      expect(pre).toContain('data-src="');
+      expect(pre).not.toMatch(/ src(?:set)?="/);
+      const pics = [...video.matchAll(/\/image\/home\/video-[\w-]+\.webp/g)].map((m) => m[0]);
+      expect(new Set(pics).size).toBe(2);
+      for (const pic of pics) {
+        expect(pic).toContain(`-${lang}-`);
+        expect(existsSync(join(DIST, pic))).toBe(true);
+      }
+      expect(html).not.toMatch(
+        /<iframe|i\.ytimg\.com|(?:src|href)="[^"]*youtube(?:-nocookie)?\.com\/embed/,
+      );
+      expect(html.indexOf('id="mh-show-all"')).toBeLessThan(html.indexOf('class="mh-video"'));
+      expect(html.indexOf('class="mh-video"')).toBeLessThan(html.indexOf('id="mh-how-title"'));
     } else {
       expect(html).not.toContain('data-design=');
       expect(html).not.toContain("data-design='modern'");
