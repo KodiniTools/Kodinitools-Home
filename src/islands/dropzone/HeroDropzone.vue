@@ -175,11 +175,20 @@ const hasDirect = computed(
     view.value.result.groups.some((g) => g.items.some((i) => i.tool.handoff)),
 );
 
+/** Hinweis am Tool; nimmt es weniger Dateien an als gewählt, steht der Name der ersten dabei. */
+function directText(tool: DropTool): string {
+  if (opening.value === tool.key) return fill(t.value.opening, { name: tool.title });
+  const files = acceptedBy(tool, picked);
+  return files.length > (tool.handoff?.max ?? Infinity)
+    ? fill(t.value.directFirst, { name: files[0]?.name ?? '' })
+    : t.value.direct;
+}
+
 /** Link-Klick: Datei für das Tool ablegen und mit ?source=startseite öffnen, sonst normaler Link. */
 async function onOpen(e: MouseEvent, tool: DropTool): Promise<void> {
   const target = tool.handoff;
   if (!target || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const files = acceptedBy(tool, picked);
+  const files = acceptedBy(tool, picked).slice(0, target.max);
   if (!files.length || typeof indexedDB === 'undefined') return;
   e.preventDefault();
   if (opening.value) return;
@@ -378,9 +387,7 @@ onBeforeUnmount(() => {
                   >
                   <span class="kdz-item-act">{{ item.tool.action }}</span>
                   <span v-if="item.tool.handoff" class="kdz-item-direct">{{
-                    opening === item.tool.key
-                      ? fill(t.opening, { name: item.tool.title })
-                      : t.direct
+                    directText(item.tool)
                   }}</span>
                   <span v-if="noteOf(item)" class="kdz-item-note">{{ noteOf(item) }}</span>
                 </span>

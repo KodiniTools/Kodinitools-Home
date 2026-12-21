@@ -21,6 +21,8 @@ export interface HandoffTarget {
   one?: string;
   /** Unterseite relativ zum Karten-Link bei mehreren Dateien, z. B. „batch“. */
   many?: string;
+  /** Höchstzahl übergebener Dateien, wenn das Tool nur eine öffnen kann; ohne Wert alle. */
+  max?: number;
 }
 
 /**
@@ -95,6 +97,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
         de: 'Klang mit 19 Bändern anpassen und aufnehmen',
         en: 'Shape the sound with 19 bands and record it',
       },
+      handoff: { channel: 'audio' },
     },
   },
   'tools.musicPlayer': {
@@ -283,6 +286,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       rank: 3,
       multiRank: 6,
       action: { de: 'Ausschnitt schneiden', en: 'Cut a clip' },
+      handoff: { channel: 'audio', max: 1 },
     },
   },
   'imageTools.imageConverter': {
