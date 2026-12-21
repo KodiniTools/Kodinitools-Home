@@ -128,6 +128,8 @@ export function defaultSite() {
     cmdPalette: false,
     // Abschnitt „Workflows“ (Standard aus).
     workflows: false,
+    // Dropzone im Hero, nur modernes Design (Standard aus).
+    dropzone: false,
     // Modernes Design der Startseite, nur im Kompakt-Layout (Standard aus).
     modernDesign: false,
     // Modernes Design: Hero-Bild statt 3D-Logo-Kachel (Standard an).
@@ -291,6 +293,7 @@ export function normSite(s: RawJson): Site {
     toolFilter: s.toolFilter === true,
     cmdPalette: s.cmdPalette === true,
     workflows: s.workflows === true,
+    dropzone: s.dropzone === true,
     modernDesign: s.modernDesign === true,
     modernHeroImage: s.modernHeroImage !== false,
   };
@@ -684,6 +687,14 @@ export function getWorkflows() {
 
 export function setWorkflows(on: unknown) {
   siteObj().workflows = on === true;
+}
+// Dropzone im Hero des modernen Designs: Datei ablegen, passende Tools sehen (Standard aus).
+export function getDropzone() {
+  return siteObj().dropzone === true;
+}
+
+export function setDropzone(on: unknown) {
+  siteObj().dropzone = on === true;
 }
 // Modernes Design der Startseite (Navy/Glas, Listenkarten), nur im Kompakt-Layout (Standard aus).
 export function getModernDesign() {

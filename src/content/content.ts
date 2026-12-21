@@ -1630,6 +1630,8 @@ export interface SiteConfig {
   cmdPalette: boolean;
   // Abschnitt „Workflows“ mit Tool-Ketten unter den Tool-Sektionen. Standard aus.
   workflows: boolean;
+  // Dropzone im Hero (nur modernes Design): Datei ablegen, passende Tools sehen. Standard aus.
+  dropzone: boolean;
   // Modernes Design der Startseite (Navy/Glas, Listenkarten). Wirkt nur im Kompakt-Layout. Standard aus.
   modernDesign: boolean;
   // Modernes Design: Hero-Bild statt 3D-Logo-Kachel. Standard an.
@@ -1742,6 +1744,7 @@ const SITE_DEFAULTS: SiteConfig = {
   toolFilter: false,
   cmdPalette: false,
   workflows: false,
+  dropzone: false,
   modernDesign: false,
   modernHeroImage: true,
 };
@@ -1784,6 +1787,7 @@ export function getHomeLayout(): {
   toolFilter: boolean;
   cmdPalette: boolean;
   workflows: boolean;
+  dropzone: boolean;
   modernDesign: boolean;
   modernHeroImage: boolean;
 } {
@@ -1805,6 +1809,7 @@ export function getHomeLayout(): {
     toolFilter: site.toolFilter === true,
     cmdPalette: site.cmdPalette === true,
     workflows: site.workflows === true,
+    dropzone: site.dropzone === true,
     modernDesign: site.modernDesign === true,
     modernHeroImage: site.modernHeroImage !== false,
   };

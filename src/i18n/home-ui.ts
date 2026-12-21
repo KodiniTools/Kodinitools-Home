@@ -38,6 +38,8 @@ export interface HomeUi {
     help: string;
     close: string;
   };
+  /** Dropzone im Hero (Admin > Layout > Dropzone, nur modernes Design). */
+  dropzone: DropzoneUi;
   /** Alt-Text einer Hero-Kachel (Index ab 0). */
   heroCellAlt: (index: number) => string;
   /** Hinweis an Links auf Seiten, die es nur auf Deutsch gibt (leer = kein Hinweis). */
@@ -45,6 +47,42 @@ export interface HomeUi {
   /** Modernes Design (Admin > Layout): Texte, für die es keinen Locale-Schlüssel gibt. */
   modern: ModernHomeUi;
 }
+
+/**
+ * Texte der Dropzone. Platzhalter: {n} Anzahl, {name} Datei oder Endung, {ext} Endung,
+ * {list} Dateinamen. Dateiarten: audio, image, video, text, pdf, playlist.
+ */
+export interface DropzoneUi {
+  region: string;
+  titleDesk: string;
+  titleMob: string;
+  sub: string;
+  pick: string;
+  veil: string;
+  busy: string;
+  local: string;
+  found: string;
+  more: string;
+  less: string;
+  close: string;
+  foot: string;
+  server: string;
+  serverFor: string;
+  unknownTitle: string;
+  unknownBody: string;
+  emptyTitle: string;
+  emptyBody: string;
+  allTools: string;
+  other: string;
+  files: string;
+  skipped: string;
+  kindOne: Record<DropKindName, string>;
+  kindMany: Record<DropKindName, string>;
+  groupOne: Record<DropKindName, string>;
+  groupMany: Record<DropKindName, string>;
+}
+
+export type DropKindName = 'audio' | 'image' | 'video' | 'text' | 'pdf' | 'playlist';
 
 /** Kategorien der Reiter im modernen Design. */
 export type ModernCat = 'audio' | 'image' | 'media';
@@ -150,6 +188,64 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       results: 'Treffer',
       help: '↑ ↓ wählen · Enter öffnen · Esc schließen',
       close: 'Schließen',
+    },
+    dropzone: {
+      region: 'Datei prüfen und passende Tools finden',
+      titleDesk: 'Datei hier ablegen',
+      titleMob: 'Welches Tool passt zu deiner Datei?',
+      sub: 'Wir zeigen dir passende Tools. Deine Datei bleibt dabei auf deinem Gerät.',
+      pick: 'Datei wählen',
+      veil: 'Loslassen, um passende Tools zu sehen',
+      busy: 'Datei wird geprüft …',
+      local: 'Nichts hochgeladen: Die Datei wurde nur in deinem Browser geprüft.',
+      found: '{n} passende Tools gefunden',
+      more: 'Weitere passende Tools ({n})',
+      less: 'Weniger anzeigen',
+      close: 'Schließen',
+      foot: 'Im Tool wählst du die Datei noch einmal aus.',
+      server: 'Läuft auf unserem Server in Deutschland: Die Datei wird dafür hochgeladen.',
+      serverFor: 'Für {ext} lädt das Tool die Datei auf unseren Server in Deutschland.',
+      unknownTitle: 'Für dieses Format haben wir kein Tool',
+      unknownBody:
+        '„{name}“ kann keines unserer Tools öffnen. Suche nach einem Format oder sieh dir alle Tools an.',
+      emptyTitle: 'Die Datei ist leer',
+      emptyBody: '„{name}“ hat 0 Byte. Wähle eine andere Datei.',
+      allTools: 'Alle Tools ansehen',
+      other: 'Andere Datei wählen',
+      files: '{n} Dateien',
+      skipped: 'Ohne passendes Tool: {list}',
+      kindOne: {
+        audio: 'Audio',
+        image: 'Bild',
+        video: 'Video',
+        text: 'Text',
+        pdf: 'PDF',
+        playlist: 'Wiedergabeliste',
+      },
+      kindMany: {
+        audio: 'Audio',
+        image: 'Bilder',
+        video: 'Videos',
+        text: 'Texte',
+        pdf: 'PDFs',
+        playlist: 'Wiedergabelisten',
+      },
+      groupOne: {
+        audio: 'Für deine Audiodatei',
+        image: 'Für dein Bild',
+        video: 'Für dein Video',
+        text: 'Für deinen Text',
+        pdf: 'Für dein PDF',
+        playlist: 'Für deine Wiedergabeliste',
+      },
+      groupMany: {
+        audio: 'Für deine {n} Audiodateien',
+        image: 'Für deine {n} Bilder',
+        video: 'Für deine {n} Videos',
+        text: 'Für deine {n} Texte',
+        pdf: 'Für deine {n} PDFs',
+        playlist: 'Für deine {n} Wiedergabelisten',
+      },
     },
     heroCellAlt: (index) => `Bild ${index + 1}`,
     germanOnly: '',
@@ -266,6 +362,63 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       results: 'Results',
       help: '↑ ↓ select · Enter open · Esc close',
       close: 'Close',
+    },
+    dropzone: {
+      region: 'Check a file and find matching tools',
+      titleDesk: 'Drop a file here',
+      titleMob: 'Which tool fits your file?',
+      sub: 'We show you matching tools. Your file stays on your device.',
+      pick: 'Choose file',
+      veil: 'Release to see matching tools',
+      busy: 'Checking file …',
+      local: 'Nothing uploaded: the file was only checked in your browser.',
+      found: '{n} matching tools found',
+      more: 'More matching tools ({n})',
+      less: 'Show less',
+      close: 'Close',
+      foot: 'In the tool, you select the file once more.',
+      server: 'Runs on our server in Germany: the file is uploaded for this.',
+      serverFor: 'For {ext}, the tool uploads the file to our server in Germany.',
+      unknownTitle: 'We have no tool for this format',
+      unknownBody: 'None of our tools can open “{name}”. Search for a format or browse all tools.',
+      emptyTitle: 'The file is empty',
+      emptyBody: '“{name}” has 0 bytes. Choose another file.',
+      allTools: 'Browse all tools',
+      other: 'Choose another file',
+      files: '{n} files',
+      skipped: 'No matching tool: {list}',
+      kindOne: {
+        audio: 'audio',
+        image: 'image',
+        video: 'video',
+        text: 'text',
+        pdf: 'PDF',
+        playlist: 'playlist',
+      },
+      kindMany: {
+        audio: 'audio',
+        image: 'images',
+        video: 'videos',
+        text: 'texts',
+        pdf: 'PDFs',
+        playlist: 'playlists',
+      },
+      groupOne: {
+        audio: 'For your audio file',
+        image: 'For your image',
+        video: 'For your video',
+        text: 'For your text',
+        pdf: 'For your PDF',
+        playlist: 'For your playlist',
+      },
+      groupMany: {
+        audio: 'For your {n} audio files',
+        image: 'For your {n} images',
+        video: 'For your {n} videos',
+        text: 'For your {n} texts',
+        pdf: 'For your {n} PDFs',
+        playlist: 'For your {n} playlists',
+      },
     },
     heroCellAlt: (index) => `Image ${index + 1}`,
     germanOnly: 'Page in German',

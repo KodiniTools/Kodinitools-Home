@@ -42,6 +42,7 @@ export interface PageSettings {
   toolFilter: boolean;
   cmdPalette: boolean;
   workflows: boolean;
+  dropzone: boolean;
   modernDesign: boolean;
   modernHeroImage: boolean;
 }
@@ -91,6 +92,8 @@ export function pageToast<K extends PageKey>(key: K, v: PageSettings[K]): string
       return v ? 'Verarbeitungs-Plakette eingeblendet' : 'Verarbeitungs-Plakette ausgeblendet';
     case 'workflows':
       return v ? 'Workflows eingeblendet' : 'Workflows ausgeblendet';
+    case 'dropzone':
+      return v ? 'Dropzone im Hero eingeblendet' : 'Dropzone im Hero ausgeblendet';
     case 'modernDesign':
       return v ? 'Modernes Design eingeschaltet' : 'Klassisches Design eingeschaltet';
     case 'modernHeroImage':

@@ -110,6 +110,7 @@
     "toolFilter": true,
     "cmdPalette": true,
     "workflows": true,
+    "dropzone": false,
     "modernDesign": true
   },
   "de": {

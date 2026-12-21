@@ -1,0 +1,439 @@
+/*
+ * Dropzone im Hero der modernen Startseite (Admin > Layout > Dropzone im Hero).
+ * Markup: src/islands/dropzone/HeroDropzone.vue. Wird nur bei aktivem Schalter in die
+ * Inline-Regeln der Seite aufgenommen (ModernHomePage.astro). Gold nur für „Datei wählen“
+ * und den Pfeil beim Überfahren (Werte aus buttons.css/tokens.json), Farben über --md-*.
+ */
+#app[data-design='modern'] .kdz {
+  position: relative;
+  z-index: 25;
+  max-width: 540px;
+  margin: 0 0 22px;
+}
+
+#app[data-design='modern'] .kdz-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 14px 14px 16px;
+  border: 1.5px dashed var(--md-border-hi);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--md-panel-hi), var(--md-panel));
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+#app[data-design='modern'] .kdz.is-over .kdz-box,
+#app[data-design='modern'] .kdz-box:has(.kdz-input:focus-visible) {
+  border-color: var(--md-cta);
+  border-style: solid;
+  background: var(--md-cta-soft);
+  box-shadow: 0 0 0 4px var(--md-cta-soft);
+}
+
+#app[data-design='modern'] .kdz-ico {
+  flex: none;
+  width: 52px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--md-border);
+  border-radius: 12px;
+  background: var(--md-icon-bg);
+  color: var(--md-icon);
+}
+
+#app[data-design='modern'] .kdz-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+#app[data-design='modern'] .kdz-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .kdz-sub {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--md-muted);
+}
+
+#app[data-design='modern'] .kdz-pick {
+  flex: none;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+#app[data-design='modern'] .kdz-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#app[data-design='modern'] .kdz-input:focus-visible + .kdz-pick,
+#app[data-design='modern'] .kdz-sec:focus-visible {
+  outline: 3px solid var(--btn-gold-focus);
+  outline-offset: 3px;
+}
+
+/* Ergebnis: Overlay unter der Box (kein Verschieben des Inhalts darunter = kein CLS). */
+#app[data-design='modern'] .kdz-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: min(70vh, 620px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--md-border-hi);
+  border-radius: 16px;
+  background: var(--md-menu-bg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  color: var(--md-text);
+}
+
+:root:not([data-theme='dark']) #app[data-design='modern'] .kdz-panel {
+  box-shadow: 0 18px 48px rgba(20, 33, 58, 0.16);
+}
+
+#app[data-design='modern'] .kdz-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+#app[data-design='modern'] .kdz-file {
+  flex: 1;
+  min-width: 0;
+}
+
+#app[data-design='modern'] .kdz-file h2 {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#app[data-design='modern'] .kdz-meta {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--md-muted);
+}
+
+#app[data-design='modern'] .kdz-skipped {
+  margin-top: 12px;
+}
+
+#app[data-design='modern'] .kdz-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--md-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .kdz-close:hover {
+  border-color: var(--md-border-hi);
+}
+
+#app[data-design='modern'] .kdz-local {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--md-chip);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+#app[data-design='modern'] .kdz-local svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--md-badge-icon);
+}
+
+#app[data-design='modern'] .kdz-group + .kdz-group {
+  margin-top: 14px;
+}
+
+#app[data-design='modern'] .kdz-group h3 {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--md-muted);
+}
+
+#app[data-design='modern'] .kdz-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#app[data-design='modern'] .kdz-item a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--md-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--md-panel-hi), var(--md-panel));
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+#app[data-design='modern'] .kdz-item a:hover {
+  border-color: var(--md-border-hi);
+  transform: translateY(-1px);
+}
+
+#app[data-design='modern'] .kdz-item .mh-icon {
+  width: 52px;
+  height: 48px;
+}
+
+#app[data-design='modern'] .kdz-item .mh-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+#app[data-design='modern'] .kdz-item-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+#app[data-design='modern'] .kdz-item-name {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .kdz-item-act {
+  display: block;
+  font-size: 13.5px;
+  color: var(--md-muted);
+}
+
+#app[data-design='modern'] .kdz-item-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--md-dim);
+}
+
+#app[data-design='modern'] .kdz-proc {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--md-chip);
+  font-size: 12px;
+  vertical-align: 1px;
+  color: var(--md-text);
+}
+
+/* Pfeil wie auf den Karten: ruhig, beim Überfahren hellgold (buttons.css-Werte). */
+#app[data-design='modern'] .kdz-open {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--md-chip);
+  color: var(--md-text);
+  transition: transform 0.2s;
+}
+
+#app[data-design='modern'] .kdz-item a:hover .kdz-open,
+#app[data-design='modern'] .kdz-item a:focus-visible .kdz-open {
+  border-color: var(--btn-gold-border);
+  background-color: var(--btn-gold-2);
+  background-image: var(--btn-gold-bg);
+  color: var(--btn-gold-ink, #2a1a04);
+  transform: translateX(2px);
+}
+
+#app[data-design='modern'] .kdz-more,
+#app[data-design='modern'] .kdz-sec {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 18px;
+  border: 1px solid var(--md-border);
+  border-radius: 999px;
+  background: var(--md-panel-hi);
+  font-size: 14.5px;
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .kdz-more:hover,
+#app[data-design='modern'] .kdz-sec:hover {
+  border-color: var(--md-border-hi);
+}
+
+#app[data-design='modern'] .kdz-foot {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--md-border);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--md-muted);
+}
+
+#app[data-design='modern'] .kdz-err h2 {
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .kdz-err .kdz-ico {
+  color: #c93c3c;
+}
+
+[data-theme='dark'] #app[data-design='modern'] .kdz-err .kdz-ico {
+  color: #ef6b6b;
+}
+
+#app[data-design='modern'] .kdz-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#app[data-design='modern'] .kdz-busy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--md-muted);
+}
+
+/* Ziehen irgendwo auf der Seite: Hinweis über die ganze Fläche. */
+#app[data-design='modern'] .kdz-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 19, 36, 0.55);
+  pointer-events: none;
+}
+
+:root:not([data-theme='dark']) #app[data-design='modern'] .kdz-veil {
+  background: rgba(246, 245, 241, 0.78);
+}
+
+#app[data-design='modern'] .kdz-veil div {
+  padding: 28px 40px;
+  border: 2px dashed var(--md-cta, #c9984d);
+  border-radius: 20px;
+  background: var(--md-menu-bg, #fff);
+  font-size: 20px;
+  color: var(--md-text, #14213a);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  #app[data-design='modern'] .kdz {
+    max-width: none;
+  }
+}
+
+/* Handy: Ziehen gibt es kaum, „Datei wählen“ ist der Hauptweg. */
+@media (max-width: 600px) {
+  #app[data-design='modern'] .kdz-box {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #app[data-design='modern'] .kdz-box > .kdz-ico {
+    display: none;
+  }
+
+  #app[data-design='modern'] .kdz-desk {
+    display: none;
+  }
+
+  #app[data-design='modern'] .kdz-pick {
+    width: 100%;
+    justify-content: center;
+    height: 48px;
+  }
+
+  #app[data-design='modern'] .kdz-panel {
+    position: static;
+    margin-top: 8px;
+    max-height: none;
+  }
+
+  #app[data-design='modern'] .kdz-item .mh-icon {
+    width: 44px;
+    height: 42px;
+  }
+}
+
+@media (min-width: 601px) {
+  #app[data-design='modern'] .kdz-mob {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app[data-design='modern'] .kdz-item a,
+  #app[data-design='modern'] .kdz-box {
+    transition: none;
+  }
+}
+
+/* Hero-Raster hat z-index 1: offenes Ergebnis über Suche (20) und Reiter heben,
+   den Hinweis beim Ziehen auch über die Kopfleiste (50/60). */
+#app[data-design='modern'] .mh-hero-grid:has(.kdz-panel) {
+  z-index: 30;
+}
+
+#app[data-design='modern'] .mh-hero-grid:has(.kdz-veil) {
+  z-index: 70;
+}
+
+/* Windows-Kontrastmodus: Rahmen bleiben sichtbar. */
+@media (forced-colors: active) {
+  #app[data-design='modern'] .kdz-box,
+  #app[data-design='modern'] .kdz-panel,
+  #app[data-design='modern'] .kdz-item a {
+    border-color: CanvasText;
+  }
+}

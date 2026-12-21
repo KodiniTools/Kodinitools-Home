@@ -78,6 +78,12 @@ describe.each([
     expect(norm({ workflows: 1 })).toMatchObject({ workflows: false });
   });
 
+  it('Dropzone im Hero: anfangs aus, nur true schaltet ein', () => {
+    expect(norm({})).toMatchObject({ dropzone: false });
+    expect(norm({ dropzone: true })).toMatchObject({ dropzone: true });
+    expect(norm({ dropzone: 'ja' })).toMatchObject({ dropzone: false });
+  });
+
   it('Suche Strg+K: anfangs aus, nur true schaltet ein', () => {
     expect(norm({})).toMatchObject({ cmdPalette: false });
     expect(norm({ cmdPalette: true })).toMatchObject({ cmdPalette: true });

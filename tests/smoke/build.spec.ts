@@ -377,9 +377,17 @@ describe('JavaScript-Budget (Vue-Islands)', () => {
   const jsFiles = allFiles.filter((f) => f.startsWith('_astro/') && f.endsWith('.js'));
   const gzipSize = (file: string) => gzipSync(readFileSync(join(DIST, file))).length;
 
-  it('alle Island-Bundles zusammen ≤ 40 KB gzip', () => {
+  // 48 KB seit der Dropzone im Hero (+4,4 KB, 21.12.2026). Ihr Bundle liegt immer in dist,
+  // geladen wird es nur bei eingeschaltetem Schalter (siehe Test „Dropzone im Hero“).
+  it('alle Island-Bundles zusammen ≤ 48 KB gzip', () => {
     const total = jsFiles.reduce((sum, f) => sum + gzipSize(f), 0);
-    expect(total).toBeLessThanOrEqual(40 * 1024);
+    expect(total).toBeLessThanOrEqual(48 * 1024);
+  });
+
+  it('Dropzone-Bundle ≤ 6 KB gzip', () => {
+    const files = jsFiles.filter((f) => f.includes('HeroDropzone'));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(gzipSize(f), f).toBeLessThanOrEqual(6 * 1024);
   });
 
   it('Vue wird nur auf Seiten mit Island geladen (Startseiten)', () => {
@@ -589,6 +597,27 @@ describe('Such-Overlay Strg+K (Admin > Layout > Suche)', () => {
     } else {
       expect(html).not.toContain('cmdk');
       expect(html).not.toContain('CommandPalette');
+    }
+  });
+});
+
+describe('Dropzone im Hero (Admin > Layout > Dropzone)', () => {
+  // Folgt media.json: aus = nichts im HTML (Standard); an (nur modernes Design) = Box mit
+  // „Datei wählen“ im Hero, Island und CSS. Das Ergebnis entsteht erst im Browser.
+  const site = (mediaJson as { site?: { dropzone?: boolean } }).site;
+  const on = site?.dropzone === true && MODERN;
+  it.each(['index.html', 'en/index.html'])('%s entspricht dem Schalter aus media.json', (file) => {
+    const html = read(file);
+    if (on) {
+      expect(html).toContain('id="kdz-input"');
+      expect(html).toContain('.kdz-panel');
+      expect(html).toMatch(/component-url="\/_astro\/HeroDropzone\.[^"]+\.js"/);
+      expect(html).not.toContain('class="kdz-panel"');
+      // Box steht hinter dem Hero-Titel (LCP bleibt der Titel).
+      expect(html.indexOf('mh-title')).toBeLessThan(html.indexOf('kdz-input'));
+    } else {
+      expect(html).not.toContain('kdz-');
+      expect(html).not.toContain('HeroDropzone');
     }
   });
 });
