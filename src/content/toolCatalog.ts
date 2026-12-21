@@ -11,6 +11,18 @@ import type { Lang } from '../i18n/lang';
 /** Wo die Dateien verarbeitet werden. „hybrid“: Browser, mit Server für einzelne Funktionen. */
 export type ToolProcessing = 'browser' | 'server' | 'hybrid';
 
+/** IndexedDB-Kanal der direkten Übergabe (siehe src/islands/dropzone/handoff.ts). */
+export type HandoffChannel = 'audio' | 'files';
+
+/** Direkte Übergabe aus der Dropzone: nur für Tools, die `?source=startseite` lesen. */
+export interface HandoffTarget {
+  channel: HandoffChannel;
+  /** Unterseite relativ zum Karten-Link bei einer Datei, z. B. „editor“. */
+  one?: string;
+  /** Unterseite relativ zum Karten-Link bei mehreren Dateien, z. B. „batch“. */
+  many?: string;
+}
+
 /**
  * Dropzone im Hero: welche Dateien das Tool annimmt und an welcher Stelle es vorgeschlagen wird.
  * Endungen aus dem Dateiauswahl-Feld (accept) des Tool-Repos, nur was das Tool auch verarbeitet.
@@ -26,6 +38,8 @@ export interface ToolDrop {
   multiRank: number;
   /** Was das Tool mit der Datei macht, kurz und mit Verb. */
   action: Record<Lang, string>;
+  /** Datei direkt übergeben; ohne Wert öffnet der Link das Tool und die Datei wird neu gewählt. */
+  handoff?: HandoffTarget;
 }
 
 export interface ToolCatalogEntry {
@@ -63,6 +77,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
         de: 'Format umwandeln, auch mehrere auf einmal',
         en: 'Convert the format, several at once',
       },
+      handoff: { channel: 'audio' },
     },
   },
   'tools.audioEqualizer': {
@@ -232,6 +247,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       rank: 2,
       multiRank: 3,
       action: { de: 'Lautstärke angleichen', en: 'Match the volume' },
+      handoff: { channel: 'audio' },
     },
   },
   'tools.playlistToWebm': {
@@ -313,6 +329,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       rank: 1,
       multiRank: 2,
       action: { de: 'Format umwandeln oder verkleinern', en: 'Convert or compress' },
+      handoff: { channel: 'files', one: 'editor', many: 'batch' },
     },
   },
   'imageTools.batchImageEditor': {

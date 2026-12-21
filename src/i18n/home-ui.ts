@@ -66,6 +66,12 @@ export interface DropzoneUi {
   less: string;
   close: string;
   foot: string;
+  /** Fußzeile, wenn mindestens ein vorgeschlagenes Tool die Datei direkt übernimmt. */
+  footDirect: string;
+  /** Hinweis am Tool, das die Datei direkt übernimmt. */
+  direct: string;
+  /** Statusmeldung, während die Datei für das Tool abgelegt wird. Platzhalter {name} = Tool. */
+  opening: string;
   server: string;
   serverFor: string;
   unknownTitle: string;
@@ -203,6 +209,10 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       less: 'Weniger anzeigen',
       close: 'Schließen',
       foot: 'Im Tool wählst du die Datei noch einmal aus.',
+      footDirect:
+        'Tools mit „Öffnet mit deiner Datei“ übernehmen sie direkt. Bei den anderen wählst du sie im Tool noch einmal aus.',
+      direct: 'Öffnet mit deiner Datei',
+      opening: '{name} wird mit deiner Datei geöffnet …',
       server: 'Läuft auf unserem Server in Deutschland: Die Datei wird dafür hochgeladen.',
       serverFor: 'Für {ext} lädt das Tool die Datei auf unseren Server in Deutschland.',
       unknownTitle: 'Für dieses Format haben wir kein Tool',
@@ -377,6 +387,10 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       less: 'Show less',
       close: 'Close',
       foot: 'In the tool, you select the file once more.',
+      footDirect:
+        'Tools marked “Opens with your file” take it over directly. For the others, you select it once more in the tool.',
+      direct: 'Opens with your file',
+      opening: 'Opening {name} with your file …',
       server: 'Runs on our server in Germany: the file is uploaded for this.',
       serverFor: 'For {ext}, the tool uploads the file to our server in Germany.',
       unknownTitle: 'We have no tool for this format',
