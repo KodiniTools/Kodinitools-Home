@@ -70,6 +70,8 @@ export interface DropzoneUi {
   footDirect: string;
   /** Hinweis am Tool, das die Datei direkt übernimmt. */
   direct: string;
+  /** Dasselbe, wenn von mehreren Dateien nur die erste passt. Platzhalter {name} = Datei. */
+  directFirst: string;
   /** Statusmeldung, während die Datei für das Tool abgelegt wird. Platzhalter {name} = Tool. */
   opening: string;
   server: string;
@@ -212,6 +214,7 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       footDirect:
         'Tools mit „Öffnet mit deiner Datei“ übernehmen sie direkt. Bei den anderen wählst du sie im Tool noch einmal aus.',
       direct: 'Öffnet mit deiner Datei',
+      directFirst: 'Öffnet mit deiner Datei „{name}“ (eine Datei auf einmal)',
       opening: '{name} wird mit deiner Datei geöffnet …',
       server: 'Läuft auf unserem Server in Deutschland: Die Datei wird dafür hochgeladen.',
       serverFor: 'Für {ext} lädt das Tool die Datei auf unseren Server in Deutschland.',
@@ -390,6 +393,7 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       footDirect:
         'Tools marked “Opens with your file” take it over directly. For the others, you select it once more in the tool.',
       direct: 'Opens with your file',
+      directFirst: 'Opens with your file “{name}” (one file at a time)',
       opening: 'Opening {name} with your file …',
       server: 'Runs on our server in Germany: the file is uploaded for this.',
       serverFor: 'For {ext}, the tool uploads the file to our server in Germany.',

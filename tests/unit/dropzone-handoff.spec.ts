@@ -104,13 +104,15 @@ describe('writeHandoff', () => {
 });
 
 describe('Katalog', () => {
-  it('Übergabe nur bei den Pilot-Tools, Bildkonverter mit Editor/Stapel', () => {
+  it('Übergabe nur bei Tools mit Eingang, Bildkonverter mit Editor/Stapel, Audio-Schneider eine Datei', () => {
     const withHandoff = Object.entries(TOOL_CATALOG)
       .filter(([, e]) => e.drop?.handoff)
       .map(([k, e]) => [k, e.drop?.handoff]);
     expect(withHandoff).toEqual([
       ['tools.audioConverter', { channel: 'audio' }],
+      ['tools.audioEqualizer', { channel: 'audio' }],
       ['tools.audioNormalizer', { channel: 'audio' }],
+      ['tools.audioCutter', { channel: 'audio', max: 1 }],
       ['imageTools.imageConverter', { channel: 'files', one: 'editor', many: 'batch' }],
     ]);
   });

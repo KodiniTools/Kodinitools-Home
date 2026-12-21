@@ -250,6 +250,20 @@ describe('HeroDropzone – direkte Übergabe', () => {
     );
   });
 
+  it('Audio-Schneider: bei mehreren Dateien nur die erste, mit Namen am Tool', async () => {
+    const w = mountZone();
+    const first = f('a.mp3', 100, 'audio/mpeg');
+    await pick(w, [first, f('b.mp3', 100, 'audio/mpeg')]);
+    await w.get('.kdz-more').trigger('click');
+    const link = w.get('a[href="https://kodinitools.com/tools.audioCutter/"]');
+    expect(link.get('.kdz-item-direct').text()).toContain('„a.mp3“');
+    const eq = w.get('a[href="https://kodinitools.com/tools.audioEqualizer/"]');
+    expect(eq.get('.kdz-item-direct').text()).toBe(t.direct);
+    await link.trigger('click');
+    await flushPromises();
+    expect(write).toHaveBeenCalledWith([first], 'audio');
+  });
+
   it('Ablegen scheitert: normaler Link ohne Parameter', async () => {
     write.mockRejectedValue(new Error('QuotaExceededError'));
     vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -266,6 +280,7 @@ describe('HeroDropzone – direkte Übergabe', () => {
     await w
       .get('a[href="https://kodinitools.com/tools.audioConverter/"]')
       .trigger('click', { ctrlKey: true });
+    await w.get('.kdz-more').trigger('click');
     const plain = w.findAll('.kdz-item').find((li) => !li.find('.kdz-item-direct').exists());
     expect(plain).toBeDefined();
     await plain?.get('a').trigger('click');

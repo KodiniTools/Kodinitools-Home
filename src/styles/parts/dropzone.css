@@ -245,6 +245,7 @@
 
 #app[data-design='modern'] .kdz-item-direct {
   display: block;
+  overflow-wrap: anywhere;
   margin-top: 3px;
   font-size: 12.5px;
   line-height: 1.35;
