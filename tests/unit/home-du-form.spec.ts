@@ -16,9 +16,9 @@ function strings(o: unknown): string[] {
 }
 
 describe('Startseite Du-Form', () => {
-  it('feste UI-Texte (Modern, Workflows, Suche) ohne Sie-Form', () => {
-    const { modern, workflows, palette } = HOME_UI.de;
-    for (const s of strings({ modern, workflows, palette })) expect(s).not.toMatch(SIE);
+  it('feste UI-Texte (Modern, Workflows, Suche, Dropzone) ohne Sie-Form', () => {
+    const { modern, workflows, palette, dropzone } = HOME_UI.de;
+    for (const s of strings({ modern, workflows, palette, dropzone })) expect(s).not.toMatch(SIE);
   });
 
   it('Karten, Hero und Suche (Locale + Admin-Overrides) ohne Sie-Form', () => {

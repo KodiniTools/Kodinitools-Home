@@ -27,6 +27,8 @@ import {
 } from '../content/modernHome';
 import FavoritesSection from '../islands/favorites/FavoritesSection.vue';
 import CommandPalette from '../islands/palette/CommandPalette.vue';
+import HeroDropzone from '../islands/dropzone/HeroDropzone.vue';
+import type { DropTool } from '../islands/dropzone/match';
 
 export interface ModernTool {
   i18nKey: string;
@@ -50,10 +52,23 @@ interface Props {
   palette?: { key: string; keywords: string[]; formats: string[] }[];
   /** Hero-Bild statt 3D-Logo-Kachel (Admin › Layout, Standard an). */
   heroImage: boolean;
+  /** Dropzone im Hero (Admin › Layout, Standard aus). */
+  dropzone?: boolean;
 }
 
-const { lang, tools, hero, features, sections, search, procBadge, hiddenKeys, palette, heroImage } =
-  Astro.props;
+const {
+  lang,
+  tools,
+  hero,
+  features,
+  sections,
+  search,
+  procBadge,
+  hiddenKeys,
+  palette,
+  heroImage,
+  dropzone,
+} = Astro.props;
 const ui = HOME_UI[lang];
 const m = ui.modern;
 const other: Lang = lang === 'de' ? 'en' : 'de';
@@ -103,6 +118,30 @@ const cards = tools.map((t) => {
     proc,
   };
 });
+// Dropzone: sichtbare Karten mit Eingangsformaten im Katalog, Titel und Icon wie auf der Karte.
+const dropTools: DropTool[] = dropzone
+  ? cards.flatMap((c) => {
+      const entry = TOOL_CATALOG[c.i18nKey];
+      const drop = entry?.drop;
+      if (!entry || !drop) return [];
+      return [
+        {
+          key: c.i18nKey,
+          title: c.name,
+          link: c.link,
+          icon: c.icon,
+          svg: c.svg,
+          proc: entry.processing,
+          note: entry.hybridNote?.[lang] ?? '',
+          action: drop.action[lang],
+          input: [...drop.input],
+          serverInput: [...(drop.serverInput ?? [])],
+          rank: drop.rank,
+          multiRank: drop.multiRank,
+        },
+      ];
+    })
+  : [];
 const catCount = (c: ModernTab) => (c === 'all' ? tools.length : seen[c]);
 const showAllText = (c: ModernTab) =>
   c === 'all'
@@ -293,6 +332,18 @@ const scriptData = {
               <p class="mh-lead">
                 {hero.subtitle.split('\n').map((line, i) => (i > 0 ? [<br />, line] : line))}
               </p>
+            )
+          }
+          {
+            /* Dropzone (Admin › Layout): Box im HTML, Ergebnis erst nach der Hydration. */
+            dropTools.length > 0 && (
+              <HeroDropzone
+                client:idle
+                lang={lang}
+                texts={{ ...ui.dropzone }}
+                tools={dropTools}
+                procLabel={{ ...ui.procLabel }}
+              />
             )
           }
           {

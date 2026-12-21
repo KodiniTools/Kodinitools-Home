@@ -11,6 +11,23 @@ import type { Lang } from '../i18n/lang';
 /** Wo die Dateien verarbeitet werden. „hybrid“: Browser, mit Server für einzelne Funktionen. */
 export type ToolProcessing = 'browser' | 'server' | 'hybrid';
 
+/**
+ * Dropzone im Hero: welche Dateien das Tool annimmt und an welcher Stelle es vorgeschlagen wird.
+ * Endungen aus dem Dateiauswahl-Feld (accept) des Tool-Repos, nur was das Tool auch verarbeitet.
+ */
+export interface ToolDrop {
+  /** Angenommene Endungen (Kleinbuchstaben, ohne Punkt). */
+  input: readonly string[];
+  /** Endungen, die das Tool auf unserem Server umwandelt (Hinweis im Vorschlag). */
+  serverInput?: readonly string[];
+  /** Rang bei einer Datei (1 = zuerst). */
+  rank: number;
+  /** Rang bei mehreren Dateien derselben Art (Stapel-Tools zuerst). */
+  multiRank: number;
+  /** Was das Tool mit der Datei macht, kurz und mit Verb. */
+  action: Record<Lang, string>;
+}
+
 export interface ToolCatalogEntry {
   processing: ToolProcessing;
   /** Nur bei „hybrid“: kurzer Satz, was auf dem Server läuft (je Sprache). */
@@ -19,7 +36,12 @@ export interface ToolCatalogEntry {
   formats: readonly string[];
   /** Anwendungsfälle und Suchbegriffe je Sprache, Kleinbuchstaben. */
   keywords: Record<Lang, readonly string[]>;
+  /** Vorschlag in der Dropzone; ohne Wert schlägt die Dropzone das Tool nicht vor. */
+  drop?: ToolDrop;
 }
+
+const AUDIO = ['mp3', 'wav', 'flac', 'ogg', 'm4a', 'aac'] as const;
+const IMAGE = ['jpg', 'jpeg', 'png', 'webp', 'gif'] as const;
 
 export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
   'tools.audioConverter': {
@@ -33,6 +55,15 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       de: ['umwandeln', 'konvertieren', 'format ändern', 'wav in mp3', 'mp3 in wav', 'flac'],
       en: ['convert', 'change format', 'wav to mp3', 'mp3 to wav', 'flac'],
     },
+    drop: {
+      input: ['mp3', 'wav', 'flac', 'ogg', 'aac', 'm4a', 'opus', 'aiff', 'aif', 'wma', 'weba'],
+      rank: 1,
+      multiRank: 2,
+      action: {
+        de: 'Format umwandeln, auch mehrere auf einmal',
+        en: 'Convert the format, several at once',
+      },
+    },
   },
   'tools.audioEqualizer': {
     processing: 'browser',
@@ -41,6 +72,15 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       de: ['equalizer', 'klang', 'bass', 'höhen', 'kompressor', 'aufnahme', 'presets'],
       en: ['equalizer', 'sound', 'bass', 'treble', 'compressor', 'recording', 'presets'],
     },
+    drop: {
+      input: ['mp3', 'wav', 'flac', 'ogg', 'm4a'],
+      rank: 6,
+      multiRank: 9,
+      action: {
+        de: 'Klang mit 19 Bändern anpassen und aufnehmen',
+        en: 'Shape the sound with 19 bands and record it',
+      },
+    },
   },
   'tools.musicPlayer': {
     processing: 'browser',
@@ -48,6 +88,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['musik abspielen', 'player', 'playlist', 'shuffle', 'visualizer'],
       en: ['play music', 'player', 'playlist', 'shuffle', 'visualizer'],
+    },
+    drop: {
+      input: ['mp3', 'wav', 'flac', 'm4a', 'ogg'],
+      rank: 8,
+      multiRank: 5,
+      action: { de: 'Abspielen', en: 'Play' },
     },
   },
   'tools.audioVisualizer': {
@@ -77,6 +123,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
         'podcast video',
       ],
     },
+    drop: {
+      input: AUDIO,
+      rank: 4,
+      multiRank: 8,
+      action: { de: 'Video zur Musik erstellen', en: 'Create a video for your music' },
+    },
   },
   'tools.mp3Converter': {
     // Umwandlung nur auf dem Server (MP3-Konverter backend/server.js); Ausgabe MP3 oder AAC (.m4a)
@@ -86,6 +138,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       de: ['mp3 erstellen', 'in mp3 umwandeln', 'podcast', 'hörbuch', 'komprimieren'],
       en: ['make mp3', 'convert to mp3', 'podcast', 'audiobook', 'compress'],
     },
+    drop: {
+      input: ['wav', 'flac', 'ogg', 'm4a', 'aac'],
+      rank: 5,
+      multiRank: 4,
+      action: { de: 'In MP3 umwandeln', en: 'Convert to MP3' },
+    },
   },
   'tools.interactiveEqualizer': {
     processing: 'browser',
@@ -93,6 +151,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['equalizer', 'klang anpassen', 'bass', 'höhen', 'echtzeit', 'presets'],
       en: ['equalizer', 'adjust sound', 'bass', 'treble', 'real time', 'presets'],
+    },
+    drop: {
+      input: ['mp3', 'wav', 'flac', 'ogg'],
+      rank: 7,
+      multiRank: 10,
+      action: { de: 'Klang in Echtzeit anpassen', en: 'Adjust the sound in real time' },
     },
   },
   'tools.modernPlayer': {
@@ -109,6 +173,25 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['playlist erstellen', 'wiedergabeliste', 'sortieren', 'filtern', 'm3u'],
       en: ['create playlist', 'sort', 'filter', 'm3u'],
+    },
+    drop: {
+      input: [
+        'mp3',
+        'wav',
+        'flac',
+        'ogg',
+        'aac',
+        'm4a',
+        'wma',
+        'opus',
+        'm3u',
+        'm3u8',
+        'pls',
+        'xspf',
+      ],
+      rank: 10,
+      multiRank: 7,
+      action: { de: 'Wiedergabeliste erstellen oder öffnen', en: 'Create or open a playlist' },
     },
   },
   'tools.alarmTool': {
@@ -144,6 +227,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
         'youtube',
       ],
     },
+    drop: {
+      input: ['mp3', 'wav', 'flac', 'ogg', 'm4a'],
+      rank: 2,
+      multiRank: 3,
+      action: { de: 'Lautstärke angleichen', en: 'Match the volume' },
+    },
   },
   'tools.playlistToWebm': {
     processing: 'server',
@@ -151,6 +240,15 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['tracks zusammenfügen', 'audio verbinden', 'mix', 'kapitel', 'webm'],
       en: ['join tracks', 'merge audio', 'mix', 'chapters', 'webm'],
+    },
+    drop: {
+      input: ['mp3', 'wav', 'flac', 'm4a', 'aac', 'ogg', 'opus'],
+      rank: 9,
+      multiRank: 1,
+      action: {
+        de: 'Mehrere Titel zu einer Datei verbinden',
+        en: 'Join several tracks into one file',
+      },
     },
   },
   'tools.audioCutter': {
@@ -163,6 +261,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['schneiden', 'zuschneiden', 'kürzen', 'trimmen', 'ausschnitt', 'klingelton'],
       en: ['cut', 'trim', 'crop', 'shorten', 'clip', 'ringtone'],
+    },
+    drop: {
+      input: ['mp3', 'wav', 'ogg', 'aac', 'flac', 'm4a'],
+      rank: 3,
+      multiRank: 6,
+      action: { de: 'Ausschnitt schneiden', en: 'Cut a clip' },
     },
   },
   'imageTools.imageConverter': {
@@ -190,6 +294,26 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
         'change format',
       ],
     },
+    drop: {
+      input: [
+        'jpg',
+        'jpeg',
+        'png',
+        'webp',
+        'gif',
+        'bmp',
+        'svg',
+        'avif',
+        'tif',
+        'tiff',
+        'heic',
+        'heif',
+      ],
+      serverInput: ['tif', 'tiff', 'heic', 'heif'],
+      rank: 1,
+      multiRank: 2,
+      action: { de: 'Format umwandeln oder verkleinern', en: 'Convert or compress' },
+    },
   },
   'imageTools.batchImageEditor': {
     processing: 'hybrid',
@@ -202,6 +326,15 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       de: ['bildgröße ändern', 'skalieren', 'umbenennen', 'mehrere bilder', 'stapel', 'zip', 'pdf'],
       en: ['resize image', 'scale', 'rename', 'multiple images', 'batch', 'zip', 'pdf'],
     },
+    drop: {
+      input: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'avif'],
+      rank: 2,
+      multiRank: 1,
+      action: {
+        de: 'Größe ändern und umbenennen, auch stapelweise',
+        en: 'Resize and rename, also in batch',
+      },
+    },
   },
   'imageTools.photoCollage': {
     processing: 'browser',
@@ -209,6 +342,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['collage', 'fotocollage', 'bilder zusammenfügen', 'layout', 'vorlage'],
       en: ['collage', 'photo collage', 'combine images', 'layout', 'template'],
+    },
+    drop: {
+      input: IMAGE,
+      rank: 3,
+      multiRank: 3,
+      action: { de: 'Collage erstellen', en: 'Make a collage' },
     },
   },
   'diverseTools.colorExtractor': {
@@ -218,6 +357,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       de: ['farben', 'farbpalette', 'hex', 'farbcode', 'dominante farbe', 'farbgenerator'],
       en: ['colors', 'color palette', 'hex', 'color code', 'dominant color', 'color generator'],
     },
+    drop: {
+      input: IMAGE,
+      rank: 4,
+      multiRank: 5,
+      action: { de: 'Farben auslesen', en: 'Extract colors' },
+    },
   },
   'diverseTools.videoConverter': {
     processing: 'server',
@@ -226,6 +371,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       de: ['video umwandeln', 'video konvertieren', 'mp4', 'format ändern'],
       en: ['convert video', 'change format', 'mp4'],
     },
+    drop: {
+      input: ['mp4', 'webm', 'avi', 'mov', 'mkv', 'flv', 'wmv', 'ts'],
+      rank: 1,
+      multiRank: 1,
+      action: { de: 'Format umwandeln', en: 'Convert the format' },
+    },
   },
   'diverseTools.textEditor': {
     processing: 'browser',
@@ -233,6 +384,12 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['text schreiben', 'dokument', 'notizen', 'markdown', 'pdf erstellen'],
       en: ['write text', 'document', 'notes', 'markdown', 'create pdf'],
+    },
+    drop: {
+      input: ['txt', 'md', 'markdown', 'html', 'htm'],
+      rank: 1,
+      multiRank: 1,
+      action: { de: 'Text bearbeiten und als PDF speichern', en: 'Edit text and save it as PDF' },
     },
   },
   'diverseTools.pdfEditor': {
@@ -248,6 +405,15 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
       ],
       en: ['edit pdf', 'merge pdf', 'rotate pdf pages', 'sign pdf', 'reorder pdf pages'],
     },
+    drop: {
+      input: ['pdf'],
+      rank: 1,
+      multiRank: 1,
+      action: {
+        de: 'Seiten ordnen, zusammenführen, signieren',
+        en: 'Reorder, merge and sign pages',
+      },
+    },
   },
   // Admin-Karte (nur in overrides.*.json, Schlüssel historisch „textEditor-kopie“).
   'diverseTools.textEditor-kopie': {
@@ -257,6 +423,15 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolCatalogEntry>> = {
     keywords: {
       de: ['favicon', 'website icon', 'app icon', 'apple touch icon', 'ico erstellen'],
       en: ['favicon', 'website icon', 'app icon', 'apple touch icon', 'create ico'],
+    },
+    drop: {
+      input: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'svg'],
+      rank: 5,
+      multiRank: 6,
+      action: {
+        de: 'Favicon für deine Website erstellen',
+        en: 'Create a favicon for your website',
+      },
     },
   },
 };

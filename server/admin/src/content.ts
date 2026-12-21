@@ -1005,6 +1005,8 @@ function defaultSite() {
     cmdPalette: false,
     // Abschnitt „Workflows“ (Standard aus).
     workflows: false,
+    // Dropzone im Hero, nur modernes Design (Standard aus).
+    dropzone: false,
     // Modernes Design der Startseite, nur im Kompakt-Layout (Standard aus).
     modernDesign: false,
     // Modernes Design: Hero-Bild statt 3D-Logo-Kachel (Standard an).
@@ -1122,6 +1124,7 @@ function validateSite(s: unknown) {
     toolFilter: s.toolFilter === true,
     cmdPalette: s.cmdPalette === true,
     workflows: s.workflows === true,
+    dropzone: s.dropzone === true,
     modernDesign: s.modernDesign === true,
     modernHeroImage: s.modernHeroImage !== false,
   };

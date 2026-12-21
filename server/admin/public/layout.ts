@@ -38,6 +38,8 @@ import {
   setCmdPalette,
   getWorkflows,
   setWorkflows,
+  getDropzone,
+  setDropzone,
   getModernDesign,
   setModernDesign,
   getModernHeroImage,
@@ -106,6 +108,7 @@ const PAGE_GET = {
   toolFilter: getToolFilter,
   cmdPalette: getCmdPalette,
   workflows: getWorkflows,
+  dropzone: getDropzone,
   modernDesign: getModernDesign,
   modernHeroImage: getModernHeroImage,
 };
@@ -122,6 +125,7 @@ const PAGE_SET: Record<keyof typeof PAGE_GET, (v: unknown) => void> = {
   toolFilter: setToolFilter,
   cmdPalette: setCmdPalette,
   workflows: setWorkflows,
+  dropzone: setDropzone,
   modernDesign: setModernDesign,
   modernHeroImage: setModernHeroImage,
 };

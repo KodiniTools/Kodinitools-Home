@@ -182,6 +182,24 @@
         @update:model-value="set('workflows', $event)"
       />
     </div>
+    <h3 class="ly-sub">Dropzone im Hero <span class="lang-badge">DE + EN</span></h3>
+    <p class="hint">
+      Nur im modernen Design: Unter dem Hero-Untertitel steht ein Feld „Datei hier ablegen“ mit der
+      Schaltfläche <strong>Datei wählen</strong>. Der Browser erkennt Dateiart, Größe, Dauer und
+      Pixelmaße und schlägt passende Tools vor. Die Datei wird dabei nicht hochgeladen; im Tool
+      wählt man sie noch einmal aus. Welche Formate ein Tool annimmt, steht im Tool-Katalog
+      (<code>src/content/toolCatalog.ts</code>, Feld <code>drop</code>). Ausgeblendete Tool-Karten
+      entfallen auch als Vorschlag. Anfangs aus.
+    </p>
+    <div class="ly-row">
+      <UiSwitch
+        :model-value="p.dropzone"
+        label="Dropzone im Hero"
+        title="Datei ablegen oder wählen, passende Tools sehen (nur modernes Design)."
+        data-dropzone
+        @update:model-value="set('dropzone', $event)"
+      />
+    </div>
   </div>
 </template>
 
