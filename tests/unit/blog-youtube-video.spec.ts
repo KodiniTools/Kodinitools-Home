@@ -6,14 +6,19 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const FILES = ['de/pdf-aus-bildern-erstellen', 'en/create-pdf-from-images'];
+const FILES: [string, string][] = [
+  ['de/pdf-aus-bildern-erstellen', '462aLhEXXsw'],
+  ['en/create-pdf-from-images', '462aLhEXXsw'],
+  ['de/equalizer-19-aufnahme', 'FqiYN7FrBAI'],
+  ['en/equalizer-19-recording', 'FqiYN7FrBAI'],
+];
 const read = (f: string) => readFileSync(resolve(__dirname, `../../src/content/blog/${f}.html`), 'utf8');
 
 describe('Blog-Video PDF-Designer', () => {
-  it.each(FILES)('%s bettet das Video ohne Vorab-Anfrage ein', (f) => {
+  it.each(FILES)('%s bettet das Video ohne Vorab-Anfrage ein', (f, id) => {
     const html = read(f);
-    expect(html).toContain('data-youtube-id="462aLhEXXsw"');
-    expect(html).toContain('href="https://youtu.be/462aLhEXXsw"');
+    expect(html).toContain(`data-youtube-id="${id}"`);
+    expect(html).toContain(`href="https://youtu.be/${id}"`);
     expect(html).not.toContain('<iframe');
     expect(html).not.toContain('class="blog-demo"');
   });
