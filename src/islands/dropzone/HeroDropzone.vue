@@ -4,14 +4,18 @@
  *
  * - Server-gerendert wird nur die Box mit „Datei wählen“ (natives <input type="file">,
  *   öffnet den Dateidialog auch vor der Hydration). Das Ergebnis entsteht erst im Browser.
- * - Gelesen werden nur Name, Größe, MIME-Typ und lokal Dauer bzw. Pixelmaße. Kein Upload,
- *   keine Übergabe an das Tool: der Link öffnet das Tool, dort wird die Datei neu gewählt.
+ * - Gelesen werden nur Name, Größe, MIME-Typ und lokal Dauer bzw. Pixelmaße. Kein Upload.
+ * - Tools mit `handoff` im Katalog bekommen die Datei direkt (IndexedDB, siehe handoff.ts).
+ *   Bei allen anderen, bei Strg/Cmd/Mittelklick und wenn das Ablegen scheitert, öffnet der
+ *   normale Link das Tool, dort wird die Datei neu gewählt.
  * - Ziehen irgendwo auf der Seite zeigt einen Hinweis über die ganze Fläche.
  * - Kein Teleport (Hydration gegen body, siehe CommandPalette.vue).
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { DropzoneUi } from '../../i18n/home-ui';
+import { handoffUrl, openUrl, writeHandoffWithTimeout } from './handoff';
 import {
+  acceptedBy,
   extOf,
   fill,
   formatDuration,
@@ -44,6 +48,10 @@ const expanded = ref<Record<string, boolean>>({});
 const status = ref('');
 const input = ref<HTMLInputElement | null>(null);
 const root = ref<HTMLElement | null>(null);
+/** Zuletzt geprüfte Dateien (nicht reaktiv, nur für die Übergabe). */
+let picked: File[] = [];
+/** Schlüssel des Tools, das gerade mit der Datei geöffnet wird. */
+const opening = ref('');
 let depth = 0;
 let run = 0;
 
@@ -98,6 +106,8 @@ async function analyze(list: FileList | File[]): Promise<void> {
   const raw = [...list];
   if (!raw.length) return;
   const id = ++run;
+  picked = raw;
+  opening.value = '';
   expanded.value = {};
   view.value = { type: 'busy' };
   const files: DropFile[] = raw.map((f) => ({
@@ -159,6 +169,32 @@ function noteOf(item: { tool: DropTool; serverExt: string }): string {
   return item.tool.proc === 'hybrid' ? item.tool.note : '';
 }
 
+const hasDirect = computed(
+  () =>
+    view.value?.type === 'result' &&
+    view.value.result.groups.some((g) => g.items.some((i) => i.tool.handoff)),
+);
+
+/** Link-Klick: Datei für das Tool ablegen und mit ?source=startseite öffnen, sonst normaler Link. */
+async function onOpen(e: MouseEvent, tool: DropTool): Promise<void> {
+  const target = tool.handoff;
+  if (!target || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const files = acceptedBy(tool, picked);
+  if (!files.length || typeof indexedDB === 'undefined') return;
+  e.preventDefault();
+  if (opening.value) return;
+  opening.value = tool.key;
+  status.value = fill(t.value.opening, { name: tool.title });
+  let url = tool.link;
+  try {
+    await writeHandoffWithTimeout(files, target.channel);
+    url = handoffUrl(tool.link, target, files.length, window.location.href);
+  } catch (err) {
+    console.warn('[Dropzone] Übergabe nicht möglich, normaler Link:', err);
+  }
+  openUrl(url);
+}
+
 function onPick(): void {
   const el = input.value;
   if (el?.files?.length) void analyze(el.files);
@@ -192,6 +228,10 @@ function onDrop(e: DragEvent): void {
 function onKey(e: KeyboardEvent): void {
   if (e.key === 'Escape' && view.value) close();
 }
+/** Zurück aus dem Tool (bfcache): Ladezustand zurücksetzen. */
+function onPageShow(): void {
+  opening.value = '';
+}
 function onDocClick(e: MouseEvent): void {
   if (!view.value || window.innerWidth <= 600) return;
   if (root.value && e.target instanceof Node && !root.value.contains(e.target)) {
@@ -207,6 +247,7 @@ onMounted(() => {
   window.addEventListener('drop', onDrop);
   document.addEventListener('keydown', onKey);
   document.addEventListener('click', onDocClick);
+  window.addEventListener('pageshow', onPageShow);
   // Vor der Hydration gewählte Datei nachholen.
   if (input.value?.files?.length) onPick();
 });
@@ -217,6 +258,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('drop', onDrop);
   document.removeEventListener('keydown', onKey);
   document.removeEventListener('click', onDocClick);
+  window.removeEventListener('pageshow', onPageShow);
 });
 </script>
 
@@ -318,7 +360,11 @@ onBeforeUnmount(() => {
               :key="item.tool.key"
               class="kdz-item"
             >
-              <a :href="item.tool.link">
+              <a
+                :href="item.tool.link"
+                :aria-busy="opening === item.tool.key ? 'true' : undefined"
+                @click="onOpen($event, item.tool)"
+              >
                 <span class="mh-icon" aria-hidden="true">
                   <img v-if="item.tool.svg" :src="item.tool.svg" alt="" width="26" height="26" />
                   <svg v-else width="26" height="26">
@@ -331,6 +377,11 @@ onBeforeUnmount(() => {
                     }}<span class="kdz-proc">{{ procLabel[item.tool.proc] }}</span></span
                   >
                   <span class="kdz-item-act">{{ item.tool.action }}</span>
+                  <span v-if="item.tool.handoff" class="kdz-item-direct">{{
+                    opening === item.tool.key
+                      ? fill(t.opening, { name: item.tool.title })
+                      : t.direct
+                  }}</span>
                   <span v-if="noteOf(item)" class="kdz-item-note">{{ noteOf(item) }}</span>
                 </span>
                 <span class="kdz-open" aria-hidden="true">
@@ -357,7 +408,7 @@ onBeforeUnmount(() => {
         <p v-if="view.result.skipped.length" class="kdz-meta kdz-skipped">
           {{ fill(t.skipped, { list: view.result.skipped.map((f) => f.name).join(', ') }) }}
         </p>
-        <p class="kdz-foot">{{ t.foot }}</p>
+        <p class="kdz-foot">{{ hasDirect ? t.footDirect : t.foot }}</p>
       </template>
     </div>
 

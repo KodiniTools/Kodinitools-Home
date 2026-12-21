@@ -2,7 +2,7 @@
 // damit sie ohne Browser getestet werden können. Die Datei selbst wird hier nie gelesen.
 
 import type { DropKindName } from '../../i18n/home-ui';
-import type { ToolProcessing } from '../../content/toolCatalog';
+import type { HandoffTarget, ToolProcessing } from '../../content/toolCatalog';
 
 export type DropKind = DropKindName;
 
@@ -101,6 +101,8 @@ export interface DropTool {
   serverInput: string[];
   rank: number;
   multiRank: number;
+  /** Direkte Übergabe der Datei an das Tool (siehe handoff.ts); ohne Wert nur Link. */
+  handoff?: HandoffTarget;
 }
 
 export interface DropFile {
@@ -156,6 +158,14 @@ export function suggest(files: readonly DropFile[], tools: readonly DropTool[]):
     else skipped.push(...group.filter((f) => !skipped.includes(f)));
   }
   return { groups, skipped };
+}
+
+/** Dateien, die das Tool annimmt (nach Endung, nicht leer), in der gewählten Reihenfolge. */
+export function acceptedBy<T extends { name: string; size: number }>(
+  tool: Pick<DropTool, 'input'>,
+  files: readonly T[],
+): T[] {
+  return files.filter((f) => f.size > 0 && tool.input.includes(extOf(f.name)));
 }
 
 /** Dateigröße mit passender Einheit (1 Nachkommastelle ab MB), Dezimalzeichen je Sprache. */

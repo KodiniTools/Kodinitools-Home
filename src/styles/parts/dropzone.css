@@ -243,6 +243,23 @@
   color: var(--md-muted);
 }
 
+#app[data-design='modern'] .kdz-item-direct {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--md-text);
+}
+
+#app[data-design='modern'] .kdz-item-direct::before {
+  content: '✓ ';
+  content: '✓ ' / '';
+}
+
+#app[data-design='modern'] .kdz-item a[aria-busy='true'] {
+  cursor: progress;
+}
+
 #app[data-design='modern'] .kdz-item-note {
   display: block;
   margin-top: 4px;

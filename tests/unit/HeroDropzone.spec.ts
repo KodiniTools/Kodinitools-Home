@@ -11,6 +11,13 @@ import HeroDropzone from '../../src/islands/dropzone/HeroDropzone.vue';
 import { HOME_UI } from '../../src/i18n/home-ui';
 import { TOOL_CATALOG } from '../../src/content/toolCatalog';
 import type { DropTool } from '../../src/islands/dropzone/match';
+import * as handoff from '../../src/islands/dropzone/handoff';
+
+vi.mock('../../src/islands/dropzone/handoff', async (orig) => ({
+  ...(await orig<typeof import('../../src/islands/dropzone/handoff')>()),
+  writeHandoffWithTimeout: vi.fn(() => Promise.resolve()),
+  openUrl: vi.fn(),
+}));
 
 const tools: DropTool[] = Object.entries(TOOL_CATALOG).flatMap(([key, e]) =>
   e.drop
@@ -28,6 +35,7 @@ const tools: DropTool[] = Object.entries(TOOL_CATALOG).flatMap(([key, e]) =>
           serverInput: [...(e.drop.serverInput ?? [])],
           rank: e.drop.rank,
           multiRank: e.drop.multiRank,
+          ...(e.drop.handoff ? { handoff: e.drop.handoff } : {}),
         },
       ]
     : [],
@@ -108,7 +116,8 @@ describe('HeroDropzone – Ergebnis', () => {
     expect(w.findAll('.kdz-item').length).toBeGreaterThan(3);
     expect(w.get('.kdz-more').text()).toBe(t.less);
     expect(w.get('[role="status"]').text()).toMatch(/passende Tools gefunden/);
-    expect(w.get('.kdz-foot').text()).toBe(t.foot);
+    expect(w.get('.kdz-foot').text()).toBe(t.footDirect);
+    expect(items[0]?.get('.kdz-item-direct').text()).toBe(t.direct);
   });
 
   it('HEIC: Server-Hinweis für HEIC beim Bildkonverter', async () => {
@@ -187,5 +196,81 @@ describe('HeroDropzone – Ergebnis', () => {
     window.dispatchEvent(e);
     await flushPromises();
     expect(w.find('.kdz-veil').exists()).toBe(false);
+  });
+});
+
+describe('HeroDropzone – direkte Übergabe', () => {
+  it('ohne IndexedDB (z. B. gesperrt) bleibt es beim normalen Link', async () => {
+    vi.mocked(handoff.writeHandoffWithTimeout).mockClear();
+    vi.stubGlobal('indexedDB', undefined);
+    const w = mountZone();
+    await pick(w, [f('a.mp3', 100, 'audio/mpeg')]);
+    await w.get('a[href="https://kodinitools.com/tools.audioConverter/"]').trigger('click');
+    expect(handoff.writeHandoffWithTimeout).not.toHaveBeenCalled();
+  });
+
+  const write = vi.mocked(handoff.writeHandoffWithTimeout);
+  const open = vi.mocked(handoff.openUrl);
+  beforeEach(() => {
+    write.mockReset().mockResolvedValue(undefined);
+    open.mockReset();
+    vi.stubGlobal('indexedDB', {});
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('Klick auf ein Tool mit Übergabe legt nur passende Dateien ab und öffnet ?source=startseite', async () => {
+    const w = mountZone();
+    const mp3 = f('a.mp3', 100, 'audio/mpeg');
+    await pick(w, [mp3, f('cover.png', 100, 'image/png')]);
+    const link = w.get('a[href="https://kodinitools.com/tools.audioConverter/"]');
+    await link.trigger('click', { button: 0 });
+    await flushPromises();
+    expect(write).toHaveBeenCalledWith([mp3], 'audio');
+    expect(open).toHaveBeenCalledWith(
+      'https://kodinitools.com/tools.audioConverter/?source=startseite',
+    );
+  });
+
+  it('Bildkonverter: eine Datei öffnet den Editor, mehrere den Stapel', async () => {
+    const w = mountZone();
+    await pick(w, [f('a.png', 100, 'image/png')]);
+    await w.get('a[href="https://kodinitools.com/imageTools.imageConverter/"]').trigger('click');
+    await flushPromises();
+    expect(write).toHaveBeenLastCalledWith([expect.any(File)], 'files');
+    expect(open).toHaveBeenLastCalledWith(
+      'https://kodinitools.com/imageTools.imageConverter/editor?source=startseite',
+    );
+    await pick(w, [f('a.png', 100, 'image/png'), f('b.jpg', 100, 'image/jpeg')]);
+    await w.get('a[href="https://kodinitools.com/imageTools.imageConverter/"]').trigger('click');
+    await flushPromises();
+    expect(open).toHaveBeenLastCalledWith(
+      'https://kodinitools.com/imageTools.imageConverter/batch?source=startseite',
+    );
+  });
+
+  it('Ablegen scheitert: normaler Link ohne Parameter', async () => {
+    write.mockRejectedValue(new Error('QuotaExceededError'));
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const w = mountZone();
+    await pick(w, [f('a.mp3', 100, 'audio/mpeg')]);
+    await w.get('a[href="https://kodinitools.com/tools.audioConverter/"]').trigger('click');
+    await flushPromises();
+    expect(open).toHaveBeenCalledWith('https://kodinitools.com/tools.audioConverter/');
+  });
+
+  it('Strg-Klick und Tools ohne Übergabe nutzen den normalen Link', async () => {
+    const w = mountZone();
+    await pick(w, [f('a.mp3', 100, 'audio/mpeg')]);
+    await w
+      .get('a[href="https://kodinitools.com/tools.audioConverter/"]')
+      .trigger('click', { ctrlKey: true });
+    const plain = w.findAll('.kdz-item').find((li) => !li.find('.kdz-item-direct').exists());
+    expect(plain).toBeDefined();
+    await plain?.get('a').trigger('click');
+    await flushPromises();
+    expect(write).not.toHaveBeenCalled();
+    expect(open).not.toHaveBeenCalled();
   });
 });

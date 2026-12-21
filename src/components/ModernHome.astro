@@ -138,6 +138,7 @@ const dropTools: DropTool[] = dropzone
           serverInput: [...(drop.serverInput ?? [])],
           rank: drop.rank,
           multiRank: drop.multiRank,
+          ...(drop.handoff ? { handoff: drop.handoff } : {}),
         },
       ];
     })
