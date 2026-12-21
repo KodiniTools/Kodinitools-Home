@@ -10,7 +10,7 @@
   "style": {
     "enabled": true,
     "fontSize": 18,
-    "fontFamily": "Hind-Regular.woff2",
+    "fontFamily": "",
     "letterSpacing": 1.5,
     "light": {
       "textColor": "#000000",

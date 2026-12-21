@@ -110,8 +110,9 @@
     "toolFilter": true,
     "cmdPalette": true,
     "workflows": true,
-    "dropzone": false,
-    "modernDesign": true
+    "dropzone": true,
+    "modernDesign": true,
+    "modernHeroImage": true
   },
   "de": {
     "sectionVideos": {
