@@ -1,5 +1,5 @@
 /**
- * Blog „PDF aus Bildern erstellen“ (DE/EN): YouTube-Video als Klick-Vorschau.
+ * Blogartikel mit YouTube-Video (DE/EN): Video als Klick-Vorschau.
  * Ohne JavaScript bleibt der Link zu YouTube, vor dem Klick gibt es keine Drittanfrage.
  */
 import { readFileSync } from 'node:fs';
@@ -11,10 +11,12 @@ const FILES: [string, string][] = [
   ['en/create-pdf-from-images', '462aLhEXXsw'],
   ['de/equalizer-19-aufnahme', 'FqiYN7FrBAI'],
   ['en/equalizer-19-recording', 'FqiYN7FrBAI'],
+  ['de/visualizer-beat-drop-marker', 'uKuk91efjZ0'],
+  ['en/visualizer-beat-drop-markers', 'uKuk91efjZ0'],
 ];
 const read = (f: string) => readFileSync(resolve(__dirname, `../../src/content/blog/${f}.html`), 'utf8');
 
-describe('Blog-Video PDF-Designer', () => {
+describe('Blog-Videos', () => {
   it.each(FILES)('%s bettet das Video ohne Vorab-Anfrage ein', (f, id) => {
     const html = read(f);
     expect(html).toContain(`data-youtube-id="${id}"`);
