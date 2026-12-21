@@ -116,6 +116,13 @@ export interface ModernHomeUi {
   showAll: string;
   /** Knopf im Reiter „Alle“ – {n} = Zahl aller Karten (ohne doppeltes „Alle … Alle Tools“). */
   showAllTools: string;
+  /** Vorstellungsvideo zwischen Raster und „So arbeitet KodiniTools“ (lädt erst nach Klick). */
+  video: {
+    title: string;
+    play: string;
+    caption: string;
+    link: string;
+  };
   /** Abschnitt „So arbeitet KodiniTools“ unter dem Raster: Verarbeitung und Datenschutz. */
   how: {
     title: string;
@@ -282,6 +289,12 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       allDescription: 'Alle Werkzeuge auf einen Blick, kostenlos und ohne Registrierung.',
       showAll: 'Alle {n} {title} anzeigen',
       showAllTools: 'Alle {n} Tools anzeigen',
+      video: {
+        title: 'Was ist KodiniTools? 20 kostenlose Online-Tools ohne Abo und Anmeldung',
+        play: 'Video abspielen',
+        caption: 'Alle Tools kurz vorgestellt. Das Video lädt erst nach deinem Klick von YouTube.',
+        link: 'Auf YouTube ansehen',
+      },
       how: {
         title: 'So arbeitet KodiniTools – transparent und ohne Umwege',
         lead: 'Jedes Werkzeug auf kodinitools.com ist so gebaut, dass es deine Aufgabe ohne unnötige Hürden erledigt – mit klaren Regeln für deinen Datenschutz.',
@@ -460,6 +473,13 @@ export const HOME_UI: Record<Lang, HomeUi> = {
       allDescription: 'Every tool at a glance, free and without sign-up.',
       showAll: 'Show all {n} {title}',
       showAllTools: 'Show all {n} tools',
+      video: {
+        title: 'What is KodiniTools? 20 free online tools without subscription or sign-up',
+        play: 'Play video',
+        caption:
+          'All tools at a glance (video in German). It only loads from YouTube after you click.',
+        link: 'Watch on YouTube',
+      },
       how: {
         title: 'How KodiniTools works – transparent and straightforward',
         lead: 'Every tool on kodinitools.com is built to get your task done without unnecessary hurdles – with clear rules for your privacy.',

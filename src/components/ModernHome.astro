@@ -176,6 +176,13 @@ const TILE = '/image/home/tile';
 const titleLines = (hero.title || ui.heroTitleFallback).split('\n');
 const visibleFeatures = features.filter((f) => !f.hidden);
 
+// Vorstellungsvideo: Vorschaubild liegt lokal, YouTube wird erst nach dem Klick geladen.
+const VIDEO_ID = 'cGShny9WY0o';
+const VIDEO_URL = `https://youtu.be/${VIDEO_ID}`;
+const videoPic = (w: number) => `/image/home/video-was-ist-kodinitools-${lang}-${w}.webp`;
+const videoSet = `${videoPic(640)} 640w, ${videoPic(1280)} 1280w`;
+const VIDEO_SIZES = '(max-width: 860px) calc(100vw - 36px), 820px';
+
 // Texte für das kleine Seitenskript (Reiter, Suche, „Alle anzeigen").
 const scriptData = {
   heads: catHead,
@@ -577,6 +584,55 @@ const scriptData = {
 }
 <section class="mh-guide" aria-labelledby="mh-how-title">
   <div class="mh-shell">
+    {/* Video 16:9 als Klick-Vorschau; ohne JavaScript bleibt es ein Link zu YouTube. */}
+    <figure class="mh-video">
+      <div class="mh-video-frame">
+        <a
+          id="mh-video-play"
+          class="mh-video-poster"
+          href={VIDEO_URL}
+          target="_blank"
+          rel="noopener"
+          data-youtube-id={VIDEO_ID}
+          data-title={m.video.title}
+          aria-label={`${m.video.play}: ${m.video.title}`}
+        >
+          {
+            /* Skript setzt src/srcset kurz vor dem Sichtbereich: natives lazy holt das Bild in Chrome
+              schon beim Laden der Seite und verzögert mobil den LCP. */
+          }
+          <img
+            data-src={videoPic(1280)}
+            data-srcset={videoSet}
+            sizes={VIDEO_SIZES}
+            width="1280"
+            height="720"
+            alt=""
+            decoding="async"
+          />
+          <noscript>
+            <img
+              src={videoPic(1280)}
+              srcset={videoSet}
+              sizes={VIDEO_SIZES}
+              width="1280"
+              height="720"
+              alt=""
+              loading="lazy"
+            />
+          </noscript>
+          <span class="mh-video-btn" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24"
+              ><path fill="currentColor" d="M8 5v14l11-7z"></path></svg
+            >
+          </span>
+        </a>
+      </div>
+      <figcaption>
+        {m.video.caption}
+        <a href={VIDEO_URL} target="_blank" rel="noopener">{m.video.link}</a>
+      </figcaption>
+    </figure>
     <div class="mh-console">
       <div class="mh-console-plate">
         <h2 id="mh-how-title">{m.how.title}</h2>
@@ -778,6 +834,43 @@ const scriptData = {
       }
       input.focus({ preventScroll: true });
       input.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Vorstellungsvideo: Klick ersetzt das Vorschaubild durch den Player (youtube-nocookie.com).
+    // Strg/Cmd/Umschalt + Klick öffnet wie gewohnt den Link zu YouTube.
+    const video = document.getElementById('mh-video-play');
+    const pic = video.querySelector('img');
+    function loadPic() {
+      pic.srcset = pic.getAttribute('data-srcset');
+      pic.src = pic.getAttribute('data-src');
+    }
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver(
+        function (entries) {
+          if (!entries[entries.length - 1].isIntersecting) return;
+          near.disconnect();
+          loadPic();
+        },
+        { rootMargin: '600px 0px' },
+      );
+      near.observe(video);
+    } else {
+      loadPic();
+    }
+    video.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src =
+        'https://www.youtube-nocookie.com/embed/' +
+        video.getAttribute('data-youtube-id') +
+        '?autoplay=1&rel=0';
+      frame.title = video.getAttribute('data-title');
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      video.replaceWith(frame);
+      frame.focus();
     });
 
     // Alte Sprungziele aus Links: #image-tools -> Reiter Bild usw.

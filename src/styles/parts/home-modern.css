@@ -1130,6 +1130,88 @@ body:has(#app[data-design='modern']) {
   --mhc-focus: #0058a0;
 }
 
+/* Vorstellungsvideo (16:9), gleiche Breite wie die Info-Konsole darunter */
+#app[data-design='modern'] .mh-video {
+  max-width: 820px;
+  margin: 0 auto 28px;
+}
+
+#app[data-design='modern'] .mh-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--mhc-frame);
+  border-radius: 16px;
+  background: #101c3d;
+}
+
+#app[data-design='modern'] .mh-video-poster,
+#app[data-design='modern'] .mh-video-poster img,
+#app[data-design='modern'] .mh-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#app[data-design='modern'] .mh-video-poster img {
+  object-fit: cover;
+}
+
+#app[data-design='modern'] .mh-video-poster img:not([src]) {
+  visibility: hidden;
+}
+
+#app[data-design='modern'] .mh-video-poster:focus-visible {
+  outline: 3px solid #f1deba;
+  outline-offset: -5px;
+  border-radius: 16px;
+}
+
+#app[data-design='modern'] .mh-video-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border: 1px solid #7a5218;
+  border-radius: 50%;
+  background: var(--btn-gold-bg);
+  color: #2a1a04;
+  box-shadow: 0 6px 22px rgba(9, 20, 40, 0.45);
+  transition: transform 0.2s;
+}
+
+#app[data-design='modern'] .mh-video-poster:hover .mh-video-btn {
+  transform: scale(1.08);
+}
+
+#app[data-design='modern'] .mh-video figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+  color: var(--md-muted);
+}
+
+#app[data-design='modern'] .mh-video figcaption a {
+  color: var(--mhc-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#app[data-design='modern'] .mh-video figcaption a:focus-visible {
+  outline: 2px solid var(--mhc-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* Spalte mittig; Kopf und Felder stehen frei untereinander */
 #app[data-design='modern'] .mh-console {
   display: grid;
@@ -1262,6 +1344,7 @@ body:has(#app[data-design='modern']) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #app[data-design='modern'] .mh-video-btn,
   #app[data-design='modern'] .mh-acc,
   #app[data-design='modern'] .mh-acc summary::after {
     transition: none;
@@ -1368,6 +1451,12 @@ body:has(#app[data-design='modern']) {
 }
 
 @media (max-width: 600px) {
+  #app[data-design='modern'] .mh-video-btn {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+  }
+
   #app[data-design='modern'] .mh-shell {
     padding-inline: 18px;
   }
