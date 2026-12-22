@@ -137,6 +137,7 @@ const jsonLd = JSON.stringify({
         border-radius: 1.1rem;
         padding: clamp(1.25rem, 4vw, 2rem);
         margin-bottom: 1.75rem;
+        text-align: center;
       }
 
       .tut-intro h1 {
@@ -151,7 +152,7 @@ const jsonLd = JSON.stringify({
         font-size: 1rem;
         line-height: 1.7;
         color: var(--text-color, #003971);
-        margin: 0 0 0.6rem;
+        margin: 0 auto 0.6rem;
         max-width: 72ch;
       }
 
@@ -216,7 +217,8 @@ const jsonLd = JSON.stringify({
         background: #0b1a2e;
       }
 
-      .tut-frame iframe,
+      /* :global, weil das iframe erst per Skript entsteht und kein Astro-Scope-Attribut trägt. */
+      .tut-frame :global(iframe),
       .tut-poster,
       .tut-poster img {
         position: absolute;
@@ -476,12 +478,15 @@ const jsonLd = JSON.stringify({
 
     <script>
       // Klick-Vorschau: erst der Klick lädt den Player von youtube-nocookie.com.
+      // Es läuft immer nur ein Video: startet ein neues, kehrt das vorige zur Vorschau zurück.
+      let active: { iframe: HTMLIFrameElement; poster: HTMLAnchorElement } | null = null;
       document.querySelectorAll<HTMLElement>('.tut-frame').forEach((frame) => {
         const poster = frame.querySelector<HTMLAnchorElement>('.tut-poster');
         const id = frame.dataset.youtubeId;
         if (!poster || !id) return;
         poster.addEventListener('click', (event) => {
           event.preventDefault();
+          if (active) active.iframe.replaceWith(active.poster);
           const iframe = document.createElement('iframe');
           iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
           iframe.title = frame.dataset.title || 'YouTube';
@@ -489,6 +494,7 @@ const jsonLd = JSON.stringify({
           iframe.referrerPolicy = 'strict-origin-when-cross-origin';
           iframe.allowFullscreen = true;
           poster.replaceWith(iframe);
+          active = { iframe, poster };
           iframe.focus();
         });
       });

@@ -109,6 +109,8 @@ describe('Tutorials-Seite', () => {
     expect(page).toContain('https://www.youtube-nocookie.com/embed/${id}');
     expect(page).toContain('event.preventDefault()');
     expect(page).toContain('href={v.url}');
+    // Das iframe entsteht per Skript: ohne :global greift die Größenregel nicht (300×150).
+    expect(page).toContain('.tut-frame :global(iframe)');
   });
 
   it('hat eigene Titel und Beschreibungen je Sprache', () => {
