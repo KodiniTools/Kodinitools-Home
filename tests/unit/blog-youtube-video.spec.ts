@@ -13,6 +13,8 @@ const FILES: [string, string][] = [
   ['en/equalizer-19-recording', 'FqiYN7FrBAI'],
   ['de/visualizer-beat-drop-marker', 'uKuk91efjZ0'],
   ['en/visualizer-beat-drop-markers', 'uKuk91efjZ0'],
+  ['de/audio-schneiden-online', '0kchQFbm6WY'],
+  ['en/cut-audio-online', '0kchQFbm6WY'],
 ];
 const read = (f: string) => readFileSync(resolve(__dirname, `../../src/content/blog/${f}.html`), 'utf8');
 
