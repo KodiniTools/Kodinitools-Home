@@ -70,6 +70,10 @@ describe('Tutorials-Daten', () => {
     },
   );
 
+  it('hat genau ein festes Video oben (Vorstellung)', () => {
+    expect(TUTORIALS.filter((t) => t.featured).map((t) => t.youtubeId)).toEqual(['cGShny9WY0o']);
+  });
+
   it('lädt den Player nur über youtube-nocookie.com', () => {
     expect(youtubeEmbedUrl('abc')).toBe(
       'https://www.youtube-nocookie.com/embed/abc?autoplay=1&rel=0',

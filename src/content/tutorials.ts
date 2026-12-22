@@ -22,12 +22,15 @@ export interface Tutorial {
   article?: Localized;
   /** Ziel des zweiten Links (Tool oder Seite) mit Beschriftung. */
   target: { href: Localized; label: Localized };
+  /** Fest oben, allein und mittig über dem Raster (genau ein Video). */
+  featured?: boolean;
 }
 
-/** Reihenfolge = Reihenfolge auf der Seite (Überblick zuerst, danach neueste zuerst). */
+/** Reihenfolge = Reihenfolge auf der Seite; das Video mit featured steht immer oben (danach neueste zuerst). */
 export const TUTORIALS: readonly Tutorial[] = [
   {
     youtubeId: 'cGShny9WY0o',
+    featured: true,
     title: {
       de: 'Was ist KodiniTools? 20 kostenlose Online-Tools ohne Abo und Anmeldung',
       en: 'What is KodiniTools? 20 free online tools without subscription or sign-up',

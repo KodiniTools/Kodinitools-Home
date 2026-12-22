@@ -29,8 +29,11 @@ const [small] = TUTORIAL_POSTER_WIDTHS;
 const posterHeight = (w: number) =>
   Math.round((w * TUTORIAL_POSTER_RATIO.height) / TUTORIAL_POSTER_RATIO.width);
 
-const items = TUTORIALS.map((v) => ({
+// Das Vorstellungsvideo (featured) steht immer zuerst, allein und mittig über dem Raster.
+const ordered = [...TUTORIALS.filter((v) => v.featured), ...TUTORIALS.filter((v) => !v.featured)];
+const items = ordered.map((v) => ({
   id: v.youtubeId,
+  featured: Boolean(v.featured),
   url: youtubeUrl(v.youtubeId),
   title: v.title[lang],
   summary: v.summary[lang],
@@ -180,6 +183,22 @@ const jsonLd = JSON.stringify({
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
+      }
+
+      /* Feiner Rahmen in Hellgold (Entscheid Kodini 22.12.2026, Variante A). */
+      .tut-card {
+        border-color: var(--btn-gold-3, #dcba85);
+      }
+
+      [data-theme='dark'] .tut-card {
+        border-color: rgba(211, 171, 111, 0.55);
+      }
+
+      .tut-featured {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 760px);
+        margin-bottom: 0.75rem;
       }
 
       .tut-card {
@@ -374,7 +393,7 @@ const jsonLd = JSON.stringify({
         <ul class="tut-list" aria-label={t.listLabel}>
           {
             items.map((v, i) => (
-              <li>
+              <li class={v.featured ? 'tut-featured' : undefined}>
                 <article class="tut-card">
                   <div class="tut-frame" data-youtube-id={v.id} data-title={v.title}>
                     <a
@@ -387,11 +406,15 @@ const jsonLd = JSON.stringify({
                       <img
                         src={v.src}
                         srcset={v.srcset}
-                        sizes="(max-width: 760px) 100vw, 560px"
+                        sizes={
+                          v.featured
+                            ? '(max-width: 760px) 100vw, 760px'
+                            : '(max-width: 760px) 100vw, 560px'
+                        }
                         width={small}
                         height={posterHeight(small)}
                         alt={t.posterAlt}
-                        loading={i < 2 ? 'eager' : 'lazy'}
+                        loading={i < 1 ? 'eager' : 'lazy'}
                         decoding="async"
                       />
                       <span class="tut-play kt-btn-gold" aria-hidden="true">
