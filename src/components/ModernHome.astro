@@ -13,6 +13,7 @@ import type { Lang } from '../i18n/lang';
 import { HOME_UI, type ModernCat, type ModernTab } from '../i18n/home-ui';
 import { IMPRINT_PATH, PRIVACY_URL, CONTACT_URL, GALLERY_URL } from '../i18n/imprint';
 import { ABOUT_PATH } from '../i18n/about';
+import { TUTORIALS_PATH } from '../i18n/tutorials';
 import { DONATE_PATH } from '../i18n/donate';
 import { TOOL_CATALOG, type ToolProcessing } from '../content/toolCatalog';
 import {
@@ -77,6 +78,7 @@ const otherHref = other === 'de' ? '/' : '/en/';
 const blogHref = lang === 'de' ? '/blog/' : '/en/blog/';
 const faqHref = lang === 'de' ? '/faq/' : '/en/faq/';
 const aboutHref = ABOUT_PATH[lang];
+const tutorialsHref = TUTORIALS_PATH[lang];
 
 const CATS: ModernCat[] = ['audio', 'image', 'media'];
 const catHead: Record<ModernTab, { kicker: string; title: string; description: string }> = {
@@ -258,6 +260,7 @@ const scriptData = {
         </div>
       </div>
       <a href={blogHref}>{m.nav.blog}</a>
+      <a href={tutorialsHref}>{m.nav.tutorials}</a>
       <a href={GALLERY_URL} {...deOnly}>{m.nav.gallery}</a>
       <a href={faqHref}>{m.nav.faq}</a>
       <a href={aboutHref}>{m.nav.about}</a>
@@ -671,6 +674,7 @@ const scriptData = {
     <nav class="mh-footer-nav" aria-label={m.nav.footerLabel}>
       <ul>
         <li><a href={blogHref}>{m.nav.blog}</a></li>
+        <li><a href={tutorialsHref}>{m.nav.tutorials}</a></li>
         <li><a href={GALLERY_URL} {...deOnly}>{m.nav.gallery}</a></li>
         <li><a href={faqHref}>{m.nav.faq}</a></li>
         <li><a href={aboutHref}>{m.nav.about}</a></li>

@@ -1,0 +1,146 @@
+// Einzige Datenquelle der Seite „Tutorials“ (/tutorials/, /en/tutorials/).
+//
+// Neues Video-Tutorial? Hier oben einen Eintrag ergänzen und die Vorschaubilder
+// (16:9, 640 und 1280 px breit, WebP) nach public/image/tutorials/ legen.
+// tests/unit/tutorials.spec.ts meldet, wenn ein Video aus einem Blogartikel
+// (data-youtube-id) oder von der Startseite hier fehlt.
+
+import type { Lang } from '../i18n/lang';
+
+type Localized = Readonly<Record<Lang, string>>;
+
+export interface Tutorial {
+  /** YouTube-Video-ID (youtu.be/<id>). */
+  youtubeId: string;
+  /** Titel auf der Seite und im Player (iframe title). */
+  title: Localized;
+  /** Ein Satz: was das Video zeigt. */
+  summary: Localized;
+  /** Dateiname der Vorschaubilder ohne „-<lang>-<breite>.webp“, z. B. „audio-schneiden“. */
+  poster: string;
+  /** Ausführlicher Blogartikel (Slug je Sprache in src/content/blog/<lang>/). */
+  article?: Localized;
+  /** Ziel des zweiten Links (Tool oder Seite) mit Beschriftung. */
+  target: { href: Localized; label: Localized };
+}
+
+/** Reihenfolge = Reihenfolge auf der Seite (Überblick zuerst, danach neueste zuerst). */
+export const TUTORIALS: readonly Tutorial[] = [
+  {
+    youtubeId: 'cGShny9WY0o',
+    title: {
+      de: 'Was ist KodiniTools? 20 kostenlose Online-Tools ohne Abo und Anmeldung',
+      en: 'What is KodiniTools? 20 free online tools without subscription or sign-up',
+    },
+    summary: {
+      de: 'Alle Tools im Überblick: was sie können und wie du startest.',
+      en: 'All tools at a glance: what they do and how to get started.',
+    },
+    poster: 'was-ist-kodinitools',
+    target: {
+      href: { de: '/', en: '/en/' },
+      label: { de: 'Alle Tools ansehen', en: 'See all tools' },
+    },
+  },
+  {
+    youtubeId: '2a9TRCBwzhQ',
+    title: {
+      de: 'Audio Normalizer: Lautstärke angleichen',
+      en: 'Audio Normalizer: even out loudness',
+    },
+    summary: {
+      de: 'Einen Lautheits-Zielwert wählen, zum Beispiel für Spotify oder Podcasts, und die Datei auf diese Lautheit bringen.',
+      en: 'Pick a loudness target, for example for Spotify or podcasts, and bring your file to that loudness.',
+    },
+    poster: 'audio-normalisieren',
+    article: { de: 'audio-normalisieren', en: 'normalize-audio-online' },
+    target: {
+      href: { de: '/audionormalisierer/', en: '/audionormalisierer/' },
+      label: { de: 'Audio-Normalizer öffnen', en: 'Open Audio Normalizer' },
+    },
+  },
+  {
+    youtubeId: '0kchQFbm6WY',
+    title: {
+      de: 'Audio schneiden im Browser: kostenlos und ohne Anmeldung',
+      en: 'Cut audio in your browser: free, no sign-up',
+    },
+    summary: {
+      de: 'Datei laden, Start und Ende in der Wellenform setzen, die Auswahl vorhören und exportieren.',
+      en: 'Load a file, set start and end in the waveform, preview the selection and export it.',
+    },
+    poster: 'audio-schneiden',
+    article: { de: 'audio-schneiden-online', en: 'cut-audio-online' },
+    target: {
+      href: { de: '/audio-cutter/', en: '/audio-cutter/' },
+      label: { de: 'Audio-Schneider öffnen', en: 'Open Audio Cutter' },
+    },
+  },
+  {
+    youtubeId: 'uKuk91efjZ0',
+    title: {
+      de: 'Audio Visualizer: So funktionieren Beat-Drop Marker',
+      en: 'Audio Visualizer: how beat-drop markers work',
+    },
+    summary: {
+      de: 'Einen Zeitpunkt markieren und dort Visualizer, Hintergrund, Text oder Track wechseln lassen.',
+      en: 'Mark a point in time and switch the visualizer, background, text or track right there.',
+    },
+    poster: 'beat-drop-marker',
+    article: { de: 'visualizer-beat-drop-marker', en: 'visualizer-beat-drop-markers' },
+    target: {
+      href: { de: '/visualizer/', en: '/visualizer/' },
+      label: { de: 'Visualizer öffnen', en: 'Open Visualizer' },
+    },
+  },
+  {
+    youtubeId: 'FqiYN7FrBAI',
+    title: {
+      de: 'Online-Equaliser: Aufnahme-Funktion erklärt',
+      en: 'Online Equalizer: recording feature explained',
+    },
+    summary: {
+      de: 'Im 19-Band-Equalizer eine Quelle wählen, das Format einstellen, aufnehmen und die Datei speichern.',
+      en: 'Choose a source in the 19-band equalizer, set the format, record and save the file.',
+    },
+    poster: 'equalizer-aufnahme',
+    article: { de: 'equalizer-19-aufnahme', en: 'equalizer-19-recording' },
+    target: {
+      href: { de: '/equaliser19/', en: '/equaliser19/' },
+      label: { de: 'Equalizer öffnen', en: 'Open Equalizer' },
+    },
+  },
+  {
+    youtubeId: '462aLhEXXsw',
+    title: {
+      de: 'PDF-Designer: Eigene Titelseite gestalten',
+      en: 'PDF designer: design your own front page',
+    },
+    summary: {
+      de: 'Eine Titelseite mit Vorlagen, Formen und Text gestalten, bevor die Bilder als PDF exportiert werden.',
+      en: 'Design a front page with templates, shapes and text before exporting your images as a PDF.',
+    },
+    poster: 'pdf-designer',
+    article: { de: 'pdf-aus-bildern-erstellen', en: 'create-pdf-from-images' },
+    target: {
+      href: { de: '/bilderseriebearbeiten/', en: '/bilderseriebearbeiten/' },
+      label: { de: 'Bildserie bearbeiten öffnen', en: 'Open Batch Image Editor' },
+    },
+  },
+];
+
+/** Vorschaubilder (16:9) in public/image/tutorials/. */
+export const TUTORIAL_POSTER_WIDTHS = [640, 1280] as const;
+export const TUTORIAL_POSTER_RATIO = { width: 16, height: 9 } as const;
+
+export function tutorialPoster(t: Tutorial, lang: Lang, width: number): string {
+  // Das Vorstellungsvideo nutzt die Bilder der Startseite (public/image/home/).
+  if (t.poster === 'was-ist-kodinitools') {
+    return `/image/home/video-was-ist-kodinitools-${lang}-${width}.webp`;
+  }
+  return `/image/tutorials/${t.poster}-${lang}-${width}.webp`;
+}
+
+export const youtubeUrl = (id: string): string => `https://youtu.be/${id}`;
+export const youtubeEmbedUrl = (id: string): string =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
