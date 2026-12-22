@@ -46,7 +46,7 @@ export const TUTORIALS_PAGE: Record<Lang, TutorialsPageText> = {
       'All KodiniTools video tutorials in one place: cut and normalize audio, set beat-drop markers, record with the equalizer and design a PDF front page. Free, no sign-up.',
     breadcrumb: 'Tutorials',
     heading: 'Video tutorials',
-    lead: 'Here you will find every video that shows the KodiniTools step by step. The videos are narrated in German. Below each video, one link leads to the detailed blog post and one straight to the tool.',
+    lead: 'Here you will find every video that shows the KodiniTools step by step. All videos include English subtitles. Below each video, one link leads to the detailed blog post and one straight to the tool.',
     privacy:
       'The videos are hosted on YouTube. This page loads nothing from YouTube until you click a video. Only then does the player start via youtube-nocookie.com.',
     listLabel: 'All video tutorials',
