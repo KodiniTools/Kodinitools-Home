@@ -168,6 +168,11 @@ export const NAV_GROUPS: readonly NavGroup[] = [
 export const NAV_PAGES: readonly NavPage[] = [
   { key: 'nav.blog', label: { de: 'Blog', en: 'Blog' }, path: { de: '/blog/', en: '/en/blog/' } },
   {
+    key: 'nav.tutorials',
+    label: { de: 'Tutorials', en: 'Tutorials' },
+    path: { de: '/tutorials/', en: '/en/tutorials/' },
+  },
+  {
     key: 'nav.imageGallery',
     label: { de: 'Bildergalerie', en: 'Image Gallery' },
     path: '/bildergalerie/',

@@ -37,6 +37,7 @@ describe('navigation.ts', () => {
     expect(navPagePairs()).toEqual({
       '/': '/en/',
       '/blog/': '/en/blog/',
+      '/tutorials/': '/en/tutorials/',
       '/faq/': '/en/faq/',
       '/ueber-mich/': '/en/about/',
       '/spenden/': '/en/donate/',

@@ -150,6 +150,7 @@ export interface ModernHomeUi {
     label: string;
     tools: string;
     blog: string;
+    tutorials: string;
     gallery: string;
     faq: string;
     about: string;
@@ -337,6 +338,7 @@ export const HOME_UI: Record<Lang, HomeUi> = {
         label: 'Hauptnavigation',
         tools: 'Tools',
         blog: 'Blog',
+        tutorials: 'Tutorials',
         gallery: 'Galerie',
         faq: 'FAQ',
         about: 'Über mich',
@@ -525,6 +527,7 @@ export const HOME_UI: Record<Lang, HomeUi> = {
         label: 'Main navigation',
         tools: 'Tools',
         blog: 'Blog',
+        tutorials: 'Tutorials',
         gallery: 'Gallery',
         faq: 'FAQ',
         about: 'About',

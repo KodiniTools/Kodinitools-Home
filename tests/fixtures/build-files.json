@@ -58,6 +58,7 @@
   "en/home/index.html",
   "en/index.html",
   "en/legal-notice/index.html",
+  "en/tutorials/index.html",
   "faq/index.html",
   "home/index.html",
   "impressum/index.html",
@@ -65,5 +66,6 @@
   "sitemap.xml",
   "spenden/index.html",
   "startseite/index.html",
+  "tutorials/index.html",
   "ueber-mich/index.html"
 ]
