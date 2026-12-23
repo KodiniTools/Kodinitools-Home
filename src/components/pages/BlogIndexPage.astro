@@ -31,7 +31,8 @@ const postCount = posts.length
 // Volltext-Index (search-index.json.ts); BASE_URL berücksichtigt die Admin-Vorschau
 const searchIndexUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${BLOG_INDEX_PATH[lang].slice(1)}search-index.json`
 // Suchtext je Karte: Titel, Beschreibung, Kategorie, Datum
-const searchText = (post: BlogCard) => [post.title, post.description, post.tag, post.date].join(' ')
+const searchText = (post: BlogCard) =>
+  [post.title, post.video ? t.videoTutorial : '', post.description, post.tag, post.date].join(' ')
 // Anzeigedatum aus dem ISO-Datum, z. B. „27. September 2026“
 const dateFormat = new Intl.DateTimeFormat(t.dateLocale, {
   day: 'numeric',
@@ -420,6 +421,23 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
       border: 1px solid var(--eq-lcd-border);
     }
 
+    /* Kennzeichnung „Video-Tutorial“ hinter dem Titel (Beitrag mit YouTube-Video) */
+    .blog-card-video {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      vertical-align: 0.15em;
+      font-size: 0.72rem;
+      font-weight: 400;
+      line-height: 1.2;
+      padding: 0.15rem 0.55rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      color: var(--eq-console-gold);
+      background: var(--eq-lcd-bg);
+      border: 1px solid var(--eq-console-gold);
+    }
+
     .blog-card-meta {
       font-size: 0.78rem;
       color: var(--eq-console-muted);
@@ -567,7 +585,15 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
                   <span class="blog-card-tag">{post.tag}</span>
                   <span class="blog-card-meta">{post.date} · {post.minutes} {t.minutes}</span>
                 </div>
-                <h2>{post.title}</h2>
+                <h2>{post.title}{post.video && (
+                  <>
+                    {' '}
+                    <span class="blog-card-video">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                      {t.videoTutorial}
+                    </span>
+                  </>
+                )}</h2>
                 <p>{post.description}</p>
                 <div class="blog-card-arrow">
                   {t.readArticle}
@@ -583,7 +609,15 @@ const isGridScrollable = cards.length >= SCROLL_FROM_POSTS
                 <span class="blog-card-tag">{post.tag}</span>
                 <span class="blog-card-meta">{post.date} · {post.minutes} {t.minutes}</span>
               </div>
-              <h2>{post.title}</h2>
+              <h2>{post.title}{post.video && (
+                  <>
+                    {' '}
+                    <span class="blog-card-video">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                      {t.videoTutorial}
+                    </span>
+                  </>
+                )}</h2>
               <p>{post.description}</p>
               <div class="blog-card-arrow">
                 {t.readArticle}

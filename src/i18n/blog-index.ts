@@ -23,6 +23,8 @@ export interface BlogIndexTexts {
   /** Lesezeit-Suffix nach der Minutenzahl. */
   minutes: string;
   readArticle: string;
+  /** Kennzeichnung für Beiträge mit eingebettetem YouTube-Video. */
+  videoTutorial: string;
   searchEmpty: string;
   scrollTopLabel: string;
   scrollTop: string;
@@ -54,6 +56,7 @@ export const BLOG_INDEX: Record<Lang, BlogIndexTexts> = {
     searchFoundOne: '1 von {total} Beiträgen gefunden',
     minutes: 'Min.',
     readArticle: 'Artikel lesen',
+    videoTutorial: 'Video-Tutorial',
     searchEmpty: 'Keine Beiträge gefunden. Versuchen Sie einen anderen Suchbegriff.',
     scrollTopLabel: 'Zum Seitenanfang scrollen',
     scrollTop: 'Nach oben',
@@ -82,6 +85,7 @@ export const BLOG_INDEX: Record<Lang, BlogIndexTexts> = {
     searchFoundOne: '1 of {total} posts found',
     minutes: 'min read',
     readArticle: 'Read article',
+    videoTutorial: 'Video tutorial',
     searchEmpty: 'No posts found. Try a different search term.',
     scrollTopLabel: 'Scroll to top of page',
     scrollTop: 'Back to top',
