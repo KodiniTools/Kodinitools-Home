@@ -19,6 +19,8 @@ const FILES: [string, string][] = [
   ['en/alarm-tool-custom-alarm-sound', 'Mb5xO_0wPFs'],
   ['de/visualizer-effekte', 'SAoA4aOVHco'],
   ['en/visualizer-effects', 'SAoA4aOVHco'],
+  ['de/bildformat-waehlen', 'v-KeGEXcc1c'],
+  ['en/choose-image-format', 'v-KeGEXcc1c'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
