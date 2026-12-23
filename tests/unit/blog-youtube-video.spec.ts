@@ -17,7 +17,12 @@ const FILES: [string, string][] = [
   ['en/cut-audio-online', '0kchQFbm6WY'],
   ['de/alarmtool-eigener-alarmton', 'Mb5xO_0wPFs'],
   ['en/alarm-tool-custom-alarm-sound', 'Mb5xO_0wPFs'],
+  ['de/visualizer-effekte', 'SAoA4aOVHco'],
+  ['en/visualizer-effects', 'SAoA4aOVHco'],
 ];
+// Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
+// durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
+const WITH_MORE_IMAGES = new Set(['de/visualizer-effekte', 'en/visualizer-effects']);
 const read = (f: string) => readFileSync(resolve(__dirname, `../../src/content/blog/${f}.html`), 'utf8');
 
 describe('Blog-Videos', () => {
@@ -26,7 +31,12 @@ describe('Blog-Videos', () => {
     expect(html).toContain(`data-youtube-id="${id}"`);
     expect(html).toContain(`href="https://youtu.be/${id}"`);
     expect(html).not.toContain('<iframe');
-    expect(html).not.toContain('class="blog-demo"');
+    if (WITH_MORE_IMAGES.has(f)) {
+      // Das Video steht vor allen übrigen Abbildungen (an der Stelle des ersten Bildes).
+      expect(html.indexOf('class="blog-video"')).toBeLessThan(html.indexOf('class="blog-demo"'));
+    } else {
+      expect(html).not.toContain('class="blog-demo"');
+    }
   });
 
   it('der Layout-Code lädt nur youtube-nocookie.com nach dem Klick', () => {
