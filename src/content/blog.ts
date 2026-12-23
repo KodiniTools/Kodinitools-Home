@@ -2,6 +2,7 @@
 // Übersichten und Suchindex.
 
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { hasYoutubeVideo } from './blogVideo';
 
 export type BlogLang = 'de' | 'en';
 export type BlogEntry = CollectionEntry<'blog'>;
@@ -72,12 +73,16 @@ export interface BlogPost {
   image: string;
   newTab: boolean;
   order: number;
+  /** Artikel bettet ein YouTube-Video ein (`data-youtube-id`), Kennzeichnung „Video-Tutorial“. */
+  video: boolean;
 }
+
 
 export const toBlogPost = (entry: BlogEntry): BlogPost => ({
   slug: articlePath(entry.data.lang, slugOf(entry)),
   ...entry.data.card,
   published: entry.data.published,
+  video: hasYoutubeVideo(entry.body),
 });
 
 /** Neueste zuerst; bei gleichem Datum entscheidet `card.order` (höher = weiter oben). */
