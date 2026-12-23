@@ -21,10 +21,17 @@ const FILES: [string, string][] = [
   ['en/visualizer-effects', 'SAoA4aOVHco'],
   ['de/bildformat-waehlen', 'v-KeGEXcc1c'],
   ['en/choose-image-format', 'v-KeGEXcc1c'],
+  ['de/farbextraktor-farbpalette', 'wWIvef0wdL0'],
+  ['en/color-extractor-palette-generator', 'wWIvef0wdL0'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
-const WITH_MORE_IMAGES = new Set(['de/visualizer-effekte', 'en/visualizer-effects']);
+const WITH_MORE_IMAGES = new Set([
+  'de/visualizer-effekte',
+  'en/visualizer-effects',
+  'de/farbextraktor-farbpalette',
+  'en/color-extractor-palette-generator',
+]);
 const read = (f: string) => readFileSync(resolve(__dirname, `../../src/content/blog/${f}.html`), 'utf8');
 
 describe('Blog-Videos', () => {

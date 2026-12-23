@@ -46,6 +46,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'wWIvef0wdL0',
+    title: {
+      de: 'Kodini Farbextraktor: Farben aus einem Bild auslesen',
+      en: 'Kodini Color Extractor: pull colors from an image',
+    },
+    summary: {
+      de: 'Ein Bild laden, die dominanten Farben als HEX oder RGB auslesen und daraus eine passende Farbpalette erzeugen.',
+      en: 'Load an image, read its dominant colors as HEX or RGB and build a matching color palette from them.',
+    },
+    poster: 'farbextraktor',
+    article: { de: 'farbextraktor-farbpalette', en: 'color-extractor-palette-generator' },
+    target: {
+      href: { de: '/kodini-color-extractor/', en: '/kodini-color-extractor/' },
+      label: { de: 'Farbextraktor öffnen', en: 'Open Color Extractor' },
+    },
+  },
+  {
     youtubeId: 'v-KeGEXcc1c',
     title: {
       de: 'Welches Bildformat? JPG, PNG, WebP oder TIFF richtig wählen',
