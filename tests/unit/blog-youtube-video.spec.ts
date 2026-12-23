@@ -15,6 +15,8 @@ const FILES: [string, string][] = [
   ['en/visualizer-beat-drop-markers', 'uKuk91efjZ0'],
   ['de/audio-schneiden-online', '0kchQFbm6WY'],
   ['en/cut-audio-online', '0kchQFbm6WY'],
+  ['de/alarmtool-eigener-alarmton', 'Mb5xO_0wPFs'],
+  ['en/alarm-tool-custom-alarm-sound', 'Mb5xO_0wPFs'],
 ];
 const read = (f: string) => readFileSync(resolve(__dirname, `../../src/content/blog/${f}.html`), 'utf8');
 

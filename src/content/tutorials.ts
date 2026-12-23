@@ -46,6 +46,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'Mb5xO_0wPFs',
+    title: {
+      de: 'Alarmtool: eigenen Alarmton erstellen und aufnehmen',
+      en: 'Alarm Tool: create and record your own alarm sound',
+    },
+    summary: {
+      de: 'Einen Alarmton aus bis zu 12 Oszillatoren bauen, Hüllkurve und Filter einstellen, speichern und als Audiodatei aufnehmen.',
+      en: 'Build an alarm sound from up to 12 oscillators, set envelope and filter, save it and record it as an audio file.',
+    },
+    poster: 'alarmtool',
+    article: { de: 'alarmtool-eigener-alarmton', en: 'alarm-tool-custom-alarm-sound' },
+    target: {
+      href: { de: '/alarmtool/', en: '/alarmtool/' },
+      label: { de: 'Alarmtool öffnen', en: 'Open Alarm Tool' },
+    },
+  },
+  {
     youtubeId: '2a9TRCBwzhQ',
     title: {
       de: 'Audio Normalizer: Lautstärke angleichen',
