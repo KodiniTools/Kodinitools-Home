@@ -46,6 +46,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'SAoA4aOVHco',
+    title: {
+      de: 'Audio Visualizer: über 170 Effekte im Überblick',
+      en: 'Audio Visualizer: more than 170 effects at a glance',
+    },
+    summary: {
+      de: 'Effekte aus sieben Gruppen auswählen, als Ebenen kombinieren und auf Bass, Höhen oder den Beat reagieren lassen.',
+      en: 'Pick effects from seven groups, combine them as layers and let them react to bass, treble or the beat.',
+    },
+    poster: 'visualizer-effekte',
+    article: { de: 'visualizer-effekte', en: 'visualizer-effects' },
+    target: {
+      href: { de: '/visualizer/', en: '/visualizer/' },
+      label: { de: 'Visualizer öffnen', en: 'Open Visualizer' },
+    },
+  },
+  {
     youtubeId: 'Mb5xO_0wPFs',
     title: {
       de: 'Alarmtool: eigenen Alarmton erstellen und aufnehmen',
