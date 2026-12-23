@@ -46,6 +46,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'v-KeGEXcc1c',
+    title: {
+      de: 'Welches Bildformat? JPG, PNG, WebP oder TIFF richtig wählen',
+      en: 'Which image format? Choosing between JPG, PNG, WebP and TIFF',
+    },
+    summary: {
+      de: 'Welches Format für Website, Shop, Logo, Social Media oder Druck passt und mit welchen Einstellungen du es speicherst.',
+      en: 'Which format suits a website, shop, logo, social media or print, and which settings to save it with.',
+    },
+    poster: 'bildformat-waehlen',
+    article: { de: 'bildformat-waehlen', en: 'choose-image-format' },
+    target: {
+      href: { de: '/bildkonverter/', en: '/bildkonverter/' },
+      label: { de: 'Bildkonverter öffnen', en: 'Open Image Converter' },
+    },
+  },
+  {
     youtubeId: 'SAoA4aOVHco',
     title: {
       de: 'Audio Visualizer: über 170 Effekte im Überblick',
