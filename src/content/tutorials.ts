@@ -20,6 +20,8 @@ export interface Tutorial {
   poster: string;
   /** Ausführlicher Blogartikel (Slug je Sprache in src/content/blog/<lang>/). */
   article?: Localized;
+  /** Blogbeitrag außerhalb von src/content/blog/ (im Tool selbst), als Pfad je Sprache. */
+  articlePath?: Localized;
   /** Ziel des zweiten Links (Tool oder Seite) mit Beschriftung. */
   target: { href: Localized; label: Localized };
   /** Fest oben, allein und mittig über dem Raster (genau ein Video). */
@@ -43,6 +45,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     target: {
       href: { de: '/', en: '/en/' },
       label: { de: 'Alle Tools ansehen', en: 'See all tools' },
+    },
+  },
+  {
+    youtubeId: 's0JyfQJR3NA',
+    title: {
+      de: 'Playlist Generator: Wiedergabeliste erstellen',
+      en: 'Playlist Generator: create a playlist',
+    },
+    summary: {
+      de: 'Audiodateien hinzufügen, die Reihenfolge festlegen und die Wiedergabeliste speichern, zum Beispiel als M3U.',
+      en: 'Add audio files, set the order and save the playlist, for example as M3U.',
+    },
+    poster: 'playlist-generator',
+    articlePath: { de: '/playlist_generator/blog', en: '/playlist_generator/blog?lang=en' },
+    target: {
+      href: { de: '/playlist_generator/', en: '/playlist_generator/' },
+      label: { de: 'Playlist-Generator öffnen', en: 'Open Playlist Generator' },
     },
   },
   {
