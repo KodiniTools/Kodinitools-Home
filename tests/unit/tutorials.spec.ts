@@ -70,6 +70,16 @@ describe('Tutorials-Daten', () => {
     },
   );
 
+  it('verlinkt Beiträge in Tools je Sprache (articlePath statt article)', () => {
+    const external = TUTORIALS.filter((t) => t.articlePath);
+    expect(external.map((t) => t.youtubeId)).toContain('s0JyfQJR3NA');
+    for (const t of external) {
+      expect(t.article).toBeUndefined();
+      expect(t.articlePath?.de).toMatch(/^\/[^?]+$/);
+      expect(t.articlePath?.en).toBe(`${t.articlePath?.de}?lang=en`);
+    }
+  });
+
   it('hat genau ein festes Video oben (Vorstellung)', () => {
     expect(TUTORIALS.filter((t) => t.featured).map((t) => t.youtubeId)).toEqual(['cGShny9WY0o']);
   });

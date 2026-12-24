@@ -39,7 +39,9 @@ const items = ordered.map((v) => ({
   summary: v.summary[lang],
   src: tutorialPoster(v, lang, small),
   srcset: TUTORIAL_POSTER_WIDTHS.map((w) => `${tutorialPoster(v, lang, w)} ${w}w`).join(', '),
-  articleHref: v.article ? `${BLOG_INDEX_PATH[lang]}${v.article[lang]}/` : undefined,
+  articleHref: v.article
+    ? `${BLOG_INDEX_PATH[lang]}${v.article[lang]}/`
+    : v.articlePath?.[lang],
   targetHref: v.target.href[lang],
   targetLabel: v.target.label[lang],
 }));
