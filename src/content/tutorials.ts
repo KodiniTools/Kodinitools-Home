@@ -2,6 +2,8 @@
 //
 // Neues Video-Tutorial? Hier oben einen Eintrag ergänzen und die Vorschaubilder
 // (16:9, 640 und 1280 px breit, WebP) nach public/image/tutorials/ legen.
+// Die Videodatei (<video>.mp4, Untertitel <video>.en.vtt) kommt auf dem Server nach
+// /var/www/kodinitools.com/videos/; sie liegt nicht im Repository.
 // tests/unit/tutorials.spec.ts meldet, wenn ein Video aus einem Blogartikel
 // (data-youtube-id) oder von der Startseite hier fehlt.
 
@@ -10,8 +12,12 @@ import type { Lang } from '../i18n/lang';
 type Localized = Readonly<Record<Lang, string>>;
 
 export interface Tutorial {
-  /** YouTube-Video-ID (youtu.be/<id>). */
+  /** YouTube-Video-ID (youtu.be/<id>): Blogartikel und Startseite betten dieses Video ein. */
   youtubeId: string;
+  /** Dateiname des eigenen Videos in /videos/ ohne Endung. */
+  video: string;
+  /** Es gibt englische Untertitel (/videos/<video>.en.vtt). */
+  subtitles: boolean;
   /** Titel auf der Seite und im Player (iframe title). */
   title: Localized;
   /** Ein Satz: was das Video zeigt. */
@@ -32,6 +38,8 @@ export interface Tutorial {
 export const TUTORIALS: readonly Tutorial[] = [
   {
     youtubeId: 'cGShny9WY0o',
+    video: 'was-ist-kodinitools',
+    subtitles: true,
     featured: true,
     title: {
       de: 'Was ist KodiniTools? 20 kostenlose Online-Tools ohne Abo und Anmeldung',
@@ -49,6 +57,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'vrbEBAMVb_w',
+    video: 'wasserzeichen',
+    subtitles: true,
     title: {
       de: 'Wasserzeichen für mehrere Bilder gleichzeitig',
       en: 'Watermark multiple images at once',
@@ -66,6 +76,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 's0JyfQJR3NA',
+    video: 'playlist-generator',
+    subtitles: true,
     title: {
       de: 'Playlist Generator: Wiedergabeliste erstellen',
       en: 'Playlist Generator: create a playlist',
@@ -83,6 +95,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'wWIvef0wdL0',
+    video: 'farbextraktor',
+    subtitles: true,
     title: {
       de: 'Kodini Farbextraktor: Farben aus einem Bild auslesen',
       en: 'Kodini Color Extractor: pull colors from an image',
@@ -100,6 +114,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'v-KeGEXcc1c',
+    video: 'bildformat',
+    subtitles: true,
     title: {
       de: 'Welches Bildformat? JPG, PNG, WebP oder TIFF richtig wählen',
       en: 'Which image format? Choosing between JPG, PNG, WebP and TIFF',
@@ -117,6 +133,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'SAoA4aOVHco',
+    video: 'visualizer-effekte',
+    subtitles: true,
     title: {
       de: 'Audio Visualizer: über 170 Effekte im Überblick',
       en: 'Audio Visualizer: more than 170 effects at a glance',
@@ -134,6 +152,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'Mb5xO_0wPFs',
+    video: 'alarmtool',
+    subtitles: true,
     title: {
       de: 'Alarmtool: eigenen Alarmton erstellen und aufnehmen',
       en: 'Alarm Tool: create and record your own alarm sound',
@@ -151,6 +171,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: '2a9TRCBwzhQ',
+    video: 'audio-normalizer',
+    subtitles: true,
     title: {
       de: 'Audio Normalizer: Lautstärke angleichen',
       en: 'Audio Normalizer: even out loudness',
@@ -168,6 +190,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: '0kchQFbm6WY',
+    video: 'audio-schneider',
+    subtitles: true,
     title: {
       de: 'Audio schneiden im Browser: kostenlos und ohne Anmeldung',
       en: 'Cut audio in your browser: free, no sign-up',
@@ -185,6 +209,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'uKuk91efjZ0',
+    video: 'beat-marker',
+    subtitles: true,
     title: {
       de: 'Audio Visualizer: So funktionieren Beat-Drop Marker',
       en: 'Audio Visualizer: how beat-drop markers work',
@@ -202,6 +228,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: 'FqiYN7FrBAI',
+    video: 'equalizer-19',
+    subtitles: true,
     title: {
       de: 'Online-Equaliser: Aufnahme-Funktion erklärt',
       en: 'Online Equalizer: recording feature explained',
@@ -219,6 +247,8 @@ export const TUTORIALS: readonly Tutorial[] = [
   },
   {
     youtubeId: '462aLhEXXsw',
+    video: 'pdf-designer',
+    subtitles: true,
     title: {
       de: 'PDF-Designer: Eigene Titelseite gestalten',
       en: 'PDF designer: design your own front page',
@@ -248,6 +278,6 @@ export function tutorialPoster(t: Tutorial, lang: Lang, width: number): string {
   return `/image/tutorials/${t.poster}-${lang}-${width}.webp`;
 }
 
-export const youtubeUrl = (id: string): string => `https://youtu.be/${id}`;
-export const youtubeEmbedUrl = (id: string): string =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+export const videoUrl = (t: Tutorial): string => `/videos/${t.video}.mp4`;
+export const subtitleUrl = (t: Tutorial): string | undefined =>
+  t.subtitles ? `/videos/${t.video}.en.vtt` : undefined;
