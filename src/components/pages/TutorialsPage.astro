@@ -297,33 +297,35 @@ const jsonLd = JSON.stringify({
         color: var(--text-color, #f9f2d5);
       }
 
+      /* Links als Hellgold-Buttons (.kt-btn-gold liefert Farben, Rahmen, Zustände), mittig. */
       .tut-links {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
-        gap: 0.5rem 1.1rem;
+        gap: 0.6rem;
         margin-top: auto;
-        padding-top: 0.5rem;
-        font-size: 0.9rem;
+        padding-top: 0.85rem;
       }
 
-      .tut-links a {
-        color: var(--primary-color, #014f99);
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-        min-height: 24px;
+      .tut-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        box-sizing: border-box;
+        padding: 0.5rem 1.05rem;
+        border-radius: 0.7rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        transition: transform 0.2s ease;
       }
 
-      [data-theme='dark'] .tut-links a {
-        color: #f8e1a9;
-      }
-
-      .tut-links a:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
-        border-radius: 2px;
+      .tut-btn:hover {
+        transform: translateY(-2px);
       }
 
       .tut-back {
@@ -362,6 +364,7 @@ const jsonLd = JSON.stringify({
 
       @media (prefers-reduced-motion: reduce) {
         .tut-play,
+        .tut-btn,
         .tut-back-btn {
           transition: none;
         }
@@ -430,9 +433,15 @@ const jsonLd = JSON.stringify({
                     <h2>{v.title}</h2>
                     <p>{v.summary}</p>
                     <div class="tut-links">
-                      {v.articleHref && <a href={v.articleHref}>{t.articleLink}</a>}
-                      <a href={v.targetHref}>{v.targetLabel}</a>
-                      <a href={v.url} target="_blank" rel="noopener">
+                      {v.articleHref && (
+                        <a class="tut-btn kt-btn-gold" href={v.articleHref}>
+                          {t.articleLink}
+                        </a>
+                      )}
+                      <a class="tut-btn kt-btn-gold" href={v.targetHref}>
+                        {v.targetLabel}
+                      </a>
+                      <a class="tut-btn kt-btn-gold" href={v.url} target="_blank" rel="noopener">
                         {t.youtubeLink}
                       </a>
                     </div>
