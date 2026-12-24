@@ -23,6 +23,8 @@ const FILES: [string, string][] = [
   ['en/choose-image-format', 'v-KeGEXcc1c'],
   ['de/farbextraktor-farbpalette', 'wWIvef0wdL0'],
   ['en/color-extractor-palette-generator', 'wWIvef0wdL0'],
+  ['de/wiedergabeliste-erstellen', 's0JyfQJR3NA'],
+  ['en/create-playlist-m3u', 's0JyfQJR3NA'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
