@@ -17,7 +17,6 @@ export interface TutorialsPageText {
   listLabel: string;
   play: string;
   articleLink: string;
-  youtubeLink: string;
   /** Hinweis im Vorschaubild-Alt-Text. */
   posterAlt: string;
   back: string;
@@ -32,12 +31,11 @@ export const TUTORIALS_PAGE: Record<Lang, TutorialsPageText> = {
     heading: 'Video-Tutorials',
     lead: 'Hier findest du alle Videos, die die KodiniTools Schritt für Schritt zeigen. Unter jedem Video führt ein Link zum ausführlichen Blogbeitrag und einer direkt zum Tool.',
     privacy:
-      'Die Videos liegen auf YouTube. Diese Seite lädt nichts von YouTube, bis du auf ein Video klickst. Erst dann startet der Player über youtube-nocookie.com.',
+      'Die Videos liegen auf unserem eigenen Server. Ein Video wird erst geladen, wenn du darauf klickst.',
     listLabel: 'Alle Video-Tutorials',
     play: 'Video abspielen',
     articleLink: 'Zum Blogbeitrag',
-    youtubeLink: 'Auf YouTube ansehen',
-    posterAlt: 'Vorschaubild des Videos. Klick lädt das Video von YouTube.',
+    posterAlt: 'Vorschaubild des Videos. Klick startet das Video.',
     back: 'Zurück zur Startseite',
   },
   en: {
@@ -47,13 +45,11 @@ export const TUTORIALS_PAGE: Record<Lang, TutorialsPageText> = {
     breadcrumb: 'Tutorials',
     heading: 'Video tutorials',
     lead: 'Here you will find every video that shows the KodiniTools step by step. All videos include English subtitles. Below each video, one link leads to the detailed blog post and one straight to the tool.',
-    privacy:
-      'The videos are hosted on YouTube. This page loads nothing from YouTube until you click a video. Only then does the player start via youtube-nocookie.com.',
+    privacy: 'The videos are hosted on our own server. A video is only loaded when you click it.',
     listLabel: 'All video tutorials',
     play: 'Play video',
     articleLink: 'Read the blog post',
-    youtubeLink: 'Watch on YouTube',
-    posterAlt: 'Video preview image. Click to load the video from YouTube.',
+    posterAlt: 'Video preview image. Click to play the video.',
     back: 'Back to home',
   },
 };

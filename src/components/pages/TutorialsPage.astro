@@ -11,12 +11,13 @@ import {
   TUTORIAL_POSTER_RATIO,
   TUTORIAL_POSTER_WIDTHS,
   tutorialPoster,
-  youtubeUrl,
+  subtitleUrl,
+  videoUrl,
 } from '../../content/tutorials';
 
 // „Tutorials“ für /tutorials/ (de) und /en/tutorials/ (en); die Routen in src/pages/ sind nur Hüllen.
-// Jedes Video ist eine Klick-Vorschau: vor dem Klick keine Anfrage an YouTube,
-// ohne JavaScript führt das Vorschaubild zu YouTube.
+// Jedes Video ist eine Klick-Vorschau: vor dem Klick wird keine Videodatei geladen,
+// ohne JavaScript führt das Vorschaubild direkt zur Videodatei.
 interface Props {
   lang: Lang;
 }
@@ -34,14 +35,13 @@ const ordered = [...TUTORIALS.filter((v) => v.featured), ...TUTORIALS.filter((v)
 const items = ordered.map((v) => ({
   id: v.youtubeId,
   featured: Boolean(v.featured),
-  url: youtubeUrl(v.youtubeId),
+  url: videoUrl(v),
+  subtitles: subtitleUrl(v),
   title: v.title[lang],
   summary: v.summary[lang],
   src: tutorialPoster(v, lang, small),
   srcset: TUTORIAL_POSTER_WIDTHS.map((w) => `${tutorialPoster(v, lang, w)} ${w}w`).join(', '),
-  articleHref: v.article
-    ? `${BLOG_INDEX_PATH[lang]}${v.article[lang]}/`
-    : v.articlePath?.[lang],
+  articleHref: v.article ? `${BLOG_INDEX_PATH[lang]}${v.article[lang]}/` : v.articlePath?.[lang],
   targetHref: v.target.href[lang],
   targetLabel: v.target.label[lang],
 }));
@@ -219,8 +219,8 @@ const jsonLd = JSON.stringify({
         background: #0b1a2e;
       }
 
-      /* :global, weil das iframe erst per Skript entsteht und kein Astro-Scope-Attribut trägt. */
-      .tut-frame :global(iframe),
+      /* :global, weil das Video erst per Skript entsteht und kein Astro-Scope-Attribut trägt. */
+      .tut-frame :global(video),
       .tut-poster,
       .tut-poster img {
         position: absolute;
@@ -402,7 +402,12 @@ const jsonLd = JSON.stringify({
             items.map((v, i) => (
               <li class={v.featured ? 'tut-featured' : undefined}>
                 <article class="tut-card">
-                  <div class="tut-frame" data-youtube-id={v.id} data-title={v.title}>
+                  <div
+                    class="tut-frame"
+                    data-video={v.url}
+                    data-subtitles={v.subtitles}
+                    data-title={v.title}
+                  >
                     <a
                       class="tut-poster"
                       href={v.url}
@@ -442,9 +447,6 @@ const jsonLd = JSON.stringify({
                       )}
                       <a class="tut-btn kt-btn-gold" href={v.targetHref}>
                         {v.targetLabel}
-                      </a>
-                      <a class="tut-btn kt-btn-gold" href={v.url} target="_blank" rel="noopener">
-                        {t.youtubeLink}
                       </a>
                     </div>
                   </div>
@@ -487,26 +489,39 @@ const jsonLd = JSON.stringify({
       })();
     </script>
 
-    <script>
-      // Klick-Vorschau: erst der Klick lädt den Player von youtube-nocookie.com.
+    <script define:vars={{ lang }} is:inline>
+      // Klick-Vorschau: erst der Klick lädt das Video vom eigenen Server.
       // Es läuft immer nur ein Video: startet ein neues, kehrt das vorige zur Vorschau zurück.
-      let active: { iframe: HTMLIFrameElement; poster: HTMLAnchorElement } | null = null;
-      document.querySelectorAll<HTMLElement>('.tut-frame').forEach((frame) => {
-        const poster = frame.querySelector<HTMLAnchorElement>('.tut-poster');
-        const id = frame.dataset.youtubeId;
-        if (!poster || !id) return;
+      let active = null;
+      document.querySelectorAll('.tut-frame').forEach((frame) => {
+        const poster = frame.querySelector('.tut-poster');
+        const src = frame.dataset.video;
+        if (!poster || !src) return;
         poster.addEventListener('click', (event) => {
           event.preventDefault();
-          if (active) active.iframe.replaceWith(active.poster);
-          const iframe = document.createElement('iframe');
-          iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-          iframe.title = frame.dataset.title || 'YouTube';
-          iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-          iframe.allowFullscreen = true;
-          poster.replaceWith(iframe);
-          active = { iframe, poster };
-          iframe.focus();
+          if (active) {
+            active.video.pause();
+            active.video.replaceWith(active.poster);
+          }
+          const video = document.createElement('video');
+          video.src = src;
+          video.controls = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          video.title = frame.dataset.title || '';
+          if (frame.dataset.subtitles) {
+            const track = document.createElement('track');
+            track.kind = 'subtitles';
+            track.src = frame.dataset.subtitles;
+            track.srclang = 'en';
+            track.label = 'English';
+            // Die Videos sind deutsch gesprochen: auf der englischen Seite Untertitel an.
+            track.default = lang === 'en';
+            video.append(track);
+          }
+          poster.replaceWith(video);
+          active = { video, poster };
+          video.focus();
         });
       });
     </script>

@@ -1,5 +1,5 @@
 /**
- * Seite „Tutorials“ (/tutorials/, /en/tutorials/): sammelt alle YouTube-Videos der Website.
+ * Seite „Tutorials“ (/tutorials/, /en/tutorials/): zeigt alle Videos der Website aus /videos/.
  * Neues Video in einem Blogartikel oder auf der Startseite, aber nicht in tutorials.ts? Dann schlägt das hier fehl.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -9,7 +9,8 @@ import {
   TUTORIALS,
   TUTORIAL_POSTER_WIDTHS,
   tutorialPoster,
-  youtubeEmbedUrl,
+  subtitleUrl,
+  videoUrl,
 } from '../../src/content/tutorials';
 import { TUTORIALS_PAGE, TUTORIALS_PATH } from '../../src/i18n/tutorials';
 import { NAV_PAGES, navPagePairs } from '../../src/content/navigation';
@@ -84,10 +85,12 @@ describe('Tutorials-Daten', () => {
     expect(TUTORIALS.filter((t) => t.featured).map((t) => t.youtubeId)).toEqual(['cGShny9WY0o']);
   });
 
-  it('lädt den Player nur über youtube-nocookie.com', () => {
-    expect(youtubeEmbedUrl('abc')).toBe(
-      'https://www.youtube-nocookie.com/embed/abc?autoplay=1&rel=0',
-    );
+  it('hat für jedes Video eine eigene Datei in /videos/', () => {
+    expect(new Set(TUTORIALS.map((t) => t.video)).size).toBe(TUTORIALS.length);
+    for (const t of TUTORIALS) {
+      expect(videoUrl(t)).toMatch(/^\/videos\/[a-z0-9-]+\.mp4$/);
+      expect(subtitleUrl(t)).toBe(t.subtitles ? `/videos/${t.video}.en.vtt` : undefined);
+    }
   });
 });
 
@@ -113,14 +116,13 @@ describe('Tutorials-Seite', () => {
     expect(home.match(/href=\{tutorialsHref\}/g)).toHaveLength(2);
   });
 
-  it('bettet ohne Klick kein iframe ein und hat einen Link zu YouTube', () => {
+  it('lädt ohne Klick kein Video und bindet nichts von YouTube ein', () => {
     const page = read('src/components/pages/TutorialsPage.astro');
-    expect(page).not.toMatch(/<iframe/);
-    expect(page).toContain('https://www.youtube-nocookie.com/embed/${id}');
+    expect(page).not.toMatch(/<iframe|<video|youtube\.com|youtube-nocookie|youtu\.be/);
     expect(page).toContain('event.preventDefault()');
     expect(page).toContain('href={v.url}');
-    // Das iframe entsteht per Skript: ohne :global greift die Größenregel nicht (300×150).
-    expect(page).toContain('.tut-frame :global(iframe)');
+    // Das Video entsteht per Skript: ohne :global greift die Größenregel nicht.
+    expect(page).toContain('.tut-frame :global(video)');
   });
 
   it('hat eigene Titel und Beschreibungen je Sprache', () => {
