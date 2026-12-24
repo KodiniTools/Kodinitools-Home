@@ -25,6 +25,8 @@ const FILES: [string, string][] = [
   ['en/color-extractor-palette-generator', 'wWIvef0wdL0'],
   ['de/wiedergabeliste-erstellen', 's0JyfQJR3NA'],
   ['en/create-playlist-m3u', 's0JyfQJR3NA'],
+  ['de/wasserzeichen-mehrere-bilder', 'vrbEBAMVb_w'],
+  ['en/watermark-multiple-images', 'vrbEBAMVb_w'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
