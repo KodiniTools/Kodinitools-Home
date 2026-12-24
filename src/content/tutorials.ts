@@ -48,6 +48,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'vrbEBAMVb_w',
+    title: {
+      de: 'Wasserzeichen für mehrere Bilder gleichzeitig',
+      en: 'Watermark multiple images at once',
+    },
+    summary: {
+      de: 'Den Text einmal eingeben, Schrift, Farbe, Deckkraft und Position einstellen und alle ausgewählten Bilder als ZIP speichern.',
+      en: 'Enter the text once, set font, color, opacity and position, and save all selected images as a ZIP.',
+    },
+    poster: 'wasserzeichen',
+    article: { de: 'wasserzeichen-mehrere-bilder', en: 'watermark-multiple-images' },
+    target: {
+      href: { de: '/bilderseriebearbeiten/', en: '/bilderseriebearbeiten/' },
+      label: { de: 'Bildserie bearbeiten öffnen', en: 'Open Batch Image Editor' },
+    },
+  },
+  {
     youtubeId: 's0JyfQJR3NA',
     title: {
       de: 'Playlist Generator: Wiedergabeliste erstellen',
