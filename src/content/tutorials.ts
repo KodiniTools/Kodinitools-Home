@@ -12,8 +12,11 @@ import type { Lang } from '../i18n/lang';
 type Localized = Readonly<Record<Lang, string>>;
 
 export interface Tutorial {
-  /** YouTube-Video-ID (youtu.be/<id>): Blogartikel und Startseite betten dieses Video ein. */
-  youtubeId: string;
+  /**
+   * YouTube-Video-ID (youtu.be/<id>): Blogartikel und Startseite betten dieses Video ein.
+   * Fehlt, solange es das Video dort noch nicht gibt; die Seite selbst braucht sie nicht.
+   */
+  youtubeId?: string;
   /** Dateiname des eigenen Videos in /videos/ ohne Endung. */
   video: string;
   /** Es gibt englische Untertitel (/videos/<video>.en.vtt). */
@@ -53,6 +56,24 @@ export const TUTORIALS: readonly Tutorial[] = [
     target: {
       href: { de: '/', en: '/en/' },
       label: { de: 'Alle Tools ansehen', en: 'See all tools' },
+    },
+  },
+  {
+    video: 'texteditor',
+    subtitles: true,
+    title: {
+      de: 'Texteditor: Texte online schreiben, gestalten und als PDF speichern',
+      en: 'Text Editor: write, style and save text as a PDF online',
+    },
+    summary: {
+      de: 'Eine Einladung vom ersten Wort bis zur fertigen PDF: Schrift, Listen, Bilder, Seitenformat, Textwerkzeuge und Sicherung.',
+      en: 'An invitation from the first word to the finished PDF: fonts, lists, images, page format, text tools and backup.',
+    },
+    poster: 'texteditor',
+    article: { de: 'texteditor-online', en: 'online-text-editor' },
+    target: {
+      href: { de: '/texteditor/', en: '/texteditor/' },
+      label: { de: 'Texteditor öffnen', en: 'Open Text Editor' },
     },
   },
   {
