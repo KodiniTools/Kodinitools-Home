@@ -33,7 +33,6 @@ const posterHeight = (w: number) =>
 // Das Vorstellungsvideo (featured) steht immer zuerst, allein und mittig über dem Raster.
 const ordered = [...TUTORIALS.filter((v) => v.featured), ...TUTORIALS.filter((v) => !v.featured)];
 const items = ordered.map((v) => ({
-  id: v.youtubeId,
   featured: Boolean(v.featured),
   url: videoUrl(v),
   subtitles: subtitleUrl(v),

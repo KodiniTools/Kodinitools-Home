@@ -18,7 +18,7 @@ import { LANGS } from '../../src/i18n/lang';
 
 const root = resolve(__dirname, '../..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
-const ids = TUTORIALS.map((t) => t.youtubeId);
+const ids = TUTORIALS.flatMap((t) => t.youtubeId ?? []);
 
 /** Alle Video-IDs, die irgendwo auf der Website eingebettet sind. */
 function embeddedIds(): Set<string> {
@@ -45,9 +45,9 @@ describe('Tutorials-Daten', () => {
       expect(ids, `Video ${id} fehlt in src/content/tutorials.ts`).toContain(id);
   });
 
-  it.each(TUTORIALS.map((t) => [t.youtubeId, t] as const))(
+  it.each(TUTORIALS.map((t) => [t.video, t] as const))(
     '%s hat Texte, Bilder und gültige Links',
-    (_id, t) => {
+    (_video, t) => {
       for (const lang of LANGS) {
         expect(t.title[lang].trim()).not.toBe('');
         expect(t.summary[lang].trim()).not.toBe('');
@@ -62,10 +62,12 @@ describe('Tutorials-Daten', () => {
           expect(
             existsSync(resolve(root, 'src/content/blog', lang, `${t.article[lang]}.html`)),
           ).toBe(true);
-          // Der Artikel bettet dasselbe Video ein.
-          expect(read(`src/content/blog/${lang}/${t.article[lang]}.html`)).toContain(
-            `data-youtube-id="${t.youtubeId}"`,
-          );
+          // Der Artikel bettet dasselbe Video ein (sobald es auf YouTube steht).
+          if (t.youtubeId) {
+            expect(read(`src/content/blog/${lang}/${t.article[lang]}.html`)).toContain(
+              `data-youtube-id="${t.youtubeId}"`,
+            );
+          }
         }
       }
     },
