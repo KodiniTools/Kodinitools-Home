@@ -27,6 +27,8 @@ const FILES: [string, string][] = [
   ['en/create-playlist-m3u', 's0JyfQJR3NA'],
   ['de/wasserzeichen-mehrere-bilder', 'vrbEBAMVb_w'],
   ['en/watermark-multiple-images', 'vrbEBAMVb_w'],
+  ['de/texteditor-online', 'U91mAT-rZzM'],
+  ['en/online-text-editor', 'U91mAT-rZzM'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
