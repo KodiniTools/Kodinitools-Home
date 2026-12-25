@@ -59,6 +59,7 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'U91mAT-rZzM',
     video: 'texteditor',
     subtitles: true,
     title: {
