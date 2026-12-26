@@ -115,7 +115,9 @@ describe('footer.en.html (erzeugt)', () => {
     expect(html).toContain('href="https://kodinitools.com/en/legal-notice/"');
     expect(html).toContain('href="https://kodinitools.com/datenschutz/?lang=en"');
     expect(html).toContain('href="https://kodinitools.com/kontaktformular/?lang=en"');
-    expect(html).not.toMatch(/>(Datenschutz|Impressum|Kontakt)</);
+    expect(html).toContain('href="https://kodinitools.com/en/donate/"');
+    expect(html).toContain('>Donate<');
+    expect(html).not.toMatch(/>(Datenschutz|Impressum|Kontakt|Spenden)</);
     expect(footerEn.match(/\/chat-widget\/kodini-chat\.js/g)).toHaveLength(1);
   });
 
@@ -131,6 +133,21 @@ describe('footer.en.html (erzeugt)', () => {
     expect(document.querySelector('[data-i18n="footer.contact"]')!.getAttribute('href')).toBe(
       'https://kodinitools.com/kontaktformular/?lang=en',
     );
+  });
+});
+
+describe('Spenden-Link im Footer', () => {
+  it('steht im Partial für die Tools und folgt der Sprache', () => {
+    expect(markup(footerDe)).toMatch(/href="https:\/\/kodinitools\.com\/spenden\/"[^>]*>Spenden</);
+    mount(footerDe, 'en');
+    const link = document.querySelector('[data-i18n="footer.donate"]')!;
+    expect(link.textContent).toBe('Donate');
+    expect(link.getAttribute('href')).toBe('https://kodinitools.com/en/donate/');
+  });
+
+  it('steht auch im Footer der Home-Seiten', () => {
+    const footer = readFileSync(resolve('src/components/SiteFooter.astro'), 'utf-8');
+    expect(footer).toContain('href={DONATE_PATH[lang]}');
   });
 });
 
