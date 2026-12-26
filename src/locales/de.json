@@ -94,13 +94,13 @@
       "link": "https://kodinitools.com/visualizer/",
       "svg": "/image/audio-visualizer.svg"
     },
-    "mp3Converter": {
-      "title": "MP3-Konverter",
-      "description": "MP3-Konverter ohne Registrierung – schnell und kostenlos Audiodateien in MP3 umwandeln. Optimiert für Podcasts, Musik und Hörbücher.",
-      "badge": "MP3",
-      "processing": "server",
-      "link": "https://kodinitools.com/mp3konverter/",
-      "svg": "/image/mp3-konverter.svg"
+    "playlistGenerator": {
+      "title": "Wiedergabelisten-Generator",
+      "description": "Erstelle automatisch Playlists aus deinen Audiodateien. Mit Sortier- und Filterfunktionen.",
+      "badge": "Playlist",
+      "processing": "browser",
+      "link": "https://kodinitools.com/playlist_generator/",
+      "svg": "/image/playlist-generator.svg"
     },
     "interactiveEqualizer": {
       "title": "Interaktiver Audio-Equalizer",
@@ -118,13 +118,13 @@
       "link": "https://kodinitools.com/modernermusikplayer/",
       "svg": "/image/moderner-musikplayer.svg"
     },
-    "playlistGenerator": {
-      "title": "Wiedergabelisten-Generator",
-      "description": "Erstelle automatisch Playlists aus deinen Audiodateien. Mit Sortier- und Filterfunktionen.",
-      "badge": "Playlist",
-      "processing": "browser",
-      "link": "https://kodinitools.com/playlist_generator/",
-      "svg": "/image/playlist-generator.svg"
+    "mp3Converter": {
+      "title": "MP3-Konverter",
+      "description": "MP3-Konverter ohne Registrierung – schnell und kostenlos Audiodateien in MP3 umwandeln. Optimiert für Podcasts, Musik und Hörbücher.",
+      "badge": "MP3",
+      "processing": "server",
+      "link": "https://kodinitools.com/mp3konverter/",
+      "svg": "/image/mp3-konverter.svg"
     },
     "alarmTool": {
       "title": "Alarmtool",

@@ -94,13 +94,13 @@
       "link": "https://kodinitools.com/visualizer/",
       "svg": "/image/audiovisualizer-en.svg"
     },
-    "mp3Converter": {
-      "title": "MP3 Converter",
-      "description": "MP3 converter without registration – quickly convert audio files to MP3 format for free. Optimized for podcasts, music and audiobooks.",
-      "badge": "MP3",
-      "processing": "server",
-      "link": "https://kodinitools.com/mp3konverter/",
-      "svg": "/image/mp3-converter.svg"
+    "playlistGenerator": {
+      "title": "Audio Playlist Generator",
+      "description": "Automatically create playlists from your audio files. With sorting and filtering functions.",
+      "badge": "Playlist",
+      "processing": "browser",
+      "link": "https://kodinitools.com/playlist_generator/",
+      "svg": "/image/audio-playlist-generator.svg"
     },
     "interactiveEqualizer": {
       "title": "Interactive Audio Equalizer",
@@ -118,13 +118,13 @@
       "link": "https://kodinitools.com/modernermusikplayer/",
       "svg": "/image/modern-music-player.svg"
     },
-    "playlistGenerator": {
-      "title": "Audio Playlist Generator",
-      "description": "Automatically create playlists from your audio files. With sorting and filtering functions.",
-      "badge": "Playlist",
-      "processing": "browser",
-      "link": "https://kodinitools.com/playlist_generator/",
-      "svg": "/image/audio-playlist-generator.svg"
+    "mp3Converter": {
+      "title": "MP3 Converter",
+      "description": "MP3 converter without registration – quickly convert audio files to MP3 format for free. Optimized for podcasts, music and audiobooks.",
+      "badge": "MP3",
+      "processing": "server",
+      "link": "https://kodinitools.com/mp3konverter/",
+      "svg": "/image/mp3-converter.svg"
     },
     "alarmTool": {
       "title": "Alarm Tool",
