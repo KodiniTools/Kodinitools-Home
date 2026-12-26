@@ -59,6 +59,7 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'xKDnjQCnBz0',
     video: 'collagemaker',
     subtitles: true,
     title: {
