@@ -59,6 +59,7 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: '1chx34Z2Ajg',
     video: 'bildkonverter',
     subtitles: true,
     title: {
@@ -70,6 +71,7 @@ export const TUTORIALS: readonly Tutorial[] = [
       en: 'From the first image to the finished file: convert, crop, improve colors, cut out, add text, build collages and process many images at once.',
     },
     poster: 'bildkonverter',
+    article: { de: 'jpg-zu-webp-konvertieren', en: 'jpg-to-webp-converter' },
     target: {
       href: { de: '/bildkonverter/', en: '/bildkonverter/' },
       label: { de: 'Bildkonverter öffnen', en: 'Open Image Converter' },

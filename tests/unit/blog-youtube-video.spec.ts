@@ -29,6 +29,8 @@ const FILES: [string, string][] = [
   ['en/watermark-multiple-images', 'vrbEBAMVb_w'],
   ['de/texteditor-online', 'U91mAT-rZzM'],
   ['en/online-text-editor', 'U91mAT-rZzM'],
+  ['de/jpg-zu-webp-konvertieren', '1chx34Z2Ajg'],
+  ['en/jpg-to-webp-converter', '1chx34Z2Ajg'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
