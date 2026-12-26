@@ -59,6 +59,23 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    video: 'bildkonverter',
+    subtitles: true,
+    title: {
+      de: 'Bildkonverter: Bilder umwandeln, zuschneiden und Hintergrund entfernen',
+      en: 'Image Converter: convert, crop and remove the background',
+    },
+    summary: {
+      de: 'Vom ersten Bild bis zur fertigen Datei: umwandeln, zuschneiden, Farben verbessern, freistellen, beschriften, Collagen und viele Bilder auf einmal.',
+      en: 'From the first image to the finished file: convert, crop, improve colors, cut out, add text, build collages and process many images at once.',
+    },
+    poster: 'bildkonverter',
+    target: {
+      href: { de: '/bildkonverter/', en: '/bildkonverter/' },
+      label: { de: 'Bildkonverter öffnen', en: 'Open Image Converter' },
+    },
+  },
+  {
     youtubeId: 'U91mAT-rZzM',
     video: 'texteditor',
     subtitles: true,
