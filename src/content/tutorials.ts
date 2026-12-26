@@ -59,6 +59,25 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'xKDnjQCnBz0',
+    video: 'collagemaker',
+    subtitles: true,
+    title: {
+      de: 'Collage-Maker: Fotocollage erstellen, gestalten und herunterladen',
+      en: 'Collage Maker: create, design and download a photo collage',
+    },
+    summary: {
+      de: 'Vom ersten Foto bis zur fertigen Datei: Layouts, Leinwand, Bilder anordnen und zuschneiden, Effekte, Rahmen, Texte, eigene Vorlagen und Export.',
+      en: 'From the first photo to the finished file: layouts, canvas, arranging and cropping images, effects, frames, text, your own templates and export.',
+    },
+    poster: 'collagemaker',
+    article: { de: 'fotocollage-erstellen', en: 'photo-collage-free-online' },
+    target: {
+      href: { de: '/collagemaker/', en: '/collagemaker/' },
+      label: { de: 'Collage-Maker öffnen', en: 'Open Collage Maker' },
+    },
+  },
+  {
     youtubeId: '1chx34Z2Ajg',
     video: 'bildkonverter',
     subtitles: true,
