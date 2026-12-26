@@ -33,6 +33,12 @@ describe.each(['de', 'en'] as const)('Tool-Katalog (%s)', (lang) => {
     expect(missing).toEqual([]);
   });
 
+  it('zeigt den Playlist-Generator unter den ersten sechs Audio-Karten, nicht den MP3-Konverter', () => {
+    const visible = [...cards.keys()].filter((key) => key.startsWith('tools.')).slice(0, 6);
+    expect(visible[4]).toBe('tools.playlistGenerator');
+    expect(visible).not.toContain('tools.mp3Converter');
+  });
+
   it('verweist nur auf vorhandene Karten', () => {
     const unknown = Object.keys(TOOL_CATALOG).filter((key) => !cards.has(key));
     expect(unknown).toEqual([]);
