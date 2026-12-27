@@ -33,6 +33,8 @@ const FILES: [string, string][] = [
   ['en/jpg-to-webp-converter', '1chx34Z2Ajg'],
   ['de/fotocollage-erstellen', 'xKDnjQCnBz0'],
   ['en/photo-collage-free-online', 'xKDnjQCnBz0'],
+  ['de/audiodatei-format-aendern', 'vachtkHxoKc'],
+  ['en/change-audio-file-format', 'vachtkHxoKc'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
