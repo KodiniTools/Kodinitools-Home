@@ -330,8 +330,11 @@ const jsonLd = JSON.stringify({
       }
 
       .tut-back {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
         margin-top: 3rem;
-        text-align: center;
       }
 
       .tut-back-btn {
@@ -456,6 +459,24 @@ const jsonLd = JSON.stringify({
         </ul>
 
         <div class="tut-back">
+          {/* #top springt ohne Skript an den Seitenanfang; weich scrollt utilities.css. */}
+          <a href="#top" class="tut-back-btn kt-btn-gold">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path>
+            </svg>
+            {t.toTop}
+          </a>
           <a href={HOME_PATH[lang]} class="tut-back-btn kt-btn-gold">
             <svg
               xmlns="http://www.w3.org/2000/svg"

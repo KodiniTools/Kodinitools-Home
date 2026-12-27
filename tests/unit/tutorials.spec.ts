@@ -127,6 +127,13 @@ describe('Tutorials-Seite', () => {
     expect(page).toContain('.tut-frame :global(video)');
   });
 
+  it('führt am Seitenende mit „Nach oben“ an den Seitenanfang (DE/EN)', () => {
+    const page = read('src/components/pages/TutorialsPage.astro');
+    expect(page).toMatch(/<a href="#top" class="tut-back-btn kt-btn-gold">[\s\S]*?\{t\.toTop\}/);
+    expect(TUTORIALS_PAGE.de.toTop).toBe('Nach oben');
+    expect(TUTORIALS_PAGE.en.toTop).toBe('Back to top');
+  });
+
   it('hat eigene Titel und Beschreibungen je Sprache', () => {
     expect(TUTORIALS_PAGE.de.title).not.toBe(TUTORIALS_PAGE.en.title);
     for (const lang of LANGS) {

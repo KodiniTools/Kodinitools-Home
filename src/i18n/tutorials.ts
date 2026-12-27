@@ -19,6 +19,7 @@ export interface TutorialsPageText {
   articleLink: string;
   /** Hinweis im Vorschaubild-Alt-Text. */
   posterAlt: string;
+  toTop: string;
   back: string;
 }
 
@@ -36,6 +37,7 @@ export const TUTORIALS_PAGE: Record<Lang, TutorialsPageText> = {
     play: 'Video abspielen',
     articleLink: 'Zum Blogbeitrag',
     posterAlt: 'Vorschaubild des Videos. Klick startet das Video.',
+    toTop: 'Nach oben',
     back: 'Zurück zur Startseite',
   },
   en: {
@@ -50,6 +52,7 @@ export const TUTORIALS_PAGE: Record<Lang, TutorialsPageText> = {
     play: 'Play video',
     articleLink: 'Read the blog post',
     posterAlt: 'Video preview image. Click to play the video.',
+    toTop: 'Back to top',
     back: 'Back to home',
   },
 };
