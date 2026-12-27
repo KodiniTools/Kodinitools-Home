@@ -63,18 +63,18 @@ export const TUTORIALS: readonly Tutorial[] = [
     video: 'audiokonverter',
     subtitles: true,
     title: {
-      de: 'Audiokonverter: Musik und Aufnahmen in neun Formate umwandeln',
-      en: 'Audio Converter: convert music and recordings to nine formats',
+      de: 'Audio-Konverter: MP3, WAV, FLAC und mehr umwandeln',
+      en: 'Audio Converter: convert MP3, WAV, FLAC and more',
     },
     summary: {
-      de: 'Von der ersten Datei bis zum Download: Dateien, Ordner und ZIP-Archive laden, Format und Qualität wählen, umwandeln, anhören und speichern.',
-      en: 'From the first file to the download: add files, folders and ZIP archives, choose format and quality, convert, listen and save.',
+      de: 'Von der ersten Datei bis zum Download: Ordner und ZIP-Archive laden, Format und Qualität richtig wählen, Ergebnisse anhören, speichern und teilen.',
+      en: 'From the first file to the download: load folders and ZIP archives, choose the right format and quality, listen to the results, save and share them.',
     },
     poster: 'audiokonverter',
     article: { de: 'audiodatei-format-aendern', en: 'change-audio-file-format' },
     target: {
       href: { de: '/audiokonverter/', en: '/audiokonverter/' },
-      label: { de: 'Audiokonverter öffnen', en: 'Open Audio Converter' },
+      label: { de: 'Audio-Konverter öffnen', en: 'Open Audio Converter' },
     },
   },
   {
