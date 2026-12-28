@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/site-font.css';
+import ChatWidget from '../components/ChatWidget.astro';
 import { getSiteBackgroundStyle, pageMetaFor } from '../content/content';
 import { alternates, HOME_PATH, OG_LOCALE, SITE, type Lang } from '../i18n/lang';
 import { HOME_SCHEMA_TOOLS, HOME_SEO } from '../i18n/home-seo';
@@ -132,5 +133,7 @@ const siteBgStyle = getSiteBackgroundStyle();
   </head>
   <body>
     <slot />
+    <!-- Hilfe-Chat (Kodini), wie in den Tools -->
+    <ChatWidget />
   </body>
 </html>
