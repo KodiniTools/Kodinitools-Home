@@ -1,0 +1,9 @@
+---
+// Hilfe-Chat (Kodini). Die Tools laden ihn über den SSI-Footer; Astro-Seiten haben diesen
+// Footer nicht und binden das Widget deshalb hier ein. Skript und Version (?v=…) kommen aus
+// public/partials/footer.html, damit es nur eine Stelle zum Pflegen gibt.
+// Ohne data-tool gilt die Seite im Widget als Startseite; die Sprache liest es aus <html lang>.
+import { chatWidgetSrc } from '../content/chatWidget';
+---
+
+<script is:inline src={chatWidgetSrc()} data-api="/chat-api" defer fetchpriority="low"></script>

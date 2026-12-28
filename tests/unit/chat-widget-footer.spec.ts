@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { chatWidgetSrc } from '../../src/content/chatWidget';
 
 describe('SSI-Footer: Hilfe-Chat', () => {
   const html = readFileSync(resolve('public/partials/footer.html'), 'utf-8');
@@ -18,5 +19,23 @@ describe('SSI-Footer: Hilfe-Chat', () => {
     expect(tags[0]).toContain('data-tool="auto"');
     expect(tags[0]).toContain(' defer');
     expect(html).toContain('<!-- KodiniTools Hilfe-Chat (Kodini) -->');
+  });
+});
+
+describe('Startseite: Hilfe-Chat', () => {
+  it('nimmt Skript und Version aus dem SSI-Footer', () => {
+    const footer = readFileSync(resolve('public/partials/footer.html'), 'utf-8');
+    expect(chatWidgetSrc()).toMatch(/^\/chat-widget\/kodini-chat\.js\?v=[0-9a-f]{10}$/);
+    expect(footer).toContain(`src="${chatWidgetSrc()}"`);
+    expect(() => chatWidgetSrc('<footer></footer>')).toThrow('Chat-Skript fehlt');
+  });
+
+  it('ist im gemeinsamen Layout von / und /en/ eingebunden, ohne Tool-Zuordnung', () => {
+    expect(readFileSync(resolve('src/layouts/HomeLayout.astro'), 'utf-8')).toMatch(
+      /<ChatWidget \/>\s*<\/body>/,
+    );
+    const widget = readFileSync(resolve('src/components/ChatWidget.astro'), 'utf-8');
+    expect(widget).toContain('data-api="/chat-api"');
+    expect(widget).not.toContain('data-tool=');
   });
 });
