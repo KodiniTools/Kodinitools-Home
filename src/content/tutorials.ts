@@ -59,6 +59,7 @@ export const TUTORIALS: readonly Tutorial[] = [
     },
   },
   {
+    youtubeId: 'vCAKhgke3p0',
     video: 'playlistkonverter',
     subtitles: true,
     title: {
@@ -70,6 +71,7 @@ export const TUTORIALS: readonly Tutorial[] = [
       en: 'From the first track to the finished mix: set order, trimming, transitions and loudness, add cover and tags, download with chapters.',
     },
     poster: 'playlistkonverter',
+    article: { de: 'mp3-dateien-zusammenfuegen', en: 'merge-mp3-files' },
     target: {
       href: { de: '/playlistkonverter/', en: '/playlistkonverter/' },
       label: { de: 'Wiedergabelisten-Konverter öffnen', en: 'Open Playlist Converter' },

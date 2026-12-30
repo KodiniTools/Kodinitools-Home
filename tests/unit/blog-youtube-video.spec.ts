@@ -35,6 +35,8 @@ const FILES: [string, string][] = [
   ['en/photo-collage-free-online', 'xKDnjQCnBz0'],
   ['de/audiodatei-format-aendern', 'vachtkHxoKc'],
   ['en/change-audio-file-format', 'vachtkHxoKc'],
+  ['de/mp3-dateien-zusammenfuegen', 'vCAKhgke3p0'],
+  ['en/merge-mp3-files', 'vCAKhgke3p0'],
 ];
 // Artikel, die neben dem Video weitere Abbildungen zeigen: Nur das erste Bild wurde
 // durch das Video ersetzt, die übrigen Screenshots bleiben als blog-demo stehen.
